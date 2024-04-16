@@ -60,13 +60,13 @@ This package contains the DNA for another package, xtal-element, that enables bu
 </details> 
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h2>Content coming from the server is entitled to be... </h2></summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h2>Server rendered content is entitled to be... </h2></summary>
 
 <h2>...displayed, free from client-side JavaScript meddling, as long as it best represents what the user wants to view.</h2>
 
 This is a tricky one.  What is absolutely clear is we want to keep the number of renders low (and changes made during a render to be as minimal as possible).
 
-This package provides a web component base library, *Mount*, that extends the underlying web component organism, *O*.  *Mount* focuses on providing first-class support for "upgrading" server-side-rendered or server-side-generated content. 
+This package provides a web component base library, *Mount*, that extends the underlying web component organism, *O*.  *Mount* focuses on providing first-class support for "upgrading" server-side-rendered or server-side-generated content or click-clackity human-typing-generated content. 
 
 *Mount* breaks down the task of "booting up" into the following steps:
 
