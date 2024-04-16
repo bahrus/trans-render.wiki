@@ -176,7 +176,7 @@ Further reading that is useful:
 </details>
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.  To withdraw into obscurity is the way of Heaven</summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h1>To withdraw into obscurity is the way of Heaven</h1></summary>
 
 The *mount* web component layer strives to impose as little custom syntax as possible, providing an avenue for extending / replacing the HTML vocabulary as immediately as possible, and to be able to work with server-rendered content "as is" without having to weed out obtrusive formatting instructions.
 
