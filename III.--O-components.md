@@ -7,7 +7,7 @@ There are numerous scenarios where we want to build a component and not impose a
 3.  Providing a wrapper around server-rendered content.
 4.  "Web Components as an Organism".  Providing a viewModel from raw data that serves as a non-visual "brain" component that handles all the difficult JavaScript logic, and that is all.  Other non-visual components transmit updates from the 'brain" component to peripheral visual components, and dispatch updates back up to the "brain" component.  All contained within a large single web component (the body).  Kind of the same as 1, but with a little more context.
 
-Let's take a look at one such web component, built with *O*:
+Let's take a look at one such [published](https://github.com/bahrus/time-ticker) web component, built with *O*:
 
 ```Typescript
 import {O, OConfig} from 'trans-render/froop/O.js';
@@ -150,4 +150,38 @@ export class TimeTicker extends O implements Actions{
 
 export interface TimeTicker extends AllProps{}
 ```
+
+## Why O?
+
+1.  It is the origin of this hierarchy of web component extensions.
+2.  It is focused on **o**bserving and **o**rchestrating changing props and action methods.
+3.  It is short.
+
+## Talking Points
+
+1.  The methods within the class are 100% all side-effect free.  It is the "FROOP reactive orchestrator", defined within the "actions" configuration, that routes method calls from prop changes, and causes side effects.
+2.  "this" is used sparingly in the class (aside from the convenient, optional Typescript "type" in all the method destructuring).  In particular, if the "actions" that are orchestrated by the roundabout engine returns property value change suggestions, they are automatically assigned into the class instance (DOM element) by the roundabout engine.  However, if you like "this", use it, if you must.  You will be more "on your own" if you do so.  
+3.  Approximately 70% of the lines of "code" in this class are JSON serializable (not counting a generic helper library which the web component is essentially wrapping).  In particular, everything inside the "config" section.  As browsers add support for JSON modules, we can cut the JS size by 2/3rds by moving all that JSON configuration to a JSON import, which is kinder to the browser's cpu.
+4.  The ability to filter when methods are called using the "ifAllOf", "ifKeyIn", "ifNoneOf" means our actual code can avoid much of the clutter of checking if properties are undefined.
+5.  The action methods are library neutral.
+6.  Since all the non-library-neutral definition is ultimately represented as JSON / HTML, it is as easy as pie to convert the "proprietary" stuff to some other proprietary stuff down the road.
+
+## Counterpoints
+
+One argument against this approach might go as follows:
+
+> Isn't this use of public action methods limiting the developer by not allowing for private methods?
+
+What is the harm done in allowing for these public action methods?  **They are side effect free*.  They are almost like static methods, and can be reused across web component classes that don't inherit from one another.
+
+The only argument in favor of private methods is they minify more effectively.  
+
+There is a weak argument that "cluttering" the class with all these methods makes intellisense harder -- picking and choosing the right method to invoke becomes more challenging with so many choices.  But this can be mitigated by breaking groups of methods into various interfaces.
+
+## Other O-based web components in the wild:
+
+1.  [fetch-for](https://github.com/bahrus/fetch-for)
+2.  [ob-session](https://github.com/bahrus/ob-session) [TODO]
+3.  [purr-sist](https://github.com/bahrus/purr-sist) [TODO]
+4.  (Various charting web components)[TODO]
 
