@@ -84,8 +84,8 @@ But *mount* does ask the end user to provide hints via two attributes:  "defer-h
 <details>
     <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.  JSON and HTML Modules will land on Planet Earth someday.</summary>
 
-trans-render subscribes to the [rule of least power philosophy](https://www.w3.org/2001/tag/doc/leastPower.html).  It is designed as a natural segue into declarative custom elements.  As much logic as possible is made truly declarative with JSON.  It even encourages developers to apply a little extra ceremony to demonstrate commitment to true declarative syntax, separating settings that are JSON serializable from those that are not (such as function / class references).  While the developer can still use the easier to edit typescript / javascript when configuring web components, the trans-render approach encourages us to utilize JSON imports, and gain from lower parsing times, and [HTML modules/imports](https://bugs.chromium.org/p/chromium/issues/detail?id=990978), w3c willing, which could, if 
-w3c shows some HTML (and end user) love, [would](https://github.com/WICG/webcomponents/issues/863) allow us to render as content streams, and also benefit, perhaps from more low-risk / ui-driven development.
+This package subscribes to the [rule of least power philosophy](https://www.w3.org/2001/tag/doc/leastPower.html).  It is designed as a natural segue into declarative custom elements.  As much logic as possible is made truly declarative with JSON configuration.  It even encourages developers to apply a little extra ceremony to demonstrate commitment to true declarative syntax, separating settings that are JSON serializable from those that are not (such as function / class references).  While the developer can still use the easier to edit typescript / javascript when configuring web components, the trans-render approach encourages us to utilize JSON imports, and gain from lower parsing times, once the platform finally gets there.  Hopefully, sometime this century [HTML modules/imports](https://bugs.chromium.org/p/chromium/issues/detail?id=990978) will follow, w3c willing, which could, if 
+w3c shows some HTML (and end user) love, [allow us](https://github.com/WICG/webcomponents/issues/863) to render as content streams, and also benefit, perhaps from more low-risk / ui-driven development.
 
 </details>
 
@@ -95,11 +95,11 @@ w3c shows some HTML (and end user) love, [would](https://github.com/WICG/webcomp
     <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6.  Just follow your nose.</summary>
 
   
-trans-render embraces the duality paradox between Functional and OOP by following a pattern we shall refer to as FROOP:  Functional reactive object-oriented preening.
+This package embraces the duality paradox between Functional and OOP by following a pattern we shall refer to as FROOP:  Functional reactive object-oriented preening.  It does so via a library called *roundabout.*
 
-Properties are entirely defined and configured via JSON-serializable configurations.  The properties are there on the custom element prototype, but they are created dynamically by the trans-render / trans-render library from the configurations provided by the developer.
+Properties are entirely defined and configured via JSON-serializable configurations.  The properties are there on the custom element prototype, but they are created dynamically by the core *O* library, based on the configurations provided by the developer.
 
-This configuration is extended by trans-render's/trans-render's "FROOP Orchestrator" to provide a kind of "service bus" that can easily integrate lots of tiny, loosely coupled "action methods."  Action methods of a class (or mixin) are functions -- methods and/or property arrow functions, which impose one tiny restriction:  Such methods should expect that the first (and really only) parameter passed in will be an instance of the class (or custom element) it acts on.  In other words, the "inputs" of the method will be already set property changes.  The orchestrator allows the developer to pinpoint which action methods to call when properties change. *Ideally*, the signatures of such ideal action methods would all either look like:
+This configuration is extended by the *roundabout* "FROOP Orchestrator," to provide a kind of "service bus" that can easily integrate lots of tiny, loosely coupled "action methods.  Action methods of a class (or mixin) are functions -- methods and/or property arrow functions, which impose one tiny restriction:  Such methods should expect that the first (and really only) parameter passed in will be an instance of the class (or custom element) it acts on.  In other words, the "inputs" of the method will be already set property changes.  The orchestrator allows the developer to pinpoint which action methods to call when properties change. *Ideally*, the signatures of such ideal action methods would all either look like:
 
 ```TypeScript
 class MyCustomElement extends HTMLElement{
@@ -178,17 +178,17 @@ Further reading that is useful:
 <details>
     <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.  To withdraw into obscurity is the way of Heaven</summary>
 
-trans-render strives to impose as little custom syntax as possible, providing an avenue for extending / replacing the HTML vocabulary as immediately as possible.
+The *mount* web component layer strives to impose as little custom syntax as possible, providing an avenue for extending / replacing the HTML vocabulary as immediately as possible, and to be able to work with server-rendered content "as is" without having to weed out obtrusive formatting instructions.
 
 This way the syntax can evolve, piece by piece, over time, based on usage, with no central authority in charge of it.
 
 Almost all aspects of the rendering can be opt-in, with replacing syntax allowed, and significantly, because each aspect is downloaded within an overridable method only if specified, overriding the method and establishing alternative syntax has no penalty imposed by the original syntax, as it won't be downloaded.
 
-The core rendering logic is also kept quite minimal. The core transform syntax trans-render relies on, [DTR](https://github.com/bahrus/trans-render#declarative-trans-render-syntax-via-plugins),does its job well, but is limited to providing property value distributing, and adding event listeners, and common use case conditional logic.  But it stays true to our definition of declarative -- where no side effects can be introduced, and can execute anywhere html can execute, just like web components.
+The core rendering logic is also kept quite minimal. The core transform syntax trans-render relies on, [trans-rendering](https://github.com/bahrus/trans-render#declarative-trans-render-syntax-via-plugins), does its job well, but is limited to providing property value distributing, and adding event listeners, and common use case conditional logic.  But it stays true to our definition of declarative -- where no side effects can be introduced, and can execute anywhere html can execute, just like web components.
 
-It stops there, and doesn't even provide support for loops, which most other UI libraries provide.
+It does provide minimal support for loops, and conditional logic, like with most other UI libraries provide.
 
-Instead, developers can pick and choose from a potentially infinite variety of custom attribute element decorators that provide such features, some specializing in certain scenarios, others focused on other use cases.
+But the clear preference is for developers to pick and choose from a potentially infinite variety of custom attribute element decorators/attributes/enhancements that provide such features, some specializing in certain scenarios, others focused on other use cases.
 
 </details>
 
