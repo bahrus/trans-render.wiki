@@ -157,7 +157,8 @@ export interface TimeTicker extends AllProps{}
 
 1.  It is the origin of this hierarchy of web component extensions.
 2.  It is focused on **o**bserving and **o**rchestrating changing props and action methods.
-3.  It is short.
+3.  It forms a good basis for building web components as a democratic **o**rganism.
+3.  It is sh**o**rt.
 
 ## Talking Points
 
