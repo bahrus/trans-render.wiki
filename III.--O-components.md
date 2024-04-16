@@ -175,7 +175,7 @@ One argument against this approach might go as follows:
 
 > Isn't this use of public action methods limiting the developer by not allowing for private methods?
 
-What is the harm done in allowing for these public action methods?  **They are side effect free*.  They are almost like static methods, and can be reused across web component classes that don't inherit from one another.
+What is the harm done in allowing for these public action methods?  **They are side effect free**.  They are almost like static methods, and can be reused across web component classes that don't inherit from one another.
 
 The only argument in favor of private methods is they minify more effectively.  
 
