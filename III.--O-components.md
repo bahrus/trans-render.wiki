@@ -7,6 +7,8 @@ There are numerous scenarios where we want to build a component and not impose a
 3.  Providing a wrapper around server-rendered content.
 4.  "Web Components as an Organism".  Providing a viewModel from raw data that serves as a non-visual "brain" component that handles all the difficult JavaScript logic, and that is all.  Other non-visual components transmit updates from the 'brain" component to peripheral visual components, and dispatch updates back up to the "brain" component.  All contained within a large single web component (the body).  Kind of the same as 1, but with a little more context.
 
+## Use case I:  The time-ticker web component
+
 Let's take a look at one such [published](https://github.com/bahrus/time-ticker) web component, built with *O*:
 
 ```Typescript
