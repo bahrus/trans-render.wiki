@@ -59,7 +59,7 @@ The *fetch-for* [web-component](https://github.com/bahrus/fetch-for) uses DSS ex
 <json-viewer -object></json-viewer>
 ```
 
-@op and @expr is saying "find elements within the nearest form or root note with name attributes op and expr.  Use whatever default events and methods of extracting the value from these elements up to the individual library to determine, that is outside the scope of DSS".
+@op and @expr is saying "find elements within the nearest "form" element, or rootNode with name attributes "op" and "expr".  Use whatever default events and methods of extracting the value from these elements up to the individual library to determine, that is outside the scope of DSS".
 
 Likewise, the marker "-object" is saying "find element with attribute -object" and pass whatever this library wants to pass to it (say myStuff), via the local property oJsonViewer.object = myStuff".
 
