@@ -22,7 +22,7 @@ Roundabouts:
 ```JavaScript
 const isEven = ({counter}) => ({isEven: counter & 1 === 0});
 const parity = ({isEven}) => ({parity: isEven ? 'even' : 'odd'});
-const effect = ({parity}) => ({'?.element?.innerText': parity};
+const effect = ({parity}) => ({'?.element?.innerText': parity});
 
 const [vm] = await roundabout({propagate: {count: 0}}, [ isEven, parity, effect ]);
 
