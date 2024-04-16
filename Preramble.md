@@ -3,7 +3,7 @@ When, in the Course of web development, it becomes necessary to migrate to a new
 We hold these truths to be self-evident, after bumbling around for months and months:
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h1>1.  All UI Libraries Are Created Equal</h1></summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h1>All UI Libraries Are Created Equal</h1></summary>
 
 The great thing about web components is that little web components built with tagged template literals can connect with little web components built with Elm, and web components will be judged by the content they provide, rather than superficial internal technical library choices. 
 
@@ -12,7 +12,7 @@ For example, an interesting debate that has existed for a number of years has be
 We take the view that classes are a great addition to the JavaScript language, even if they don't solve every issue perfectly.  Some points raised by the React team do hit home with me regarding classes.  
 
 <details>
-    <summary>My personal journey with classes</summary>
+    <summary><h2>My personal journey with classes</h2></summary>
 
 Speaking personally, I came from an academic (mathematical) background, and functions felt much more natural to me.  Yes, I saw the need for namespaced functions, and having the ability to hold data structures with nested sub-structures.  But the way people gushed about *combining these two things into one entity* simply left me scratching my head.  The examples I would read were c++ books that would start with Giraffes and Dogs, and then jump into describing how to create a Windows window, and I would get lost about 5 pages in.  Visual Basic (originally codenamed ["Thunder"](http://www.forestmoon.com/birthofvb/birthofvb.html), maybe because of its emphasis on making it easy to respond to events?), in contrast, simply required an animated gif to explain, and it didn't even use classes originally!   I simply didn't see the appeal of classes, until the day I joined an actual software company, and worked with problems centered around database tables, with customers, employees, transactions.  Finally, the lightbulb lit in my mind.  I can certainly see why a new developer would also question the need to learn the subtleties of classes just to wire a button to a textbox.  Add to that the subtleties of "this" and the syntax is a little clunkier (new class()).doFunction()...  )
 
@@ -37,7 +37,7 @@ So we encourage the use of classes in a way that might avoid some of the pitfall
 </details> <!-- All Ui Libraries Equal -->
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.  Looks aren't everything</summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h1>Looks aren't everything</h1></summary>
 
 This package provides a core web component helper, "O", that does not concern itself with rendering content.  There are numerous scenarios where we want to build a component and not impose any rendering library performance penalty.  They generally fall into one of these four scenarios and counting:
 
@@ -49,15 +49,15 @@ This package provides a core web component helper, "O", that does not concern it
 </details>
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.  The pursuit of happiness is achieved when Web Components can be opened directly as an HTML page.</summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h1>The pursuit of happiness is achieved when Web Components can be opened directly as an HTML page.</h1></summary>
 
 This package contains the DNA for another package, xtal-element, that enables building web components as HTML files, that can be opened up directly as a web page, often providing complete functionality as is.  It can still be embedded in a web stream / page as a standard web component.  Demo'ing such a web component couldn't be easier.
 
 </details> 
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.  Content coming from the server is entitled to be displayed, 
-    free from client-side JavaScript meddling, as long as it best represents what the user wants to view</summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h1>Content coming from the server is entitled to be displayed, 
+    free from client-side JavaScript meddling, as long as it best represents what the user wants to view</h1></summary>
 
 This is a tricky one.  What is absolutely clear is we want to keep the number of renders low (and changes made during a render to be as minimal as possible).
 
@@ -82,7 +82,7 @@ But *mount* does ask the end user to provide hints via two attributes:  "defer-h
 </details> <!-- SSR -->
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.  JSON and HTML Modules will land on Planet Earth someday.</summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h1>JSON and HTML Modules will land on Planet Earth someday.</h1></summary>
 
 This package subscribes to the [rule of least power philosophy](https://www.w3.org/2001/tag/doc/leastPower.html).  It is designed as a natural segue into declarative custom elements.  As much logic as possible is made truly declarative with JSON configuration.  It even encourages developers to apply a little extra ceremony to demonstrate commitment to true declarative syntax, separating settings that are JSON serializable from those that are not (such as function / class references).  While the developer can still use the easier to edit typescript / javascript when configuring web components, the trans-render approach encourages us to utilize JSON imports, and gain from lower parsing times, once the platform finally gets there.  Hopefully, sometime this century [HTML modules/imports](https://bugs.chromium.org/p/chromium/issues/detail?id=990978) will follow, w3c willing, which could, if 
 w3c shows some HTML (and end user) love, [allow us](https://github.com/WICG/webcomponents/issues/863) to render as content streams, and also benefit, perhaps from more low-risk / ui-driven development.
@@ -92,14 +92,14 @@ w3c shows some HTML (and end user) love, [allow us](https://github.com/WICG/webc
 
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6.  Just follow your nose.</summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h1>Just follow your nose.</h1></summary>
 
   
-This package embraces the duality paradox between Functional and OOP by following a pattern we shall refer to as FROOP:  Functional reactive object-oriented preening.  It does so via a library called *roundabout.*
+This package embraces the duality paradox between Functional and OOP by following a pattern we shall refer to as FROOP:  Functional reactive object-oriented preening.  It does so via a library called *roundabout,* and alternative approach to signals.
 
 Properties are entirely defined and configured via JSON-serializable configurations.  The properties are there on the custom element prototype, but they are created dynamically by the core *O* library, based on the configurations provided by the developer.
 
-This configuration is extended by the *roundabout* "FROOP Orchestrator," to provide a kind of "service bus" that can easily integrate lots of tiny, loosely coupled "action methods.  Action methods of a class (or mixin) are functions -- methods and/or property arrow functions, which impose one tiny restriction:  Such methods should expect that the first (and really only) parameter passed in will be an instance of the class (or custom element) it acts on.  In other words, the "inputs" of the method will be already set property changes.  The orchestrator allows the developer to pinpoint which action methods to call when properties change. *Ideally*, the signatures of such ideal action methods would all either look like:
+This configuration is extended by the *roundabout* "FROOP Orchestrator," to provide a kind of "service bus" that can easily integrate lots of tiny, loosely coupled "action methods".  Action methods of a class (or mixin) are functions -- methods and/or property arrow functions, which impose one tiny restriction:  Such methods should expect that the first (and really only) parameter passed in will be an instance of the class (or custom element) it acts on.  In other words, the "inputs" of the method will be already set property changes.  The orchestrator allows the developer to pinpoint which action methods to call when properties change. *Ideally*, the signatures of such ideal action methods would all either look like:
 
 ```TypeScript
 class MyCustomElement extends HTMLElement{
