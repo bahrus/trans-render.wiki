@@ -49,15 +49,18 @@ This package provides a core web component helper, "O", that does not concern it
 </details>
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h2>The pursuit of happiness is achieved when Web Components can be opened directly as an HTML page.</h2></summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h2>The pursuit of happiness...</h2></summary>
+
+<h2>...is achieved when Web Components can be opened directly as an HTML page.</h2>
 
 This package contains the DNA for another package, xtal-element, that enables building web components as HTML files, that can be opened up directly as a web page, often providing complete functionality as is.  It can still be embedded in a web stream / page as a standard web component.  Demo'ing such a web component couldn't be easier.
 
 </details> 
 
 <details>
-    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h2>Content coming from the server is entitled to be displayed, 
-    free from client-side JavaScript meddling, as long as it best represents what the user wants to view</h2></summary>
+    <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h2>Content coming from the server is entitled to be... </h2></summary>
+
+<h2>...displayed, free from client-side JavaScript meddling, as long as it best represents what the user wants to view...</h2>
 
 This is a tricky one.  What is absolutely clear is we want to keep the number of renders low (and changes made during a render to be as minimal as possible).
 
