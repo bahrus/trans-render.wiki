@@ -162,12 +162,12 @@ export interface TimeTicker extends AllProps{}
 
 ## Talking Points
 
-1.  The methods within the class are 100% all side-effect free.  It is the "FROOP reactive orchestrator", defined within the "actions" configuration, that routes method calls from prop changes, and causes side effects.
+1.  The methods within the class are 100% all side-effect free.  It is the "FROOP reactive orchestrator", based on the [roundabout library](https://github.com/bahrus/trans-render/wiki/II.--Signals-vs-Roundabouts) declaratively configured within the "actions" section, that routes method calls from prop changes, and causes side effects.
 2.  "this" is used sparingly in the class (aside from the convenient, optional Typescript "type" in all the method destructuring).  In particular, if the "actions" that are orchestrated by the roundabout engine returns property value change suggestions, they are automatically assigned into the class instance (DOM element) by the roundabout engine.  However, if you like "this", use it, if you must.  You will be more "on your own" if you do so.  
 3.  Approximately 70% of the lines of "code" in this class are JSON serializable (not counting a generic helper library which the web component is essentially wrapping).  In particular, everything inside the "config" section.  As browsers add support for JSON modules, we can cut the JS size by 2/3rds by moving all that JSON configuration to a JSON import, which is kinder to the browser's cpu.
 4.  The ability to filter when methods are called using the "ifAllOf", "ifKeyIn", "ifNoneOf" means our actual code can avoid much of the clutter of checking if properties are undefined.
 5.  The action methods are library neutral.
-6.  Since all the non-library-neutral definition is ultimately represented as JSON / HTML, it is as easy as pie to convert the "proprietary" stuff to some other proprietary stuff down the road.
+6.  Since all the non-library-neutral definition is ultimately represented as JSON, it is as easy as pie to convert the "proprietary" stuff to some other proprietary stuff down the road, especially if that other property stuff is as equally committed to avoiding [vender lock-in](https://en.wikipedia.org/wiki/Vendor_lock-in).
 
 ## Counterpoints
 
