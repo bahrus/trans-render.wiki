@@ -232,7 +232,9 @@ export class MoodStone extends O implements IMoodStoneActions {
 
 ### Positractions
 
-https://youtu.be/W7YoxrKa4f0?si=rRn05JEvWFVpKP7s
+[![Watch the video](https://img.youtube.com/vi/W7YoxrKa4f0/maxresdefault.jpg)](https://www.youtube.com/watch?v=W7YoxrKa4f0)
+
+
 
 Another kind of arrow function roundabout recognizes are "positractions" -- a portmanteau of "positional" and "interactions".  The examples above have relied on linking to functionality that is intimately aware of the structure of the view model.
 
