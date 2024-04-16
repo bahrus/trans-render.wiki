@@ -197,5 +197,5 @@ But the clear preference is for developers to pick and choose from a potentially
 
 </details>
 
-[<= Home](https://github.com/bahrus/trans-render/wiki)  [Next => Signals vs Roundabouts](https://github.com/bahrus/trans-render/wiki/II.--Signals-vs-Roundabouts)
+[<= Home](https://github.com/bahrus/trans-render/wiki)  [ => Signals vs Roundabouts](https://github.com/bahrus/trans-render/wiki/II.--Signals-vs-Roundabouts)
 
