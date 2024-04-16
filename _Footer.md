@@ -1,1 +1,1 @@
-This is my footer
+Edit this page
