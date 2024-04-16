@@ -177,6 +177,14 @@ One argument against this approach might go as follows:
 
 What is the harm done in allowing for these public action methods?  **They are side effect free**.  They are almost like static methods, and can be reused across web component classes that don't inherit from one another.
 
+A convenience function is provided by this package to do just that [TODO]:
+
+```Typescript
+import {newInstanceOf} from 'trans-render/lib/newInstanceOf.js';
+import {myOBasedWebComponent} from 'wherever/myOBasedWebComponent.js';
+const instance = newInstanceOf(myOBasedWebComponent);
+```
+
 The only argument in favor of private methods is they minify more effectively.  
 
 There is a weak argument that "cluttering" the class with all these methods makes intellisense harder -- picking and choosing the right method to invoke becomes more challenging with so many choices.  But this can be mitigated by breaking groups of methods into various interfaces.
