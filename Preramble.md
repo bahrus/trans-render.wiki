@@ -51,7 +51,7 @@ This package provides a core web component helper, "O", that does not concern it
 <details>
     <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.  The pursuit of happiness is achieved when Web Components can be opened directly as an HTML page.</summary>
 
-This package contains the DNA for another package, xtal-element, that enables building web components as HTML files, that can be opened up directly as a web page, often providing complete functionality as it.  It can still be embedded in a web stream / page as a standard web component.  Demo'ing such a web component couldn't be easier.
+This package contains the DNA for another package, xtal-element, that enables building web components as HTML files, that can be opened up directly as a web page, often providing complete functionality as is.  It can still be embedded in a web stream / page as a standard web component.  Demo'ing such a web component couldn't be easier.
 
 </details> 
 
@@ -61,65 +61,22 @@ This package contains the DNA for another package, xtal-element, that enables bu
 
 This is a tricky one.  What is absolutely clear is we want to keep the number of renders low (and changes made during a render to be as minimal as possible).
 
-As mentioned earlier, the core functionality of a trans-render doesn't address rendering.  However, there are some core mixins trans-render provides, that do provide rendering capabilities.
+This package provides a web component base library, *Mount*, that extends the underlying web component organism, *O*.  *Mount* focuses on providing first-class support for "upgrading" server-side-rendered or server-side-generated content. 
 
-The functionality those mixins provide can be broken down into the following steps:
+*Mount* breaks down the task of "booting up" into the following steps:
 
 1.  If needed, create ShadowDOM.
 2.  If needed, clone the main template.
-3.  If needed, attach event handlers to the cloned template.  This is done via an optional user-defined "hydratingTransform".
-4.  If needed, before appending the cloned template into the live ShadowDOM tree (or directly in the element if forgoing shadow DOM), perform the first "updateTransform" where the props are passed in.
+3.  If needed, attach event handlers to the cloned template.  This is done via an optional user-defined "xform" transform.
+4.  If needed, before appending the cloned template into the live ShadowDOM tree (or directly in the element if forgoing shadow DOM), perform the first pass at transforming the content, where the props are passed in.
 5.  If needed, append the cloned template into the shadowDOM or element itself.
-6.  Reactively (re)perform the updateTransform as props change.
+6.  Reactively (re)perform the transform as props change.
 
-Many of the "if needed"'s are there because trans-render supports server-side rendering, so not all those steps are really needed in that case.
+Many of the "if needed"'s are there because we insist on supporting server-side rendering, so not all those steps are really needed in that case.
 
-trans-render is fully committed to providing support for server-side rendering.  It specifically targets SSR that is based on optionally weaving dynamic data into static html files via Cloudflare's HTMLRewrite API, but is also compatible with client-side rendering using DOM API's.  So this raises a number of scenarios an xtal element needs to consider.
+*Mount* infers what it needs to do as much as possible by looking at the circumstances in which it finds itself (during the constructor) -- whether shadowDOM is already present, for example.
 
-Some of the scenarios listed below can happen in combination, some are mutually exclusive.  It would make for a complex Venn diagram:
-
-1.  Minimal server-side rendering.  Server only creates an instance of the tag, and sets some attributes, and the light children.
-2.  Limited Shadow DOM server-side rendering, limited to pasting in the Shadow DOM defined in the static html file, without any attempt to do any of the binding defined within, of which there are some beyond slot mapping.
-3.  Limited Shadow DOM server-side rendering, but the Shadow DOM requires no dynamic adjustments.
-4.  A full-blown server-side rendering solution of only one initial instance, complete with applying the binding instructions. 
-5.  A full-blown server-side rendering solution of all instances of the component.
-6.  The full state needed for rendering is provided as a combination of JSON-serialized attributes and light children.
-7.  Less than the full state is defined within the geographical boundaries of the element.  Instead, some separate elements (sibling or parent) are used to integrate part of the state, including non-JSON serializable settings.
-
-Only scenarios 3, 4 (first instance) and 5 do not require a first pass update render on the client-side.  We need a way for the server to indicate this clearly to the client side instance.
-
-Scenario 7 makes things complicated, as it becomes difficult to know *when* to do the first update render.  The safe thing would be rerender each time pieces of the state are passed in.  But that isn't optimal.  This is the use-case that is central to the defer-hydration proposal (I think).
-
-trans-render makes a clear division between main template cloning,  hydrating rendering, which involves adding event handlers, pulling in templates, vs update handling, reacting to prop changes.
-
-<table>
-    <caption>Indications</caption>
-    <thead>
-        <tr>
-            <th>Scenario</th>
-            <th>Server-side attributes</th>
-            <th>Actions performed</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>No server-side rendering, no planning-ahead defer-hydration hints</td>
-            <td>None</td>
-            <td>Do main template cloning, Do Init Render, Update Render</td>
-        </tr>
-        <tr>
-            <td>Server-side rendering, copy-paste, no binding</td>
-            <td>defer-hydration=['' if 1 external setter, number of external setters if > 1, no attribute if none]</td>
-            <td>Only do Init Render, update transform after defer-hydration attribute removed.</td>
-        </tr>
-        <tr>
-            <td>Server-side rendering, copy-paste, with binding</td>
-            <td>defer-hydration=[Same as above], defer-rendering</td>
-            <td>Only do Init Render after defer-hydration attribute removed, skip update transform but remove defer-rendering the first time.</td>
-        </tr>
-    </tbody>
-
-</table>
+But *mount* does ask the end user to provide hints via two attributes:  "defer-hydration", which is part of the web community protocol, and which *mount* honors.  **More significantly, if ShadowDOM is *not* used, and the initial rendering needs to be done by the client, the developer needs to indicate this by adding attribute "csr"**.
 
 
 </details> <!-- SSR -->
