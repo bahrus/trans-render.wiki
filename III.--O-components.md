@@ -196,3 +196,6 @@ There is a weak argument that "cluttering" the class with all these methods make
 3.  [purr-sist](https://github.com/bahrus/purr-sist) [TODO]
 4.  (Various charting web components)[TODO]
 
+
+
+[<= Signals vs Roundabouts](https://github.com/bahrus/trans-render/wiki/II.--Signals-vs-Roundabouts)  [=> Debugging](https://github.com/bahrus/trans-render/wiki/IV.--Debugging)
