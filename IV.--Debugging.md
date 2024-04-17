@@ -6,7 +6,7 @@ For starts, right clicking on an element, selecting inspect, which shows the con
 
 Chrome has an obscure development tab, "Properties" that can help with discovering things that are attached to the element in question.
 
-Because O-based web components don't encourage the traditional flow of being able to flow from one function to all it's dependencies, you are advised to become familiar with Chrome's code coverage tab.  At shows quite clearly what parts of the code got hit, which can help to quickly get a overview picture of where the code is getting stuck.
+Because O-based web components don't encourage the traditional flow of being able to flow from one function to all it's dependencies, you are advised to become familiar with Chrome's code coverage tab.  It shows quite clearly what parts of the code got hit, which can help to quickly get a overview picture of where the code is getting stuck.
 
 
 
