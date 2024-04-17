@@ -192,7 +192,7 @@ There is a weak argument that "cluttering" the class with all these methods make
 ## Other O-based web components in the wild:
 
 1.  [fetch-for](https://github.com/bahrus/fetch-for)
-2.  [ob-session](https://github.com/bahrus/ob-session) [TODO]
+2.  [ob-session](https://github.com/bahrus/ob-session) [code](https://github.com/bahrus/ob-session/blob/master/ob-session.ts) and [config](https://github.com/bahrus/ob-session/blob/master/config.ts)
 3.  [purr-sist](https://github.com/bahrus/purr-sist) [TODO]
 4.  (Various charting web components)[TODO]
 
