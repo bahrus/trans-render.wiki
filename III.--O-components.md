@@ -198,4 +198,4 @@ There is a weak argument that "cluttering" the class with all these methods make
 
 
 
-[<= Signals vs Roundabouts](https://github.com/bahrus/trans-render/wiki/II.--Signals-vs-Roundabouts)  [=> Debugging](https://github.com/bahrus/trans-render/wiki/IV.--Debugging)
+[<= Signals vs Roundabouts](II.--Signals-vs-Roundabouts)  [=> Debugging](IV.--Debugging)

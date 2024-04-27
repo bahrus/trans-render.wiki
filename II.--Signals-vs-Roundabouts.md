@@ -114,9 +114,9 @@ So yes, we are still "clinging" to the notion that EventTargets are useful, desp
 
 So to make this concern seem, perhaps, overly alarmist, we add one more "soft" requirement to make the view model be roundabout ready -- the propagator should emit event named ~['abort'](https://github.com/whatwg/dom/issues/784)~ "disconnectedCallback" exclusively when all listeners should be aborted. So emitting this event name in the disconnectedCallback lifecycle event is highly encouraged. 
 
-## Compacts
+## Compacts [WIP]
 
-compacts is a portmanteau of computed actions, and the fully qualified name is really "declarative, computed actions between two members of the view model".
+compacts is a portmanteau of computed actions, and the fully qualified name is really "declarative, computed actions between two members of the view model that are annoying to have to write out".
 
 "compacts" look as follows:
 
@@ -125,10 +125,12 @@ export class MoodStone extends O implements IMoodStoneActions {
     static override config: OConfig<IMoodStoneProps, IMoodStoneActions> = {
         ...
         compacts:{
-            isHappy_to_isNotHappy: 'negate',
-            data_to_dataLength: 'length',
-            dataLength_to_echoLength: 'echo',
-            age_to_ageChangedToggle: 'toggle',
+            negate_isHappy_to_isNotHappy: 0, //negates non boolean to boolean, if 1 only does so if true or false
+            passLengthOf_data_to_dataLength: 0,  // if data is null, set it to the rhs value
+            echo_dataLength_to_someOtherLength: 20, // duration in milliseconds before it happens
+            // onchangeOf and toggle are the "key words" here, age and agechangedToggle are the props
+            // the number on the rhs is the delay to apply, if any
+            onchangeOf_age_toggle_ageChangedToggle: 0, 
             age_to_ageChangeCount: 'inc',
         }
     }

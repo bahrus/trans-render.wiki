@@ -1615,3 +1615,5 @@ This would allow for inline JS expressions, as we've provided examples for above
 The default "scope" for each instance of the tag is the parent element (but other options can be specified via the scope attribute/property).  If no parent element is found, then it defaults to the the Shadow Root.
 
 The default "model" is the web component "host", but we can also specify a (relative) scope indicator, so that the source of the model can come from a peer element inside the Shadow Root.  
+
+[<= Signals vs Roundabouts](IV.--Debugging)  [=> Debugging](VI.--Mount‐based-web-components)
