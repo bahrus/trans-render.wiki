@@ -321,7 +321,7 @@ export class TimeTicker{
             {
                 ifAllOf: ['ticks'],
                 do: 'getNextValOfLoop',
-                pass: ['idx', 0, 'repeat', 1, true]
+                pass: ['idx', 0, 'repeat', 1, true],
                 assignTo: ['idx', 'disabled', 'enabled']
             }
         ]
@@ -331,45 +331,9 @@ export class TimeTicker{
 }
 ```
 
-For string members of the pass array, if the string resolves to a member of the class, it dynamically passes that value.  Otherwise, it passes the sting literal.  To pass a string literal even if there is a member of the class with that name, wrap the string in a template literal:  '`hello`'
+For string members of the pass array, if the string resolves to a member of the class, it dynamically passes that value.  Otherwise, it passes the string literal.  To pass a string literal even if there is a member of the class with that name, wrap the string in a template literal:  '`hello`'
 
 To pass self, use '$0'.
 
 [<= Preramble](https://github.com/bahrus/trans-render/wiki/I.--Preramble)  [=> O-Components](https://github.com/bahrus/trans-render/wiki/III.--O-components)
 
-## ~Onsets~ Deprecated [WIP]
-
-Because roundabout creates getter/setters automatically (or more typically a web component library does the same and passes that in as a view model), the developer will find it somewhat inconvenient (but not impossible) to define their own getters and setters manually via the platform ([TODO]: document how).
-
-But the need to interject some calculating logic in the setters is quite common.  This is what "PS" config setting provides:  A way of mapping a change of a property to an action method.  If the action method returns an object, that object is merged into the view model.
-
-```TypeScript
-interface IMoodStoneProps{
-    isHappy: boolean,
-    age: number,
-    
-}
-
-interface IMoodStoneActions{
-    incAge(self: this): Partial<IMoodStoneProps>
-}
-
-export class MoodStone extends O implements IMoodStoneActions {
-    static override config: OConfig<IMoodStoneProps & IMoodStoneETs, IMoodStoneActions, IMoodStoneETs> = {
-        ...
-        onsets:{
-            isHappy_to_incAge: 1
-        },
-    }
-
-    incAge({age: oldAge}: this): Partial<IMoodStoneProps> {
-        return {
-            age: oldAge + 1
-        } as Partial<IMoodStoneProps>
-    }
-}
-```
-
-If the RHS is the number "0", then the action method is called every time the watched property changes.  If the RHS is the number "1", as shown above, then the action method is called only when the source property is truthy.
-
-[TODO] Provide an example
