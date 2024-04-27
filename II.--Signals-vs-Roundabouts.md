@@ -130,8 +130,9 @@ export class MoodStone extends O implements IMoodStoneActions {
             echo_dataLength_to_someOtherLength: 20, // duration in milliseconds before it happens
             // onchangeOf and toggle are the "key words" here, age and agechangedToggle are the props
             // the number on the rhs is the delay to apply, if any
-            onchangeOf_age_toggle_ageChangedToggle: 0, 
-            age_to_ageChangeCount: 'inc',
+            onchangeOf_age_toggle_ageChangedToggle: 0,
+            //rhs specifies amount to increment, which could even be negative!
+            inc_ageChangeCount_when_age_changes: 1,
         }
     }
     
