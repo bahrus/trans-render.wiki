@@ -116,7 +116,7 @@ So to make this concern seem, perhaps, overly alarmist, we add one more "soft" r
 
 ## Compacts [WIP]
 
-compacts is a portmanteau of computed actions, and the fully qualified name is really "declarative, computed actions between two members of the view model that are annoying to have to write out".
+"Compacts" is a portmanteau of computed actions, and the fully qualified name is really "declarative, computed actions between two members of the view model that are annoying to have to write out".
 
 "compacts" look as follows:
 
@@ -125,14 +125,17 @@ export class MoodStone extends O implements IMoodStoneActions {
     static override config: OConfig<IMoodStoneProps, IMoodStoneActions> = {
         ...
         compacts:{
-            negate_isHappy_to_isNotHappy: 0, //negates non boolean to boolean, if 1 only does so if true or false
-            passLengthOf_data_to_dataLength: 0,  // if data is null, set it to the rhs value
+            
+            negate_isHappy_to_isNotHappy: 0, //delay before doing, if applicable
+            passLengthOf_data_to_dataLength: 0,  // if data is falsy, set it to the rhs value
             echo_dataLength_to_someOtherLength: 20, // duration in milliseconds before it happens
             // onchangeOf and toggle are the "key words" here, age and agechangedToggle are the props
             // the number on the rhs is the delay to apply, if any
             onchangeOf_age_toggle_ageChangedToggle: 0,
             //rhs specifies amount to increment, which could even be negative!
             inc_ageChangeCount_when_age_changes: 1,
+            //rhs indicates delay if any
+            when_age_changes_invoke_birthdayParty: 0
         }
     }
     
@@ -141,42 +144,6 @@ export class MoodStone extends O implements IMoodStoneActions {
 
 So here, the compact is saying "bind the isHappy property of the custom element view model to the isNotHappy property, by negating the former and setting that value to the latter.
 
-## Onsets 
-
-Because roundabout creates getter/setters automatically (or more typically a web component library does the same and passes that in as a view model), the developer will find it somewhat inconvenient (but not impossible) to define their own getters and setters manually via the platform ([TODO]: document how).
-
-But the need to interject some calculating logic in the setters is quite common.  This is what "Onsets" provide:  A way of mapping a change of a property to an action method.  If the action method returns an object, that object is merged into the view model.
-
-```TypeScript
-interface IMoodStoneProps{
-    isHappy: boolean,
-    age: number,
-    
-}
-
-interface IMoodStoneActions{
-    incAge(self: this): Partial<IMoodStoneProps>
-}
-
-export class MoodStone extends O implements IMoodStoneActions {
-    static override config: OConfig<IMoodStoneProps & IMoodStoneETs, IMoodStoneActions, IMoodStoneETs> = {
-        ...
-        onsets:{
-            isHappy_to_incAge: 1
-        },
-    }
-
-    incAge({age: oldAge}: this): Partial<IMoodStoneProps> {
-        return {
-            age: oldAge + 1
-        } as Partial<IMoodStoneProps>
-    }
-}
-```
-
-If the RHS is the number "0", then the action method is called every time the watched property changes.  If the RHS is the number "1", as shown above, then the action method is called only when the source property is truthy.
-
-[TODO] Provide an example
 
 ## Wiring up EventTarget properties to other methods based on an event.
 
@@ -226,7 +193,6 @@ We can go in the opposite direction, away from a disciplined approach of making 
 ```Typescript
 
 export class MoodStone extends O implements IMoodStoneActions {
-    calcAgePlus10 = calcAgePlus10;
     static override config: OConfig<IMoodStoneProps> = {
         infractions: [({age}: IMoodStoneProps) => ({agePlus10: age + 10})]
     }
@@ -370,3 +336,40 @@ For string members of the pass array, if the string resolves to a member of the 
 To pass self, use '$0'.
 
 [<= Preramble](https://github.com/bahrus/trans-render/wiki/I.--Preramble)  [=> O-Components](https://github.com/bahrus/trans-render/wiki/III.--O-components)
+
+## ~Onsets~ Deprecated [WIP]
+
+Because roundabout creates getter/setters automatically (or more typically a web component library does the same and passes that in as a view model), the developer will find it somewhat inconvenient (but not impossible) to define their own getters and setters manually via the platform ([TODO]: document how).
+
+But the need to interject some calculating logic in the setters is quite common.  This is what "PS" config setting provides:  A way of mapping a change of a property to an action method.  If the action method returns an object, that object is merged into the view model.
+
+```TypeScript
+interface IMoodStoneProps{
+    isHappy: boolean,
+    age: number,
+    
+}
+
+interface IMoodStoneActions{
+    incAge(self: this): Partial<IMoodStoneProps>
+}
+
+export class MoodStone extends O implements IMoodStoneActions {
+    static override config: OConfig<IMoodStoneProps & IMoodStoneETs, IMoodStoneActions, IMoodStoneETs> = {
+        ...
+        onsets:{
+            isHappy_to_incAge: 1
+        },
+    }
+
+    incAge({age: oldAge}: this): Partial<IMoodStoneProps> {
+        return {
+            age: oldAge + 1
+        } as Partial<IMoodStoneProps>
+    }
+}
+```
+
+If the RHS is the number "0", then the action method is called every time the watched property changes.  If the RHS is the number "1", as shown above, then the action method is called only when the source property is truthy.
+
+[TODO] Provide an example
