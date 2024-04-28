@@ -39,7 +39,11 @@ roundabout can JSON serialize much of the logic, making parsing the instructions
 
 In general, signals involve "busier" syntax that seems to be less declarative, especially less JSON serializable.  On the plus side, the developer can be far less disciplined.  
 
-Roundabouts encourage small, loosely coupled functions, which are easy to test (but may suffer from more bouncing around), and the code is far more "clean."  It requires more disciplined patience from the developer, but it allows for a large solution space of code-free declarative solutions. While the argument against signals weakens if it becomes part of the underlying platform (in particular, escaping the charge of getting stuck in proprietary vendor lock-in land), I still think the argument has some relevance.
+Roundabouts encourage small, loosely coupled functions, which are easy to test (but may suffer from more bouncing around), and the code is far more "clean", in the sense that there are no api calls required to worry about.  Just focus in what output you want merged into the view model, and leave it at that.  
+
+It requires more disciplined patience from the developer, but it allows for a large solution space of code-free declarative solutions. 
+
+While the argument against signals weakens if it becomes part of the underlying platform (in particular, escaping the charge of getting stuck in proprietary vendor lock-in land), I still think the argument of requiring the code to integrate with signals has a kind of "coupling" cost. 
 
 roundabout "guesses" when the developer wants to call the functions to compute new values, if not specified, based on the lhs of the arrow expressions.  But developers can take hold of the reigns, and be more explicit:
 
@@ -48,10 +52,10 @@ const [vm, propagator] = await roundabout(
     {   
         vm: {element, isEven, parity, effect},
         propagator,
-        onset:{
-            count_to_isEven: 0, //call whenever count changes
-            isEven_to_parity: 1 //only call if isEven is truthy
-        },
+        compacts: {
+            when_count_changes_invoke_isEven: 0,
+            when_isEven_changes_invoke_parity: 0
+        }
         actions:{
             effect: {
                 ifAllOf: ['count', 'isEven', 'parity']
@@ -207,7 +211,7 @@ export class MoodStone extends O implements IMoodStoneActions {
 
 Another kind of arrow function roundabout recognizes are "positractions" -- a portmanteau of "positional" and "interactions".  The examples above have relied on linking to functionality that is intimately aware of the structure of the view model.
 
-But much functionality we want to reuse would be benefit if it could be written in a purely generic manner, completely viewModel neutral.  For example, suppose we want to reuse a function that takes the maximum of two values and applies it to a third value?  We do so as follows:
+But much functionality we want to share within an application and even across applications can be written in a purely generic manner, completely viewModel neutral.  For example, suppose we want to reuse a function that takes the maximum of two values and applies it to a third value?  We do so as follows:
 
 
 ```TypeScript
@@ -221,8 +225,8 @@ export class MoodStone extends O implements IMoodStoneActions {
     static override config: OConfig<IMoodStoneProps, IMoodStoneActions> = {
         positractions: [
             {
-                do: Math.max,
                 ifKeyIn: ['age', 'heightInInches'],
+                do: Math.max,
                 assignTo: ['maxOfAgeAndHeightInInches']
             }
         ]
@@ -253,8 +257,8 @@ export class MoodStone extends O implements IMoodStoneActions {
     static override config: OConfig<IMoodStoneProps, IMoodStoneActions> = {
         positractions: [
             {
-                do: 'max',
                 ifKeyIn: ['age', 'heightInInches'],
+                do: 'max',
                 //pass: ['age', 'heightInInches'],
                 assignTo: ['maxOfAgeAndHeightInInches']
             }
