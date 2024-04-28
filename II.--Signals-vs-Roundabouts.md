@@ -120,7 +120,24 @@ So to make this concern seem, perhaps, overly alarmist, we add one more "soft" r
 
 ## Compacts [WIP]
 
-"Compacts" is a portmanteau of computed actions, and the fully qualified name is really "declarative, computed actions between two members of the view model that are annoying to have to write out".
+"Compacts" is a portmanteau of computed actions, and the fully qualified name is really "declarative, computed actions between two members of the view model that are annoying to have to write out every time".
+
+Let's say our view model looks like this:
+
+```Typescript
+interface MoodStoneProps{
+    isHappy: boolean,
+    isNotHappy: boolean,
+    data: Array<UppersAndDowners>,
+    dataLength: number,
+    readyToPartyTonight: boolean,
+    age: number,
+}
+
+interface MoodStoneActions{
+    throwBirthdayParty(self: this): Partial<MoodStoneProps>
+}
+```
 
 "compacts" look as follows:
 
@@ -129,17 +146,21 @@ export class MoodStone extends O implements IMoodStoneActions {
     static override config: OConfig<IMoodStoneProps, IMoodStoneActions> = {
         ...
         compacts:{
-            
-            negate_isHappy_to_isNotHappy: 0, //delay before doing, if applicable
-            passLengthOf_data_to_dataLength: 0,  // if data is falsy, set it to the rhs value
+            //rhs indicates delay if any
+            when_age_changes_invoke_throwBirthdayParty: 0
+            //rhs indicates delay if any
+            negate_isHappy_to_isNotHappy: 0,
+            //rhs indicates delay if any
             echo_dataLength_to_someOtherLength: 20, // duration in milliseconds before it happens
+            // if data is falsy, set dataLength to the rhs value
+            passLengthOf_data_to_dataLength: 0,  
+            
             // onchangeOf and toggle are the "key words" here, age and agechangedToggle are the props
             // the number on the rhs is the delay to apply, if any
-            onchangeOf_age_toggle_ageChangedToggle: 0,
+            on_change_of_age_toggle_ageChangedToggle: 0,
             //rhs specifies amount to increment, which could even be negative!
             inc_ageChangeCount_when_age_changes: 1,
-            //rhs indicates delay if any
-            when_age_changes_invoke_birthdayParty: 0
+            
         }
     }
     
