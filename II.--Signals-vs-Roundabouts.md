@@ -153,13 +153,13 @@ export class MoodStone extends O implements IMoodStoneActions {
             //rhs indicates delay if any
             echo_dataLength_to_someOtherLength: 20, // duration in milliseconds before it happens
             // if data is falsy, set dataLength to the rhs value
-            passLengthOf_data_to_dataLength: 0,  
+            pass_length_of_data_to_dataLength: 0,  
             
             // onchangeOf and toggle are the "key words" here, age and agechangedToggle are the props
             // the number on the rhs is the delay to apply, if any
             on_change_of_age_toggle_ageChangedToggle: 0,
             //rhs specifies amount to increment, which could even be negative!
-            inc_ageChangeCount_when_age_changes: 1,
+            when_age_changes_inc_ageChangeCount_by: 1,
             
         }
     }
