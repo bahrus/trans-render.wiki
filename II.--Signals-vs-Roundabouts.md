@@ -189,7 +189,7 @@ Infractions and Positractions don't open anything up that couldn't be done with 
 
 ### Infractions
 
-Infractions are inferred reactions, where we "parse" the left hand side of the arrow function in order to determine which parameters it depends on.
+Infractions are inferred reactions, where we "parse" the left hand side of the arrow function or method, in order to determine which parameters it depends on.
 
 ```Typescript
 const calcAgePlus10: PropsToPartialProps<IMoodStoneProps> = ({age}: IMoodStoneProps) => ({agePlus10: age + 10});
