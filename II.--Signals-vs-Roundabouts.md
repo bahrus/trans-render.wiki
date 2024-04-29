@@ -20,22 +20,25 @@ Roundabouts:
 <img align="right" src="https://www.trafficdepot.ca/wp-content/uploads/2020/08/reg6bb.png" width="100px">
 
 ```JavaScript
-const isEven = ({counter}) => ({isEven: counter & 1 === 0});
-const parity = ({isEven}) => ({parity: isEven ? 'even' : 'odd'});
-const effect = ({parity}) => ({'?.element?.innerText': parity});
+const infractions = [({counter}) => ({isEven: counter & 1 === 0}),
+    ({isEven}) => ({parity: isEven ? 'even' : 'odd'}),
+    ({parity}) => ({'?.element?.innerText': parity})];
 
-const [vm] = await roundabout({propagate: {count: 0}}, [ isEven, parity, effect ]);
+const [vm] = await roundabout({propagate: {count: 0}}, infractions);
 
+// Simulate external updates to counter...
 setInterval(() => vm.count++, 1000);
 ```
 
+"infractions" is a portmanteau of "inferred reactions".
+
 ## Somewhat biased(?) comparison
 
-Both examples above require the same number of statements.  But most statements, where the developer spends more eyeball time, are smaller with roundabouts, are easier to test, and involve less distracting binding noise.  One statement is admittedly a bit larger.
+Both examples above require about the same number of lines of code.  But most statements, where the developer spends more eyeball time, are smaller with roundabouts, are easier to test, and involve less distracting binding noise.  One statement is admittedly a bit larger.
 
 For both examples, all the functions are side effect free and don't do any state mutation at all.  They are purely functional.
 
-roundabout can JSON serialize much of the logic, making parsing the instructions easier on the browser.
+As we will see below, roundabout can JSON serialize much of the logic, making parsing the instructions easier on the browser.
 
 In general, signals involve "busier" syntax that seems to be less declarative, especially less JSON serializable.  On the plus side, the developer can be far less disciplined.  
 
