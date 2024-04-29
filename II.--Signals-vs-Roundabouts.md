@@ -30,7 +30,7 @@ const [vm] = await roundabout({propagate: {count: 0}}, infractions);
 setInterval(() => vm.count++, 1000);
 ```
 
-"infractions" is a portmanteau of "inferred reactions".
+"infractions" is a portmanteau of "inferred reactions".  We are taking advantage of the left hand side expression of the arrow functions, which are easy to parse (and won't break from minification), which provides all the information we need in order to determine when they need to be called.
 
 ## Somewhat biased(?) comparison
 
@@ -187,7 +187,7 @@ Infractions and Positractions don't open anything up that couldn't be done with 
 
 ### Infractions
 
-Infractions are inferred actions, where we "parse" the left hand side of the arrow function in order to determine which parameters it depends on.
+Infractions are inferred reactions, where we "parse" the left hand side of the arrow function in order to determine which parameters it depends on.
 
 ```Typescript
 const calcAgePlus10: PropsToPartialProps<IMoodStoneProps> = ({age}: IMoodStoneProps) => ({agePlus10: age + 10});
