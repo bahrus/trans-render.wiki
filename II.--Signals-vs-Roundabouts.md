@@ -30,7 +30,7 @@ const [vm] = await roundabout({propagate: {count: 0}}, infractions);
 setInterval(() => vm.count++, 1000);
 ```
 
-"infractions" is a portmanteau of "inferred reactions".  We are taking advantage of the left hand side expression of the arrow functions, which are easy to parse (and won't break from minification), which provides all the information we need in order to determine when they need to be called.
+"infractions" is a portmanteau of "inferred reactions".  We are taking advantage of the left hand side expression of the arrow functions, which is easy to parse (and won't break from minification), which typically provides all the information we need in order to determine when they need to be called.
 
 ## Somewhat biased(?) comparison
 
