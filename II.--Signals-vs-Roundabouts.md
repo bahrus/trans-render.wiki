@@ -123,7 +123,7 @@ So to make this concern seem, perhaps, overly alarmist, we add one more "soft" r
 
 ## Compacts [WIP]
 
-"Compacts" is a portmanteau of computed actions, and the fully qualified name is really "declarative, computed actions between two members of the view model that are annoying to have to write out every time".
+"Compacts" refers to one-way "agreements" between two members of the view model.
 
 Let's say our view model looks like this:
 
@@ -133,8 +133,11 @@ interface MoodStoneProps{
     isNotHappy: boolean,
     data: Array<UppersAndDowners>,
     dataLength: number,
+    someOtherLength: number,
     readyToPartyTonight: boolean,
     age: number,
+    ageChanged: boolean,
+    ageChangeCount: number,
 }
 
 interface MoodStoneActions{
@@ -146,19 +149,20 @@ interface MoodStoneActions{
 
 ```TypeScript
 export class MoodStone extends O implements IMoodStoneActions {
-    static override config: OConfig<IMoodStoneProps, IMoodStoneActions> = {
+    static override config: OConfig<MoodStoneProps, MoodStoneActions> = {
         ...
         compacts:{
             //rhs indicates delay if any
             when_age_changes_invoke_throwBirthdayParty: 0
             //rhs indicates delay if any
             negate_isHappy_to_isNotHappy: 0,
-            //rhs indicates delay if any
-            echo_dataLength_to_someOtherLength: 20, // duration in milliseconds before it happens
             // if data is falsy, set dataLength to the rhs value
-            pass_length_of_data_to_dataLength: 0,  
+            pass_length_of_data_to_dataLength: 0,
+            //rhs indicates delay if any before echoing the value
+            echo_dataLength_to_someOtherLength: 20, 
+              
             
-            // onchangeOf and toggle are the "key words" here, age and agechangedToggle are the props
+            // on_change_of and toggle are the "key words" here, age and agechangedToggle are the props
             // the number on the rhs is the delay to apply, if any
             on_change_of_age_toggle_ageChangedToggle: 0,
             //rhs specifies amount to increment, which could even be negative!
@@ -169,8 +173,6 @@ export class MoodStone extends O implements IMoodStoneActions {
     
 }
 ```
-
-So here, the compact is saying "bind the isHappy property of the custom element view model to the isNotHappy property, by negating the former and setting that value to the latter.
 
 
 ## Wiring up EventTarget properties to other methods based on an event.
@@ -193,8 +195,14 @@ Infractions are inferred reactions, where we "parse" the left hand side of the a
 const calcAgePlus10: PropsToPartialProps<IMoodStoneProps> = ({age}: IMoodStoneProps) => ({agePlus10: age + 10});
 
 export class MoodStone extends O implements IMoodStoneActions {
+    doSearch({searchString}){
+        return {
+            foundIt: true,
+            hereItIs: element
+        }
+    }
     static override config: OConfig<IMoodStoneProps> = {
-        infractions: [calcAgePlus10]
+        infractions: [calcAgePlus10, doSearch]
     }
 }
 ```
