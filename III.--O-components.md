@@ -19,7 +19,6 @@ import {dispatchEvent} from 'trans-render/positractions/dispatchEvent.js';
 
 export class TimeTicker extends O implements Actions{
     static override config: OConfig<AllProps, Actions, EventTargetProps> = {
-        name: 'time-ticker',
         propDefaults:{
             ticks: 0,
             idx: -1,
