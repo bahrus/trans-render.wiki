@@ -174,6 +174,9 @@ export class MoodStone extends O implements IMoodStoneActions {
 }
 ```
 
+> [!NOTE]
+> Compacts that invoke a method, like the first example, can't be mixed with actions that are tied to the same method, as it creates too much ambiguity, and would thus defeat the purpose of providing better developer ergonomics.
+
 
 ## Wiring up EventTarget properties to other methods based on an event.
 
