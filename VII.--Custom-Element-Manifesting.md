@@ -1,3 +1,3 @@
 [TODO]
 
-[<= Mount based web components](V.--Mount‐observing-transforms)  [=> Directed Scoped Specifiers](VII.--Custom-Element-Manifesting)
+[<= Mount based web components](VI.--Mount‐based-web-components)  [=> Directed Scoped Specifiers](VIII.--Directed-Scoped-Specifiers)
