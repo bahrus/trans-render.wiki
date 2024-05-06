@@ -20,7 +20,17 @@ Steps:
 
 3.  The custom element manifest generator we use is keyed off of the typescript types file, in addition to the config object used to define the (JSON-serializable) features of the web component.  
 
+To link the two together, you will need to write a little bit of code in your project:
 
+```Typescript
+import { analyze } from './node_modules/may-it-be/analyze.js';
+import { resolve } from "path";
+import {config} from './config.js';
+import * as fs from 'fs';
+const info = analyze(resolve("types.d.ts"), config);
+const cem =  JSON.stringify(info.package, null, 2);
+fs.writeFileSync('./custom-elements.json', cem, {encoding: 'utf-8'});
+```
 
 
 [<= Mount based web components](VI.--Mount‐based-web-components)  [=> Directed Scoped Specifiers](VIII.--Directed-Scoped-Specifiers)
