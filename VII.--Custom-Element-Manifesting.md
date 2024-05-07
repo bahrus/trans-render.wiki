@@ -20,7 +20,7 @@ Steps:
 
 3.  The custom element manifest generator we use is keyed off of the typescript types file, in addition to the config object used to define the (JSON-serializable) features of the web component.  
 
-To link the two together, you will need to write a little bit of code in your project:
+To link the two together, you will need to write a little bit of code in your project.  Suggested name:  doc.js:
 
 ```Typescript
 import { analyze } from './node_modules/may-it-be/analyze.js';
@@ -31,6 +31,21 @@ const info = analyze(resolve("types.d.ts"), config);
 const cem =  JSON.stringify(info.package, null, 2);
 fs.writeFileSync('./custom-elements.json', cem, {encoding: 'utf-8'});
 ```
+
+4.  For this to work, the typings file must conform to some conventions (following the ruby on rails model of convention being easier than configuration):
+
+Define one interface for where all the public properties are defined, including read only props that the end user would be expected to set dynamically via setters or through setting attributes, and give it the name "AllProps".  
+
+5.  Add a script to package.json:
+
+```JSON
+  "scripts": {
+    ...
+    "doc": "node doc.js"
+  },
+```
+
+
 
 
 [<= Mount based web components](VI.--Mount‐based-web-components)  [=> Directed Scoped Specifiers](VIII.--Directed-Scoped-Specifiers)
