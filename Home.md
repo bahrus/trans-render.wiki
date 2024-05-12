@@ -8,6 +8,6 @@ The desire to avoid burdening the developer to have to juggle lots of import map
 
 Constructive suggestions welcome.
 
-[=> Preamble](https://github.com/bahrus/trans-render/wiki/I.--Preramble)
+[=> Preramble](https://github.com/bahrus/trans-render/wiki/I.--Preramble)
 
 

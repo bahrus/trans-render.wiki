@@ -184,6 +184,14 @@ One example of the kind of complexity that roundabouts can handle cleanly is cre
 
 How would this look?  Let's take a look at an example:
 
+```TypeScript
+handlers: {
+    timeEmitter_to_incTicks_on: 'value-changed'
+},
+```
+
+This is saying:  When property with name timeEmitter is set to an event target (or weak ref), add an event handler with event 'value-changed' and when that event fires, invoke method 'incTicks'.  And do cleanup as necessary. 
+
 This is demonstrated by the [first web component in the universe to use roundabout](https://github.com/bahrus/time-ticker/blob/baseline/time-ticker.ts).
 
 ## Infractions and Positractions
