@@ -168,9 +168,7 @@ export class MoodStone extends O implements IMoodStoneActions {
             //rhs specifies amount to increment, which could even be negative!
             when_age_changes_inc_ageChangeCount_by: 1,
 
-            on_click_of_$0_inc_clickCount_by: 1, //TODO
-
-            on_eventProp_of_enhancedElement_inc_clickCount_by: 1, //TODO
+            
             
         }
     }
@@ -198,7 +196,15 @@ This is saying:  When property with name timeEmitter is set to an event target (
 
 This is demonstrated by the [first web component in the universe to use roundabout](https://github.com/bahrus/time-ticker/blob/baseline/time-ticker.ts).
 
-### Conditional 
+## Hitches
+
+Whereas "Compacts" allow us to connect two members of the view model together, hitches allow us to coordinate three members.
+
+```TypeScript
+hitch:{
+    when_enhancedElement_emits_eventProp_inc_ageCount_by: 1
+}
+```
 
 ## Infractions and Positractions
 
