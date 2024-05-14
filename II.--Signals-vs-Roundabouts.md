@@ -167,6 +167,8 @@ export class MoodStone extends O implements IMoodStoneActions {
             when_age_changes_toggle_ageChangedToggle: 0,
             //rhs specifies amount to increment, which could even be negative!
             when_age_changes_inc_ageChangeCount_by: 1,
+
+            on_click_of_$0_inc_clickCount_by: 1, //TODO
             
         }
     }
@@ -193,6 +195,8 @@ handlers: {
 This is saying:  When property with name timeEmitter is set to an event target (or weak ref), add an event handler with event 'value-changed' and when that event fires, invoke method 'incTicks'.  And do cleanup as necessary. 
 
 This is demonstrated by the [first web component in the universe to use roundabout](https://github.com/bahrus/time-ticker/blob/baseline/time-ticker.ts).
+
+### Conditional 
 
 ## Infractions and Positractions
 
