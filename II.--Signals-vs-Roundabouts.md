@@ -20,17 +20,15 @@ Roundabouts:
 <img align="right" src="https://www.trafficdepot.ca/wp-content/uploads/2020/08/reg6bb.png" width="100px">
 
 ```JavaScript
-const infractions = [({counter}) => ({isEven: counter & 1 === 0}),
+const rxns = [({counter}) => ({isEven: counter & 1 === 0}),
     ({isEven}) => ({parity: isEven ? 'even' : 'odd'}),
     ({parity}) => ({'?.element?.innerText': parity})];
 
-const [vm] = await roundabout({propagate: {count: 0}}, infractions);
+const [vm] = await roundabout({propagate: {count: 0}}, rxns);
 
 // Simulate external updates to counter...
 setInterval(() => vm.count++, 1000);
 ```
-
-"infractions" is a portmanteau of "inferred reactions".  We are taking advantage of the left hand side expression of the arrow functions, which is easy to parse (and won't break from minification), which typically provides all the information we need in order to determine when they need to be called.
 
 ## Somewhat biased(?) comparison
 
@@ -121,7 +119,7 @@ So yes, we are still "clinging" to the notion that EventTargets are useful, desp
 
 So to make this concern seem, perhaps, overly alarmist, we add one more "soft" requirement to make the view model be roundabout ready -- the propagator should emit event named ~['abort'](https://github.com/whatwg/dom/issues/784)~ "disconnectedCallback" exclusively when all listeners should be aborted. So emitting this event name in the disconnectedCallback lifecycle event is highly encouraged. 
 
-## Compacts [WIP]
+## Compacts
 
 "Compacts" refers to one-way "agreements" between two members of the view model.
 
@@ -196,11 +194,18 @@ This is saying:  When property with name timeEmitter is set to an event target (
 
 This is demonstrated by the [first web component in the universe to use roundabout](https://github.com/bahrus/time-ticker/blob/baseline/time-ticker.ts).
 
-## Hitches
+## Hitches [TODO]
 
 Whereas "Compacts" allow us to connect two members of the view model together, hitches allow us to coordinate three members.
 
 ```TypeScript
+
+const model = {
+    enhancedElement: HTMLElement,
+    eventProp: 'click',
+    ageCount: 23
+};
+...
 hitch:{
     when_enhancedElement_emits_eventProp_inc_ageCount_by: 1
 }
@@ -212,7 +217,7 @@ Infractions and Positractions don't open anything up that couldn't be done with 
 
 ### Infractions
 
-Infractions are inferred reactions, where we "parse" the left hand side of the arrow function or method, in order to determine which parameters it depends on.
+Infractions is a portmanteau of "inferred reactions", where we "parse" the left hand side of the arrow function or method, in order to determine which parameters it depends on.
 
 ```Typescript
 const calcAgePlus10: PropsToPartialProps<IMoodStoneProps> = ({age}: IMoodStoneProps) => ({agePlus10: age + 10});
@@ -264,7 +269,7 @@ export class MoodStone extends O implements IMoodStoneActions {
 
 
 
-Another kind of arrow function roundabout recognizes are "positractions" -- a portmanteau of "positional" and "interactions".  The examples above have relied on linking to functionality that is intimately aware of the structure of the view model.
+Another kind of arrow function roundabout recognizes are "positractions" -- a portmanteau of "positional" and "reactions".  The examples above have relied on linking to functionality that is intimately aware of the structure of the view model.
 
 But much functionality we want to share within an application and even across applications can be written in a purely generic manner, completely viewModel neutral.  For example, suppose we want to reuse a function that takes the maximum of two values and applies it to a third value?  We do so as follows:
 
