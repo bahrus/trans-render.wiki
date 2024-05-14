@@ -169,6 +169,8 @@ export class MoodStone extends O implements IMoodStoneActions {
             when_age_changes_inc_ageChangeCount_by: 1,
 
             on_click_of_$0_inc_clickCount_by: 1, //TODO
+
+            on_eventProp_of_enhancedElement_inc_clickCount_by: 1, //TODO
             
         }
     }
