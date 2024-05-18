@@ -194,9 +194,9 @@ This is saying:  When property with name timeEmitter is set to an event target (
 
 This is demonstrated by the [first web component in the universe to use roundabout](https://github.com/bahrus/time-ticker/blob/baseline/time-ticker.ts).
 
-## Hitches [TODO]
+## Hitches
 
-Whereas "Compacts" allow us to connect two members of the view model together, hitches allow us to coordinate three members.
+Whereas "Compacts" allow us to connect *two* members of the view model together, hitches allow us to coordinate *three* members.
 
 ```TypeScript
 
