@@ -158,7 +158,9 @@ export class MoodStone extends O implements IMoodStoneActions {
             pass_length_of_data_to_dataLength: 0,
             //rhs indicates delay if any before echoing the value
             echo_dataLength_to_someOtherLength: 20, 
-              
+            
+            //rhs is a property that specifies how long to wait
+            echo_inputCount_to_inputCountEcho_after: debounceInterval,  //TODO
             
             
             // the number on the rhs is the delay to apply, if any
@@ -208,7 +210,6 @@ const model = {
 ...
 hitch:{
     when_enhancedElement_emits_eventProp_inc_ageCount_by: 1,
-    echo_inputCount_to_inputCountEcho_after: debounceInterval,  //TODO
 }
 ```
 
