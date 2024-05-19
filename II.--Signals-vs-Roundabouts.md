@@ -207,7 +207,8 @@ const model = {
 };
 ...
 hitch:{
-    when_enhancedElement_emits_eventProp_inc_ageCount_by: 1
+    when_enhancedElement_emits_eventProp_inc_ageCount_by: 1,
+    echo_inputCount_to_inputCountEcho_after: debounceInterval,  //TODO
 }
 ```
 
