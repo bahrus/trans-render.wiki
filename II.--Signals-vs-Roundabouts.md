@@ -160,7 +160,7 @@ export class MoodStone extends O implements IMoodStoneActions {
             echo_dataLength_to_someOtherLength: 20, 
             
             //rhs is a property that specifies how long to wait
-            echo_inputCount_to_inputCountEcho_after: debounceInterval,  //TODO
+            echo_inputCount_to_inputCountEcho_after: debounceInterval,  
             
             
             // the number on the rhs is the delay to apply, if any
