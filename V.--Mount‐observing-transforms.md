@@ -993,7 +993,40 @@ This automatically causes the beSearching enhancement to become attached (assumi
 
 ### Example 6e - beEnhanced enhancements, part 2 [TODO]
 
-We can leverage the EMC (enhancement mount configuration) that [be-hive]()
+A Schrödinger paradox that I've been waffling over for the past two years or so, is a question I don't know the "correct" answer to.   Is it better, when creating a web component that will repeat thousands of times on the page, to "inline" behaviors/enhancements, versus using the power of "binding from a distance," where we identify which elements to enhance by id, say, and attach the behavior/enhancements "quietly", passing in the configuration via a single JavaScript Object, rather than via one or more string attributes which must be parsed?  Are the benefits of the latter approach significant enough that it is worth creating a complex build system the developer must learn, and tear hair out over when things don't work properly?
+
+The biggest concern I have is with the parsing of the string.
+
+Consider this example
+
+```html
+<ways-of-science itemscope>
+    <carrot-nosed-woman></carrot-nosed-woman>
+    <a-duck></a-duck>
+    <template 
+        be-switched='On when ~carrotNosedWoman::weight-change equals ~aDuck::molting.'>
+        <div>A witch!</div>
+        <div>Burn her!</div>
+    </template>
+</ways-of-science>
+```
+
+Advantages of keeping this "inline":
+
+1.  More transparent what is happening.  "Locality of behavior".
+2.  The tokens inside the attribute can actually be used for styling or attaching/configuring other enhancements/behaviors.
+3.  Easier to cut/copy and paste -- another benefit of "locality of behavior".
+
+Disadvantages:
+
+1.  Potentially a bit heavier to clone and render (adding more attributes that need to be tested when apply css matches).
+2.  While the statement is relatively small, it packs quite a bit of information that needs to be parsed each time.
+
+be-hive addresses point 2 of the disadvantages -- it supports caching the parsed object.  However, that is something that gets configured globally.  So what trans-render could add value with is:
+
+1.  Applying overriding config settings that affect all the instances within the MOSE script element.  This could be used to initiate cachching if it isn't already globally set to cache, and if there's only one instance of the behvarior/enhancement within the ShadowDOM'd custom element, it could be used to apply "default" props.
+
+We can leverage the EMC (enhancement mount configuration) that [be-hive](https://github.com/bahrus/b-hive) relies upon for a "guess-free" experience.
 
 ```TypeScript
 Transform<Model>(div, model, {
