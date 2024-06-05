@@ -774,7 +774,7 @@ Transform<Props, Actions>(form, model, {
 });
 ```
 
-So now we use the letter "a", short for **a**ddEventListener, or "user inter**a**ctions".
+So now we use the letter "a", short for **a**ddEventListener, or "**a**ct".
 
 ## Example 5b - Adding a single event listener, the most standard one
 
@@ -945,7 +945,6 @@ If you only need to "do" something, not "undo" or "forget about it", and you don
 ```
 
 
-
 ### Example 6c - Multiple enhancements 
 
 We can also specify an array of engagements:
@@ -971,7 +970,7 @@ We can also specify an array of engagements:
 }
 ```
 
-### Example 6d - beEnhanced enhancements, part 1
+### Example 6d - beEnhanced enhancements, part 1 [WIP]
 
 *trans-render* plays favorites with [be-enhanced](https://github.com/bahrus/be-enhanced) enhancements, for obvious reasons. 
 
@@ -992,7 +991,9 @@ This automatically causes the beSearching enhancement to become attached (assumi
 2.  We can attach be-enhanced enhancements (during engagement, one time only, constant values, no updates when the model changes)
 
 
-### Example 6e - beEnhanced enhancements, part 2
+### Example 6e - beEnhanced enhancements, part 2 [TODO]
+
+We can leverage the EMC (enhancement mount configuration) that [be-hive]()
 
 ```TypeScript
 Transform<Model>(div, model, {
