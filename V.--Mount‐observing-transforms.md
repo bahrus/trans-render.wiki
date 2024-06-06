@@ -993,7 +993,11 @@ This automatically causes the beSearching enhancement to become attached (assumi
 
 ### Example 6e - beEnhanced enhancements, part 2 [TODO]
 
-A Schrödinger paradox that I've been waffling over for the past two years or so, is a question I don't know the "correct" answer to.   Is it better, when creating a web component that will repeat thousands of times on the page, to "inline" behaviors/enhancements, versus using the power of "binding from a distance," where we identify which elements to enhance by id, say, and attach the behavior/enhancements "quietly", passing in the configuration via a single JavaScript Object, rather than via one or more string attributes which must be parsed?  Are the benefits of the latter approach significant enough that it is worth creating a complex build system the developer must learn, and tear hair out over when things don't work properly?
+A Schrödinger paradox that I've been waffling over for the past two years or so, is a question I don't know the "correct" answer to.   
+
+For those scenarios where we "have a choice", i.e. we control the HTML that we need to hydrate:
+
+Is it better, when creating a web component that will repeat thousands of times on the page, to "inline" behaviors/enhancements, versus using the power of "binding from a distance," where we identify which elements to enhance by id, say, and attach the behavior/enhancements "quietly", passing in the configuration via a single JavaScript Object, rather than via one or more string attributes which must be parsed?  Are the benefits of the latter approach significant enough that it is worth creating a complex build system the developer must learn, and tear hair out over when things don't work properly?
 
 The biggest concern I have is with the parsing of the string.
 
@@ -1026,19 +1030,18 @@ be-hive addresses point 2 of the disadvantages -- it supports caching the parsed
 
 1.  Applying overriding config settings that affect all the instances within the MOSE script element.  This could be used to initiate cachching if it isn't already globally set to cache, and if there's only one instance of the behvarior/enhancement within the ShadowDOM'd custom element, it could be used to apply "default" props.
 
+Anyway, even if doing so quietly isn't always better or is too much of a pain to bother, there are definitely scenarios where we don't have a choice, and we need to work with the HTML as is.  So for those scenarios we can apply the enhancement as follows:
+
 We can leverage the EMC (enhancement mount configuration) that [be-hive](https://github.com/bahrus/b-hive) relies upon for a "guess-free" experience.
 
 ```TypeScript
+import {emc} from 'be-searching/behivior.js';
 Transform<Model>(div, model, {
-    input: 
+    '# myInputElement': 
         {
-            s: '+beSearching.for', 
+            s: `${emc.enhPropKey}.for`, 
             o: 'searchText',
-            e: {
-                be: 'searching',
-                dep: () => import('be-searching/be-searching.js'),
-                waitForResolved: true
-            }
+            e: emc
         },
         
     
