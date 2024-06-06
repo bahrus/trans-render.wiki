@@ -1025,12 +1025,10 @@ Advantages of keeping this "inline":
 
 Disadvantages:
 
-1.  Potentially a bit heavier to clone and render (adding more attributes that need to be tested when apply css matches).
+1.  Potentially a bit heavier to clone and render (adding more attributes that need to be tested when applying css matches).
 2.  While the statement is relatively small, it packs quite a bit of information that needs to be parsed each time.
 
 be-hive addresses point 2 of the disadvantages -- it supports caching the parsed object.  However, that is something that gets configured globally.  So what trans-render could add value with is:
-
-1.  Applying overriding config settings that affect all the instances within the MOSE script element.  This could be used to initiate cachching if it isn't already globally set to cache, and if there's only one instance of the behvarior/enhancement within the ShadowDOM'd custom element, it could be used to apply "default" props.
 
 Anyway, even if doing so quietly isn't always better or is too much of a pain to bother, there are definitely scenarios where we don't have a choice, and we need to work with the HTML as is.  So for those scenarios we can apply the enhancement as follows:
 
@@ -1050,7 +1048,7 @@ Transform<Model>(div, model, {
 });
 ```
 
-Due to the way everything works, the s: property will automatically attach the beSearching enhancement anyway.  But the e: setting allows for setting static properties once, if applicable, including the dependency wherein the enhancement is defined.
+
 
 [TODO]  Do only if a strong use case:  Infer engagement based on the name of the method.  For example, suppose the model looks like:
 
