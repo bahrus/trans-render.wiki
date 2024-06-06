@@ -1015,6 +1015,8 @@ Consider this example
 </ways-of-science>
 ```
 
+(Putting aside the question of repeatedly cloning a template within a template, which is another issue we deal with elsewhere)...
+
 Advantages of keeping this "inline":
 
 1.  More transparent what is happening.  "Locality of behavior".
