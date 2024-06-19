@@ -212,9 +212,6 @@ The O-based web components take the following approach to reflection:
 <up-down-counter></up-down-counter>
 ```
 
-This can reflect any property, even properties that have no corresponding attribute in the set of observed attributes.
-
-We use camelToKebab conversion.  So attribute step-size would correspond to property stepSize.
 
 
 
