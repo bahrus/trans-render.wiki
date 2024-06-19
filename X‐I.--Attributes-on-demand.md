@@ -1,3 +1,6 @@
+# Attributes on demand
+
+
 If an element emits an attribute, and nothing is there to listen for it, did the attribute actually get emitted?  More importantly, was it worth the extra processing power needed generate it, if no one cares?
 
 Attribute reflection can certainly be useful, even in our new world where elements can emit custom state.
@@ -16,10 +19,12 @@ The O-based web components take the following approach to reflection:
 
 ```html
 <style>
-    dtr-counter {
+    up-down-counter {
         --attrs-to-reflect: count step-size;
     }
 </style>
+...
+<up-down-counter></up-down-counter>
 ```
 
 This can reflect any property, even properties that have no corresponding attribute in the set of observed attributes.
