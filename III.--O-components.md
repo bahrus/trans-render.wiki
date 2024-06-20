@@ -213,6 +213,25 @@ The O-based web components take the following approach to reflection:
 ```
 
 
+Web component authors who utilize ShadowDOM will mostly likely want to include the following style rule in their Shadow DOM:
+
+```html
+<style>
+    * {
+    --attrs-to-reflect: initial;
+}
+</style>
+```
+
+If a web component doesn't use shadowDOM, then a more difficult to produce style rule is needed:
+
+```html
+<style>
+    my-custom-element-name * {
+        --attrs-to-reflect: initial;
+    }
+</style>
+```
 
 
 
