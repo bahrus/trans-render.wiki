@@ -217,7 +217,7 @@ Web component authors who utilize ShadowDOM will mostly likely want to include t
 
 ```html
 <style>
-    * {
+* {
     --attrs-to-reflect: initial;
 }
 </style>
@@ -227,13 +227,27 @@ If a web component doesn't use shadowDOM, then a more difficult to produce style
 
 ```html
 <style>
-    my-custom-element-name * {
+    up-down-counter {
+        --attrs-to-reflect: count step-size;
+    }
+    up-down-counter * {
         --attrs-to-reflect: initial;
     }
 </style>
 ```
 
+To reflect all observed attributes, use the * [TODO]:
 
+```html
+<style>
+    up-down-counter {
+        --attrs-to-reflect: *;
+    }
+    up-down-counter * {
+        --attrs-to-reflect: initial;
+    }
+</style>
+```
 
 
 
