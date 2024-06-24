@@ -285,7 +285,7 @@ To reflect all observed attributes, use the * symbol:
 </style>
 ```
 
-## Custom State Reflection
+## Custom State Reflection [TODO]
 
 Now for custom state we follow an even more customizable approach. 
 
@@ -296,8 +296,9 @@ For booleans, just specify each one individually:
 ```html
 <style>
     time-ticker {
-        --custom-state-exports: state(enabled);
-        --custom-state-exports: state(disabled);
+        --custom-state-exports: 
+            state(enabled), state(disabled)
+        ;
     }
     
 </style>
