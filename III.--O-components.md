@@ -302,7 +302,9 @@ For strings, we can specify a mapping:
 ```html
 <style>
     alert-component {
-        --custom-state-exports: state(alertType==success, alertTypeIndicatesSuccess), state(alertType=failure, alertTypeFloped);
+        --custom-state-exports: 
+            alertType==success state(alertTypeIndicatesSuccess), 
+            alertType==failure state(alertTypeIndicatesFailure);
     }
     
 </style>
@@ -313,7 +315,9 @@ Finally for numbers, we can specify a modulo check
 ```html
 <style>
     alert-component {
-        --custom-state-exports: state(ticks % 4 == 1, ticksInFirstQuarter), state(ticks % 4=3, ticksInThirdQuarter);
+        --custom-state-exports: 
+            ticks % 4 == 1 state(ticksInFirstQuarter), 
+            ticks % 4 == 3 state(ticksInThirdQuarter);
     }
     
 </style>
