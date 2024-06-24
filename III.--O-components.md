@@ -197,10 +197,40 @@ Some things that attribute reflection "can do" that custom state can't:
 3.  Ability to style from externally may also be [impeded](https://www.abeautifulsite.net/posts/styling-custom-elements-without-reflecting-attributes/).
 4.  Changes to state via attribute reflection can be done with mutation observers.  But this doesn't work for custom state.
 
-The O-based web components take the following approach to reflection:
+[The Hidden Power of Custom States For Web Components](https://www.dannymoerkerke.com/blog/the-hidden-power-of-custom-states-for-web-components/) provides a strong argument for where custom state does shine, that makes sense to me.
 
-1.  Custom state reflection can be configured globally as part of the config object.
-2.  Attribute reflection must be requested via CSS Properties:
+So based on all this, the O-based web components take the following approach to reflection:
+
+Attribute reflection is supported when both the developer and the consumer opt-in.  
+
+1.  The developer opts in via the config section. For example:
+
+```JavaScript
+
+static config = {
+    ...
+    propInfo: {
+        count:{
+            type: 'Number',
+            parse: true,
+            attrName: 'count',
+        },
+        stepSize:{
+            type: 'Number',
+            parse: true,
+            attrName: 'step-size'
+        }
+    }
+}
+
+```
+
+Note that "propDefaults" config setting, which allows for a quick way of adding a property with a default value, that in some cases an automatic corresponding attribute is created.  Those default props that are set initially to strings or to the boolean "false" value are also automatically "opted-in" for attribute digestion and reflection.  They are paired up with the kebab-based attribute corresponding to the propDefault, unless an additional propInfo setting is provided.
+
+
+
+2.  What makes this library different, is that the *consumer must also opt-in*, in order to reduce unnecessary churn in the DOM:
+
 
 ```html
 <style>
@@ -223,6 +253,8 @@ Web component authors who utilize ShadowDOM will mostly likely want to include t
 </style>
 ```
 
+so as not to cause child custom elements to inadvertently trigger attribute updates without intending to do so.
+
 If a web component doesn't use shadowDOM, then a more difficult to produce style rule is needed:
 
 ```html
@@ -236,7 +268,7 @@ If a web component doesn't use shadowDOM, then a more difficult to produce style
 </style>
 ```
 
-To reflect all observed attributes, use the * [TODO]:
+To reflect all observed attributes, use the * symbol:
 
 ```html
 <style>
@@ -249,7 +281,43 @@ To reflect all observed attributes, use the * [TODO]:
 </style>
 ```
 
+Now for custom state we follow an even more customizable approach.
 
+Custom state reflection is only available for properties of type boolean, number and string.
+
+For booleans, just specify each one individually:
+
+```html
+<style>
+    time-ticker {
+        --custom-state-exports: state(enabled);
+    }
+    
+</style>
+```
+
+For strings, we can specify a mapping:
+
+
+```html
+<style>
+    alert-component {
+        --custom-state-exports: state(alertType==success, alertTypeIndicatesSuccess), state(alertType=failure, alertTypeFloped);
+    }
+    
+</style>
+```
+
+Finally for numbers, we can specify a modulo check
+
+```html
+<style>
+    alert-component {
+        --custom-state-exports: state(ticks % 4 == 1, ticksInFirstQuarter), state(ticks % 4=3, ticksInThirdQuarter);
+    }
+    
+</style>
+```
 
 ## Other O-based web components in the wild:
 
