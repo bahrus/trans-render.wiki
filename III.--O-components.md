@@ -225,8 +225,12 @@ static config = {
 
 ```
 
+<details>
+<summary>What about propDefaults generated properties?</summary>
+
 Note that "propDefaults" config setting, which allows for a quick way of adding a property with a default value, that in some cases an automatic corresponding attribute is created.  Those default props that are set initially to strings or to the boolean "false" value are also automatically "opted-in" for attribute digestion and reflection.  They are paired up with the kebab-based attribute corresponding to the propDefault, unless an additional propInfo setting is provided.
 
+</details>
 
 
 2.  What makes this library different, is that the *consumer must also opt-in*, in order to reduce unnecessary churn in the DOM:
@@ -281,7 +285,9 @@ To reflect all observed attributes, use the * symbol:
 </style>
 ```
 
-Now for custom state we follow an even more customizable approach.
+## Custom State Reflection
+
+Now for custom state we follow an even more customizable approach. 
 
 Custom state reflection is only available for properties of type boolean, number and string.
 
@@ -291,6 +297,7 @@ For booleans, just specify each one individually:
 <style>
     time-ticker {
         --custom-state-exports: state(enabled);
+        --custom-state-exports: state(disabled);
     }
     
 </style>
