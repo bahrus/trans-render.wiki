@@ -297,7 +297,7 @@ For booleans, just specify each one individually:
 <style>
     time-ticker {
         --custom-state-exports: 
-            state(enabled), state(disabled)
+            enabled, disabled
         ;
     }
     
@@ -311,21 +311,24 @@ For strings, we can specify a mapping:
 <style>
     alert-component {
         --custom-state-exports: 
-            alertType==success state(alertTypeIndicatesSuccess), 
-            alertType==failure state(alertTypeIndicatesFailure);
+            alertTypeIndicatesSuccess if alertType==success, 
+            alertTypeIndicatesFailure if alertType==failure;
     }
     
 </style>
 ```
 
-Finally for numbers, we can specify a modulo check
+Finally for numbers, we can specify a modulo checks, and greater than or less than checks
 
 ```html
 <style>
     alert-component {
         --custom-state-exports: 
-            ticks % 4 == 1 state(ticksInFirstQuarter), 
-            ticks % 4 == 3 state(ticksInThirdQuarter);
+            ticksInFirstQuarter if ticks % 4 == 1, 
+            ticksInThirdQuarter if ticks % 4 == 3,
+            ticksLessThan20 if ticks < 20,
+            ticksGreaterThanOrEqualTo30 if ticks >= 30
+        ;
     }
     
 </style>
