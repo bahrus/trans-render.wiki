@@ -264,7 +264,7 @@ If a web component doesn't use shadowDOM, then a more difficult to produce style
 ```html
 <style>
     up-down-counter {
-        --attrs-to-reflect: count step-size;
+        --attrs-to-reflect: count, step-size;
     }
     up-down-counter * {
         --attrs-to-reflect: initial;
