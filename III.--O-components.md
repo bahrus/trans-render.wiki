@@ -285,7 +285,7 @@ To reflect all observed attributes, use the * symbol:
 </style>
 ```
 
-## Custom State Reflection [TODO]
+## Custom State Reflection [WIP]
 
 Now for custom state we follow an even more customizable approach. 
 
@@ -296,13 +296,13 @@ For booleans, just specify each one individually:
 ```html
 <style>
     time-ticker {
-        --custom-state-exports: 
-            enabled, disabled
-        ;
+        --custom-state-exports: enabled, disabled;
     }
     
 </style>
 ```
+
+Bonus benefit:  This makes it really easy for another developer to "discover" what custom states are applicable, something that appears to be lacking with the current browser developer tools.
 
 For strings, we can specify a mapping:
 
