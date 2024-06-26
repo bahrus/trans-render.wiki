@@ -285,7 +285,7 @@ To reflect all observed attributes, use the * symbol:
 </style>
 ```
 
-## Custom State Reflection [WIP]
+## Custom State Reflection
 
 Now for custom state we follow an even more customizable approach. 
 
