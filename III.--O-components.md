@@ -291,6 +291,8 @@ Now for custom state we follow an even more customizable approach.
 
 Custom state reflection is only available for properties of type boolean, number and string.
 
+### Booleans
+
 For booleans, just specify each one individually:
 
 ```html
@@ -317,6 +319,22 @@ For strings, we can specify a mapping:
     
 </style>
 ```
+
+We can also specify wildcard matching [TODO]:
+
+```html
+<style>
+    alert-component {
+        --custom-state-exports: 
+            alertTypeIndicatesSuccess if alertType*=success, 
+            alertTypeIndicatesFailure if alertType$=failure;
+    }
+    
+</style>
+```
+
+We adopt the same symbol for the wildcard matching is is used for [attribute selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors)
+
 
 Finally for numbers, we can specify a modulo checks, and greater than or less than checks
 
