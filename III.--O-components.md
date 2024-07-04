@@ -31,6 +31,7 @@ export class TimeTicker extends O implements Actions{
             enabled:{
                 dry: false,
                 parse: true,
+                type: 'Boolean',
             },
             disabled: {
                 type: 'Boolean',
@@ -85,7 +86,9 @@ export class TimeTicker extends O implements Actions{
             }
         },
         compacts: {
-            enabled_to_disabled: 'negate'
+            negate_enabled_to_disabled: 0,
+            pass_length_of_items_to_repeat: 999_999_999
+            
         },
         handlers: {
             timeEmitter_to_incTicks_on: 'value-changed'
@@ -306,6 +309,7 @@ For booleans, just specify each one individually:
 
 Bonus benefit:  This makes it really easy for another developer to "discover" what custom states are applicable, something that appears to be lacking with the current browser developer tools.
 
+### Strings [WIP]
 For strings, we can specify a mapping:
 
 
@@ -314,7 +318,8 @@ For strings, we can specify a mapping:
     alert-component {
         --custom-state-exports: 
             alertTypeIndicatesSuccess if alertType==success, 
-            alertTypeIndicatesFailure if alertType==failure;
+            alertTypeIndicatesFailure if alertType==failure
+        ;
     }
     
 </style>
@@ -327,7 +332,8 @@ We can also specify wildcard matching [TODO]:
     alert-component {
         --custom-state-exports: 
             alertTypeIndicatesSuccess if alertType*=success, 
-            alertTypeIndicatesFailure if alertType$=failure;
+            alertTypeIndicatesFailure if alertType$=failure
+        ;
     }
     
 </style>
@@ -335,15 +341,16 @@ We can also specify wildcard matching [TODO]:
 
 We adopt the same symbol for the wildcard matching is is used for [attribute selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors)
 
+### Numbers
 
-Finally for numbers, we can specify a modulo checks, and greater than or less than checks
+Finally for numbers, we can specify modulo checks, and greater than or less than checks
 
 ```html
 <style>
     alert-component {
         --custom-state-exports: 
-            ticksInFirstQuarter if ticks % 4 == 1, 
-            ticksInThirdQuarter if ticks % 4 == 3,
+            ticksInSecondQuarter if ticks % 4 == 1, 
+            ticksInFourthQuarter if ticks % 4 == 3,
             ticksLessThan20 if ticks < 20,
             ticksGreaterThanOrEqualTo30 if ticks >= 30
         ;
