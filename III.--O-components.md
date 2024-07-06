@@ -157,9 +157,9 @@ export interface TimeTicker extends AllProps{}
 
 ## Why O?
 
-1.  It is the *o*rigin of this hierarchy of web component extensions.
-2.  It is focused on *o*bserving and *o*rchestrating changing props and action methods in a r*o*undabout way.
-3.  It forms a good basis for building web components as a democratic *o*rganism.
+1.  It is the *o*rigin of this hierarchy of web c*o*mponent extensions.
+2.  It is f*o*cused on *o*bserving and *o*rchestrating changing props and action methods in a r*o*undab*o*ut way.
+3.  It forms a good basis for building web components as a dem*o*cratic *o*rganism.
 4.  It is sh*o*rt.
 
 ## Talking Points
