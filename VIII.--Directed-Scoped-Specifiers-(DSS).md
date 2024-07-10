@@ -109,10 +109,10 @@ These should be active:
 | Symbol            | Meaning                        | Notes                                                                                             |
 |-------------------|--------------------------------|---------------------------------------------------------------------------------------------------|
 | ^{...}            | Single closest match           |                                                                                                   |
-| ^^{...}           | Recursive closest match        |                                                                                                   |
-| ^{*}              | UpSearch                       | Checks previous siblings as well as parent, previous elements of parent, etc. [TODO]              |
-| Y                 | Single downward match.         | Doesn't check inside each downward element [TODO]                                                 |
-| Y{*}              | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                   |
+<!--| ^^{...}           | Recursive closest match        |                                                                                                   |-->
+| ^{(...)}          | UpSearch                       | Checks previous siblings as well as parent, previous elements of parent, etc. [TODO]              |
+| Y{...}            | Single file downward match.    | Doesn't check inside each downward element [TODO]                                                 |
+| Y{(*)}            | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                   |
 
 
 ## Specifying events
