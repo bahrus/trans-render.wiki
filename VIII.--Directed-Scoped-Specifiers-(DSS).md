@@ -27,7 +27,7 @@ At the core of DSS are some some special symbols used in order to keep the state
 
 "Hostish" means:
 
-1.  First, do a "closest" for an element with attribute itemscope, where the tag name has a dash in it.  Do that search recursively.  
+1.  First, do a "closest" for an element with attribute "itemscope", where the tag name has a dash in it.  Do that search recursively.  
 2.  If no match found, use getRootNode().host.
 
 We are often (but not always in the case of 2. below) making some assumptions about the elements we are comparing -- 
@@ -35,9 +35,22 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 1.  The value of the elements we are comparing are primitive JS types that are either inferrable, or specified by a property path.
 2.  The values of the elements we are comparing change in conjunction with a (user-initiated) event. 
 
-## key words
+## Directional Symbols
 
-DSS also supports some key words that are space delimited:
+| Symbol            | Meaning                        | Notes                                                                                             |
+|-------------------|--------------------------------|---------------------------------------------------------------------------------------------------|
+| ^{...}            | Single closest match           |                                                                                                   |
+| ^^{...}           | Recursive closest match        | Keeps going up a level until it finds a matching DSS fulfilling element inside [TODO]             |                                                                                                |-->
+| ^{(...)}          | UpSearch                       | Checks previous siblings as well as parent, previous elements of parent, etc. [TODO]              |
+| Y{...}            | Single file downward match.    | Doesn't check inside each downward element [TODO]                                                 |
+| Y{(...)}          | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                  |
+
+
+## DSSArray's
+
+We can combine multiple "atomic" DSS's, as described above, which don't generally containing any spaces, into a "molecule" of DSS expressions via some key words that do have spaces around them.  We call such expressions "DSSArray's".
+
+The key words are:
 
 | Key word | Meaning                            | Notes                       |
 |----------|------------------------------------|-----------------------------|
@@ -113,16 +126,6 @@ These should be active:
     </template>
 </section>
 ```
-
-## Directional Symbols
-
-| Symbol            | Meaning                        | Notes                                                                                             |
-|-------------------|--------------------------------|---------------------------------------------------------------------------------------------------|
-| ^{...}            | Single closest match           |                                                                                                   |
-| ^^{...}           | Recursive closest match        | Keeps going up a level until it finds a matching DSS fulfilling element inside [TODO]             |                                                                                                |-->
-| ^{(...)}          | UpSearch                       | Checks previous siblings as well as parent, previous elements of parent, etc. [TODO]              |
-| Y{...}            | Single file downward match.    | Doesn't check inside each downward element [TODO]                                                 |
-| Y{(...)}          | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                  |
 
 
 ## Specifying events
