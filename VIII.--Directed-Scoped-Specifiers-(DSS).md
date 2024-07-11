@@ -48,14 +48,14 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 
 ## DSSArray's
 
-We can combine multiple "atomic" DSS's, as described above, which don't generally containing any spaces, into a "molecule" of DSS expressions via some key words that do have spaces around them.  We call such expressions "DSSArray's".
+We can combine multiple "atomic" DSS's, as described above, which generally don't contain any spaces, into a "molecule" of DSS expressions via some key words that do have spaces around them.  We call such expressions "DSSArray's".
 
 The key words are:
 
-| Key word | Meaning                            | Notes                       |
-|----------|------------------------------------|-----------------------------|
-| and      | Allows for an array of specifiers  |                             |
-| as       | Specify type conversion            | number | boolean | string   |
+| Key word | Meaning                            | Notes                                                     |
+|----------|------------------------------------|-----------------------------------------------------------|
+| and      | Allows for an array of specifiers  | The word is actually optional                             |
+| as       | Specify type conversion            | number \| boolean \| \string \| \regex \| \url \| object  |
 
 
 ## By Example
@@ -70,8 +70,8 @@ The *fetch-for* [web-component](https://github.com/bahrus/fetch-for) uses DSS ex
 <input name=op value=integrate>
 <input name=expr value=x^2>
 <fetch-for
-    for="@op @expr"
-    oninput="
+    for="@op and @expr"
+    onInput="
         event.href=`https://newton.now.sh/api/v2/${event.forData.op.value}/${event.forData.expr.value}`
     "
     target=-object
@@ -82,7 +82,7 @@ The *fetch-for* [web-component](https://github.com/bahrus/fetch-for) uses DSS ex
 <json-viewer -object></json-viewer>
 ```
 
-@op and @expr is saying "find elements within the nearest "form" element, or rootNode with name attributes "op" and "expr".  Use whatever default events and methods of extracting the value from these elements up to the individual library to determine, that is outside the scope of DSS".
+@op and @expr is saying "find elements within the nearest "form" element, or rootNode with name attributes "op" and "expr".  Leave whatever default events and approaches of extracting the value from these elements up to the individual library to determine, that is outside the scope of DSS".
 
 Likewise, the marker "-object" is saying "find element with attribute -object" and pass whatever this library wants to pass to it (say myStuff), via the local property oJsonViewer.object = myStuff".
 
@@ -106,9 +106,9 @@ To specify more nuanced locations, use the "upstream" ^ operator:
 These should be ignored:
 <div>
     <label for=lhs>LHS:</label>
-    <input name=lhs>
+    <input id=lhs name=lhs>
     <label for=rhs>RHS:</label>
-    <input name=rhs>
+    <input id=rhs name=rhs>
 </div>
 These should be active:
 <section>
