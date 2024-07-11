@@ -21,7 +21,7 @@ At the core of DSS are some some special symbols used in order to keep the state
 | %propName    |match based on part attribute   | Listens for input events by default.                                                              |
 | -prop-name   |Marker indicates prop           | Attaches listeners to "propagator" EventTarget.                                                   | 
 | ~elementName |match based on element name     | Listens for input events by default.                                                              |
-| $0           |adorned element                 | Useful for specifying constants (TODO)                                                            |
+| $0           |adorned element                 | [TODO]                                                            |
 | ::eventName  |name of event to listen for     |                                                                                                   |
 
 
@@ -34,6 +34,16 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 
 1.  The value of the elements we are comparing are primitive JS types that are either inferrable, or specified by a property path.
 2.  The values of the elements we are comparing change in conjunction with a (user-initiated) event. 
+
+## key words
+
+DSS also supports some key words that are space delimited:
+
+| Key word | Meaning                            | Notes                       |
+|----------|------------------------------------|-----------------------------|
+| and      | Allows for an array of specifiers  |                             |
+| as       | Specify type conversion            | number | boolean | string   |
+
 
 ## By Example
 
