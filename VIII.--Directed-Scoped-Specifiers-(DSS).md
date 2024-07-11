@@ -1,4 +1,4 @@
-# Directed Scoped Specifiers (DSS)
+# Directed Scoped Specifiers (DSS) and DSSArray's
 
 "Directed Scoped Specifiers" (DSS) is a string pattern specification that is inspired by CSS selectors, but whose goal is far more targeted:  It provides a syntax to:
 
