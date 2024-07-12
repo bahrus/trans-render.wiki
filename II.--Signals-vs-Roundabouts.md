@@ -403,5 +403,9 @@ For string members of the pass array, if the string resolves to a member of the 
 
 To pass self, use '$0'. Exception:  If working with enhancements, which also use roundabouts, use $0 to pass in the element being enhanced, but $0+ to pass in the enhancement.
 
+## Merging Traffic via assignGingerly.
+
+[TODO] document this
+
 [<= Preramble](https://github.com/bahrus/trans-render/wiki/I.--Preramble)  [=> O-Components](https://github.com/bahrus/trans-render/wiki/III.--O-components)
 
