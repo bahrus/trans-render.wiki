@@ -21,13 +21,17 @@ At the core of DSS are some some special symbols used in order to keep the state
 | %propName    |match based on part attribute   | Listens for input events by default.                                                              |
 | -prop-name   |Marker indicates prop           | Attaches listeners to "propagator" EventTarget.                                                   | 
 | ~elementName |match based on element name     | Listens for input events by default.                                                              |
-| $0           |adorned element                 | [TODO]                                                            |
+| $0           |adorned element                 | [TODO]                                                                                            |
 | ::eventName  |name of event to listen for     |                                                                                                   |
+| 
 
 
 "Hostish" means:
 
-1.  First, do a "closest" for an element with attribute "itemscope", where the tag name has a dash in it.  Do that search recursively.  
+1.  First, do a "closest" for an element with attribute "itemscope".
+    1.  If the itemscope attribute specifies a value, the value is expected to point to the name of an enhancement adorning the element.  That may serve as our candidate for host.  Wait for the enhancement to attach.
+    2.  If the tag name has a dash in it, that may be the host.  Wait for the element to upgrade.
+    3.  In either case, check if the specified property to bind to (if applicable) belongs to the host candidate.  If so, that's the host.  If not, keep traversing upwards. 
 2.  If no match found, use getRootNode().host.
 
 We are often (but not always in the case of 2. below) making some assumptions about the elements we are comparing -- 
