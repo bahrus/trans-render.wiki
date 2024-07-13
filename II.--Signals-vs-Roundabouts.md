@@ -110,6 +110,11 @@ interface RoundaboutReady{
      * when property is set via public interface, not via an action method's return object
      */
     get propagator() : EventTarget;
+
+    /**
+     * Only useful if there are scenarios where you need to reactively respond to deeply nested prop modifications
+     * /
+    set assignGingerlyLog(log: Set<string>);
 }
 ```
 
