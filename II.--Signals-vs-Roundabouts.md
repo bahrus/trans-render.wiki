@@ -407,5 +407,39 @@ To pass self, use '$0'. Exception:  If working with enhancements, which also use
 
 The function assignGingerly in trans-render/lib/assignGingerly.js allows for safe, nested, recursive property setting, and allows for notifying the object containing the nested property that a change was made, no matter how deep.
 
+It does chained access, but in reverse.
+
+The syntax looks like:
+
+```JavaScript
+const log = assignGingerly(destObj, {
+    prop1: 'hello',
+    '?.prop2.subProp3': 'goodbye'
+});
+```
+
+The second setter prop shown above does the equivalent of:
+
+```JavaScript
+let log = undefined;
+if('assignGingerlyLog' in destObj.assignGingerly){
+    log = new Set();
+}
+if(log){
+    log.add('prop2')
+}
+if(destObj.prop2 === undefined){
+    //log.append({action: create, prop: prop2});
+    destObj.prop2 = {};
+}
+if(log){
+    log.add('prop2.subProp3');
+}
+destOb.prop2.prop3 = 'goodbye';
+if(log){
+    destObj.assignGingerlyLog = log;
+}
+```
+
 [<= Preramble](https://github.com/bahrus/trans-render/wiki/I.--Preramble)  [=> O-Components](https://github.com/bahrus/trans-render/wiki/III.--O-components)
 
