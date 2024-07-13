@@ -112,12 +112,6 @@ interface RoundaboutReady{
     get propagator() : EventTarget;
 
 
-
-    /**
-     * extension of Object.assign, only works for public writable properties
-     */
-    assignGingerly(obj: any): void;
-
     /**
      * Only useful if there are scenarios where you need to reactively respond to deeply nested prop modifications
      */
