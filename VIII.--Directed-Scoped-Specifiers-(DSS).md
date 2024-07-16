@@ -21,7 +21,7 @@ At the core of DSS are some some special symbols used in order to keep the state
 | %propName    |match based on part attribute   | Listens for input events by default.                                                              |
 | -prop-name   |Marker indicates prop           | Attaches listeners to "propagator" EventTarget.                                                   | 
 | ~elementName |match based on element name     | Listens for input events by default.                                                              |
-| $0           |adorned element                 | [TODO]                                                                                            |
+| $0           |adorned element                 |                                                                                                   |
 | ::eventName  |name of event to listen for     |                                                                                                   |
 | 
 
