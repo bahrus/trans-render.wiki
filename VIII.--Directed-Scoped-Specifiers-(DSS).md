@@ -29,7 +29,7 @@ At the core of DSS are some some special symbols used in order to keep the state
 "Hostish" means:
 
 1.  First, do a "closest" for an element with attribute "itemscope".
-    1.  If the itemscope attribute specifies a value, the value is expected to point to the name of an enhancement adorning the element.  That may serve as our candidate for host.  Wait for the enhancement to attach. [TODO]
+    1.  If such an element is found, and if the itemscope attribute specifies a value, the value is expected to point to the name of a custom element that can be found within the element somewhere, attainable via querySelector (ideally, the custom element should be placed at the first available location that doesn't break HTML decorum).  That may serve as our candidate for host.  Search for the element, wait for the element to upgrade if applicable.  Create a weak reference to it for faster future searches. That may be our host[TODO]
     2.  If the tag name has a dash in it, that may be the host.  Wait for the element to upgrade.
     3.  In either case, check if the specified property to bind to (if applicable) belongs to the host candidate.  If so, that's the host.  If not, keep traversing upwards. 
 2.  If no match found, use getRootNode().host.
