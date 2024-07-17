@@ -26,7 +26,9 @@ At the core of DSS are some some special symbols used in order to keep the state
 | 
 
 
-"Hostish" means:
+## What do we mean by "Hostish"?
+
+"Host" is a generic term used to represent the custom element that "contains" the element in question.  But that element in question may be inside a ShadowDOM element, or it might not be.  We may even want to be able to easily switch back and forth between using ShadowDOM and not using ShadowDOM, without having to re-architect everything.  But if there is no Shadow Root, how do we identify which element to look for?  Here's the approach we take:
 
 1.  First, do a "closest" for an element with attribute "itemscope".
     1.  If such an element is found, and if the itemscope attribute specifies a value, the value is expected to point to the name of a custom element that can be found within the element somewhere, attainable via querySelector (ideally, the custom element should be placed at the first available location that doesn't break HTML decorum).  That may serve as our candidate for host.  Search for the element, wait for the element to upgrade if applicable.  Create a weak reference to it for faster future searches. That may be our host  [Untested]
