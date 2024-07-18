@@ -479,6 +479,10 @@ class DestObj{
 
 ```
 
+The thing to note here is that we must (in the absence of a standard decorator built into the platform for this) rely on a specific naming convention between the name of the prop and the method used to instantiate a new instance if undefined:
+
+myProp2 => getMyProp2. 
+
 Then instead of specifying:
 
 ```JavaScript
@@ -493,7 +497,7 @@ we need to tell assignGingerly to switch gears when it comes to initializing the
 ```JavaScript
 const log = await assignGingerly(destObj, {
     myProp1: 'hello',
-    '?|myProp2.mySubProp3': 'goodbye'
+    '??myProp2.mySubProp3': 'goodbye'
 });
 ```
 
