@@ -413,14 +413,14 @@ To pass self, use '$0'. Exception:  If working with enhancements, which also use
 
 The function assignGingerly in trans-render/lib/assignGingerly.js allows for safe, nested, recursive property setting, and allows for notifying the object containing the nested property that a change was made, no matter how deep.
 
-It does chained access, but in reverse.
+It does optionl chaining access, but in reverse.
 
 The syntax looks like:
 
 ```JavaScript
-const log = assignGingerly(destObj, {
-    prop1: 'hello',
-    '?.prop2.subProp3': 'goodbye'
+const log = await assignGingerly(destObj, {
+    myProp1: 'hello',
+    '?.myProp2.mySubProp3': 'goodbye'
 });
 ```
 
@@ -432,20 +432,85 @@ if('assignGingerlyLog' in destObj.assignGingerly){
     log = new Set();
 }
 if(log){
-    log.add('prop2')
+    log.add('myProp2')
 }
-if(destObj.prop2 === undefined){
-    //log.append({action: create, prop: prop2});
-    destObj.prop2 = {};
+if(destObj.myProp2 === undefined){
+    destObj.myProp2 = {};
 }
 if(log){
-    log.add('prop2.subProp3');
+    log.add('myProp2.mySubProp3');
 }
-destOb.prop2.prop3 = 'goodbye';
+destOb.myProp2.mySubProp3 = 'goodbye';
 if(log){
     destObj.assignGingerlyLog = log;
 }
 ```
 
+## Specifying a class to instantiate from  when undefined.
+
+We can configure what to do when a property is undefined, in the case that we are merging the object into a custom element, or a custom enhancement, or some other JS class instance.  I.e. we can tweak this part of the code above:
+
+```JavaScript
+if(destObj.myProp2 === undefined){
+    destObj.myProp2 = {};
+}
+```
+
+Here's how we can do this.  Suppose destObj is an instance of class DestObj.
+
+We can define myProp2 thusly:
+
+```JavaScript
+class DestObj{
+    async getMyProp2(): MyPropClass{
+        //do some asynchronous work if nessary;
+        const returnObj = new MyPropClass();
+        await returnObj.doSomeInitializationIfNecessary();
+        return returnObj;
+    }
+    #myProp2 : MyPropClass | undefined;
+    get myProp2(){
+        if(this.#myProp2 !== undefined) return this.#destObj;
+    }
+    set myProp2(nv){
+        this.#myProp2 = nv;
+    }
+}
+
+```
+
+Then instead of specifying:
+
+```JavaScript
+const log = await assignGingerly(destObj, {
+    myProp1: 'hello',
+    '?.myProp2.mySubProp3': 'goodbye'
+});
+```
+
+we need to tell assignGingerly to switch gears when it comes to initializing the undefined myProp2.  We do so with the pipe delimiter:
+
+```JavaScript
+const log = await assignGingerly(destObj, {
+    myProp1: 'hello',
+    '?|myProp2.mySubProp3': 'goodbye'
+});
+```
+
+So this gets translated to:
+
+```JavaScript
+if(destObj.myProp2 === undefined){
+    const newInstance = await destObj.getMyProp2();
+    if(destObj.myProp2 === undefined){
+        destObj.myProp2 = newInstance;
+    }else{
+        assignGingerly(destObj.myProp2, newInstance)
+    }
+}
+```
+
 [<= Preramble](https://github.com/bahrus/trans-render/wiki/I.--Preramble)  [=> O-Components](https://github.com/bahrus/trans-render/wiki/III.--O-components)
+
+
 
