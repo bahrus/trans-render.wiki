@@ -420,7 +420,7 @@ The syntax looks like:
 ```JavaScript
 const log = await assignGingerly(destObj, {
     myProp1: 'hello',
-    '?.myProp2.mySubProp3': 'goodbye'
+    '?.myProp2?.mySubProp3': 'goodbye'
 });
 ```
 
@@ -488,7 +488,7 @@ Then instead of specifying:
 ```JavaScript
 const log = await assignGingerly(destObj, {
     myProp1: 'hello',
-    '?.myProp2.mySubProp3': 'goodbye'
+    '?.myProp2?.mySubProp3': 'goodbye'
 });
 ```
 
@@ -497,7 +497,7 @@ we need to tell assignGingerly to switch gears when it comes to initializing the
 ```JavaScript
 const log = await assignGingerly(destObj, {
     myProp1: 'hello',
-    '?!myProp2.mySubProp3': 'goodbye'
+    '?!myProp2?.mySubProp3': 'goodbye'
 });
 ```
 
