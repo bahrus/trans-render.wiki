@@ -440,7 +440,7 @@ if(destObj.myProp2 === undefined){
 if(log){
     log.add('myProp2.mySubProp3');
 }
-destOb.myProp2.mySubProp3 = 'goodbye';
+destObj.myProp2.mySubProp3 = 'goodbye';
 if(log){
     destObj.assignGingerlyLog = log;
 }
