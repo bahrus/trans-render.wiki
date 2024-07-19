@@ -413,7 +413,7 @@ To pass self, use '$0'. Exception:  If working with enhancements, which also use
 
 The function assignGingerly in trans-render/lib/assignGingerly.js allows for safe, nested, recursive property setting, and allows for notifying the object containing the nested property that a change was made, no matter how deep.
 
-It does optionl chaining access, but in reverse.
+It does optional chaining access, but in reverse.
 
 The syntax looks like:
 
