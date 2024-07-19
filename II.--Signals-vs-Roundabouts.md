@@ -446,9 +446,9 @@ if(log){
 }
 ```
 
-## Specifying a class to instantiate from  when undefined.
+## Specifying a class to instantiate from when undefined with JavaScript Beans
 
-We can configure what to do when a property is undefined, in the case that we are merging the object into a custom element, or a custom enhancement, or some other JS class instance.  I.e. we can tweak this part of the code above:
+Suppose instead of creating an empty object prototype when referencing a property, we want to instead instantiate a class?  I.e. we want to be able to configure what to do when a property is undefined, in the case that we are merging the object into a custom element, or a custom enhancement, or some other JS class instance.  I.e. we can tweak this part of the code above:
 
 ```JavaScript
 if(destObj.myProp2 === undefined){
@@ -479,7 +479,7 @@ class DestObj{
 
 ```
 
-The thing to note here is that we must (in the absence of a standard decorator built into the platform for this) rely on a specific naming convention between the name of the prop and the method used to instantiate a new instance if undefined:
+The thing to note here is that we must (in the absence of a standard decorator built into the platform for this) rely on a specific naming convention between the name of the prop and the method used to instantiate a new instance if that prop is undefined:
 
 myProp2 => getMyProp2. 
 
