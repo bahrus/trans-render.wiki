@@ -483,29 +483,19 @@ The thing to note here is that we must (in the absence of a standard decorator b
 
 myProp2 => getMyProp2. 
 
-Then instead of specifying:
 
-```JavaScript
-const log = await assignGingerly(destObj, {
-    myProp1: 'hello',
-    '?.myProp2?.mySubProp3': 'goodbye'
-});
-```
-
-we need to tell assignGingerly to switch gears when it comes to initializing the undefined myProp2.  We do so with the pipe delimiter:
-
-```JavaScript
-const log = await assignGingerly(destObj, {
-    myProp1: 'hello',
-    '?!myProp2?.mySubProp3': 'goodbye'
-});
-```
 
 So this gets translated to:
 
 ```JavaScript
 if(destObj.myProp2 === undefined){
-    const newInstance = await destObj.getMyProp2();
+    let newInstance;
+    if(typeof destObj['getMyProp2'] === 'function'){
+        newInstance = await destObj.getMyProp2();
+    }else{
+        newInstance = {};
+    }
+    //might have gotten a value during the await
     if(destObj.myProp2 === undefined){
         destObj.myProp2 = newInstance;
     }else{
