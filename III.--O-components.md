@@ -359,6 +359,33 @@ Finally for numbers, we can specify modulo checks, and greater than or less than
 </style>
 ```
 
+## Form Associated Custom Element (FACE) support
+
+To specify that a custom element is form associated, just use the platform and specify the static property formAssociated = true.
+
+O components provide the following related support when configuring properties, so as to move more "code" to JSON configuration, away from mindless repetitive JavaScript code executing in the main thread:
+
+```TypeScript
+export interface PropInfo{
+...
+    /**
+     * form associated read only property
+     * examples: form, validity, validityMessage, willValidate
+     */
+    farop?: boolean;
+    /**
+     * form associated read only method
+     * examples: checkValidity, reportValidity
+     */
+    farom?: 'checkValidity' | 'reportValidity';
+    
+    /**
+     * form associated write method
+     */
+    fawm?: 'setValidity' | 'setFormValue'
+}
+```
+
 ## Other O-based web components in the wild:
 
 1.  [fetch-for](https://github.com/bahrus/fetch-for)
