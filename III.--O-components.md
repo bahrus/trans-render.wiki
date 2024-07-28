@@ -359,7 +359,7 @@ Finally for numbers, we can specify modulo checks, and greater than or less than
 </style>
 ```
 
-## Form Associated Custom Element (FACE) value-add support
+## Form Associated Custom Element (FACE) and Accessbility value-add support
 
 To specify that a custom element is form associated, just use the platform and specify the static property formAssociated = true.
 
