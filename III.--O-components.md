@@ -383,6 +383,12 @@ export interface PropInfo{
      * form associated write method
      */
     fawm?: 'setValidity' | 'setFormValue'
+
+    /**
+     * internals pass through property
+     * examples: role, ariaRowIndex
+     */
+    ip?: boolean;
 }
 ```
 
