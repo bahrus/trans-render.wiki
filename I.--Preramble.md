@@ -195,7 +195,7 @@ It does provide minimal support for loops, and conditional logic, like with most
 
 But the clear preference is for developers to pick and choose from a potentially infinite variety of custom attribute element decorators/attributes/enhancements that provide such features, some specializing in certain scenarios, others focused on other use cases.
 
-<img src="view-source:https://github.com/bahrus/trans-render/wiki/tshirt.png">
+<img src="https://github.com/bahrus/trans-render/wiki/tshirt.png">
 
 </details>
 
