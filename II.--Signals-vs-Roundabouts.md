@@ -116,6 +116,15 @@ interface RoundaboutReady{
      * Only useful if there are scenarios where you need to reactively respond to deeply nested prop modifications
      */
     set assignGingerlyLog(log: Set<string>);
+
+
+    /**
+     * If set to true, it will become false the next 
+     * time the propagator event target emits event "sleep".
+     * During this time, queues/buses continue to perform "booking"
+     * but doesn't process the queue until sleep turns off.
+     */ 
+    get sleep(): boolean;
 }
 ```
 
