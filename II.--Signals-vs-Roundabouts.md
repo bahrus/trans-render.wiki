@@ -101,7 +101,7 @@ interface RoundaboutReady{
      * Allow for assigning to read only props via the "backdoor"
      * Bypasses getters / setters, sets directly to (private) memory slots
      * Doesn't do any notification
-     * Allows for nested property setting
+     * Allows for nested property setting via assignGingerly
     */
     covertAssignment(obj: any): void;
 
