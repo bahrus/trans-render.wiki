@@ -115,7 +115,7 @@ interface RoundaboutReady{
     /**
      * Only useful if there are scenarios where you need to reactively respond to deeply nested prop modifications [TODO]
      */
-    set assignGingerlyLog(log: Set<string>);
+    set gingerLog(log: Set<string>);
 
 
     /**
