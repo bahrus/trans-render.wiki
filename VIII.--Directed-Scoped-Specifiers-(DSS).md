@@ -33,7 +33,7 @@ At the core of DSS are some some special symbols used in order to keep the state
 1.  First, do a "closest" for an element with attribute "itemscope".
     1.  If such an element is found, and if the itemscope attribute specifies a value:
         1. If the value is a valid custom element name, then the value is expected to point to the name of a custom element that can be found within the element somewhere, attainable via querySelector (ideally, the custom element should be placed at the first available location that doesn't break HTML decorum).  That may serve as our candidate for host.  Search for the element, wait for the element to upgrade if applicable.  Commit a cardinal sin, and attach property "host" to the element adorned by the itemscope attribute that allows for gingerly merging properties into the custom element reference.
-        2. If the value looks like ~myCustomElement, just instantiate an instance of custom element "my-custom-element" and gingerly attach it to the bespoke "host" property of the adorned element.[TODO]
+        2. If the value looks like "myCustomElement", just instantiate an instance of custom element "my-custom-element" and gingerly attach it to the bespoke "host" property of the adorned element.[TODO]
     2.  If the tag name has a dash in it, that may be the host.  Wait for the element to upgrade.
     3.  In either case, check if the specified property to bind to (if applicable) belongs to the host candidate.  If so, that's the host.  If not, keep traversing upwards. 
 2.  If no match found, use getRootNode().host.
