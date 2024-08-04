@@ -12,18 +12,19 @@
 At the core of DSS are some some special symbols used in order to keep the statements small.
 
 
-| Symbol       | Meaning                        | Notes                                                                                             |
-|--------------|--------------------------------|---------------------------------------------------------------------------------------------------|
-| /propName    |"Hostish"                       | Attaches listeners to "propagator" EventTarget.                                                   |
-| @propName    |Name attribute                  | Listens for input events by default.                                                              |
-| \|propName   |Itemprop attribute              | If contenteditible, listens for input events by default.  Otherwise, uses be-value-added.         |
-| #propName    |Id attribute                    | Listens for input events by default.                                                              |
-| %propName    |match based on part attribute   | Listens for input events by default.                                                              |
-| -prop-name   |Marker indicates prop           | Attaches listeners to "propagator" EventTarget.                                                   | 
-| ~elementName |match based on element name     | Listens for input events by default.                                                              |
-| $0           |adorned element                 |                                                                                                   |
-| ::eventName  |name of event to listen for     |                                                                                                   |
-| 
+| Symbol                | Meaning                                                                | Notes                                                                                             |
+|-----------------------|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| /propName             |"Hostish"                                                               | Attaches listeners to "propagator" EventTarget.                                                   |
+| @propName             |Name attribute                                                          | Listens for input events by default.                                                              |
+| \|propName            |Itemprop attribute                                                      | If contenteditible, listens for input events by default.  Otherwise, uses be-value-added.         |
+| #propName             |Id attribute                                                            | Listens for input events by default.                                                              |
+| %propName             |first match based on part attribute                                     | Listens for input events by default.                                                              |
+| %%propName            |all matches based on part attribute                                     | [TODO]                                                                                            |
+| -prop-name            |Marker indicates prop                                                   | Attaches listeners to "propagator" EventTarget.                                                   | 
+| ~elementName          |match based on element name                                             | Listens for input events by default.                                                              |
+| $0                    |adorned element                                                         |                                                                                                   |
+| ::eventName           |name of event to listen for                                             |                                                                                                   |
+| aria-index=$0         |all matches based on aria-index equaling aria-index of adorned element  | [TODO]                                                                                            |
 
 
 ## What do we mean by "Hostish"?
@@ -31,8 +32,9 @@ At the core of DSS are some some special symbols used in order to keep the state
 "Host" is a generic term used to represent the custom element that "contains" the element in question.  But that element in question may be inside a ShadowDOM element, or it might not be.  We may even want to be able to easily switch back and forth between using ShadowDOM and not using ShadowDOM, without having to re-architect everything.  But if there is no Shadow Root, how do we identify which element to look for?  Here's the approach we take:
 
 1.  First, do a "closest" for an element with attribute "itemscope".
-    1.  If such an element is found, and if the itemscope attribute specifies a value: It is assumed that it will be a valid custom element name.  It awaits customElements.whenDefined([name specified by itemscope attribute]).  Once that happens, it ensures that a property is attached to the adorned element with name "ish" (short for **i**tem**s**cope **h**ost), that is an instance of the custom element. If no such instance is found, it instantiates such an instance via document.createElelemtn, and it attaches the instance to the adorned element via oAdornedElement.ish = oCustomElement in a gingerly fashion.  It calls and awaits method attachedCallback.  The custom element may choose to add itself to the DOM somewhere, but the algorithm described here doesn't do that.
-    2.  If found element's tag name has a dash in it, that's basically what we are looking for.  Wait for the element to upgrade and return that.
+    1.  If found element's tag name has a dash in it, that's basically what we are looking for.  Wait for the element to upgrade and return that.
+    2.  Alternatively, assuming still that a closest itemscope attributed element is found, if the itemscope attribute specifies a value, it is assumed that it will be a valid custom element name.  It awaits customElements.whenDefined([name specified by itemscope attribute]).  Once that happens, it ensures that a property is attached to the adorned element with name "ish" (short for **i**tem**s**cope **h**ost), that is an instance of the custom element. If no such instance is found, it instantiates such an instance via document.createElelemtn, and it attaches the instance to the adorned element via oAdornedElement.ish = oCustomElement in a gingerly fashion.  It calls and awaits method attachedCallback.  The custom element may choose to add itself to the DOM somewhere, but the algorithm described here doesn't do that.
+
 2.  If no closest itemscope match is found, use getRootNode().host.
 
 We are often (but not always in the case of 2. below) making some assumptions about the elements we are comparing -- 
