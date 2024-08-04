@@ -57,7 +57,7 @@ We are often (but not always in the case of 2. below) making some assumptions ab
     <tbody>
         <tr aria-index=11><td><input name=lhs></td><td><input name=rhs></td></tr>
         <tr aria-index=11>
-            <template 🎚️="on when ">
+            <template 🎚️="on when ^{tbody[aria-index=$0:ariaIndex]}@lhs">
                 <td>lhs = </td><td>rhs</td>
             </template>
     </tbody>
