@@ -51,7 +51,7 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 | ^{(...)}          | UpSearch                       | Checks previous siblings as well as parent, previous elements of parent, etc.                     |
 | Y{...}            | Single file downward match.    | Doesn't check inside each downward element [TODO]                                                 |
 | Y{(...)}          | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                  |
-
+| ~{}               | Sibling matches                | [TODO]                                                                                            |
 
 [TODO]:                                                    |
 
@@ -60,14 +60,14 @@ We are often (but not always in the case of 2. below) making some assumptions ab
     <tbody>
         <tr aria-index=10><td><input name=lhs></td><td><input name=rhs></td></tr>
         <tr aria-index=10>
-            <template 🎚️="on when ~{tbody[aria-index=$0:ariaIndex]}@lhs">
-                <td>lhs = </td><td>rhs</td>
+            <template 🎚️="on when -{tbody[aria-index=$0:ariaIndex]}@lhs">
+                <td>lhs == </td><td>rhs</td>
             </template>
         </tr>
         <tr aria-index=11><td><input name=lhs></td><td><input name=rhs></td></tr>
         <tr aria-index=11>
-            <template 🎚️="on when ~{(tbody[aria-index=$0:ariaIndex)]}@lhs">
-                <td>lhs = </td><td>rhs</td>
+            <template 🎚️="on when -{tbody[aria-index=$0:ariaIndex]}@lhs">
+                <td>lhs == </td><td>rhs</td>
             </template>
         </tr>
     </tbody>
