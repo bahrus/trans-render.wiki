@@ -60,13 +60,13 @@ We are often (but not always in the case of 2. below) making some assumptions ab
     <tbody>
         <tr aria-index=10><td><input name=lhs></td><td><input name=rhs></td></tr>
         <tr aria-index=10>
-            <template 🎚️="on when |{[aria-index=^{tr}:ariaIndex]}@lhs">
+            <template 🎚️="on when ^{tr|[aria-index=$0:ariaIndex]}@lhs">
                 <td>lhs == </td><td>rhs</td>
             </template>
         </tr>
         <tr aria-index=11><td><input name=lhs></td><td><input name=rhs></td></tr>
         <tr aria-index=11>
-            <template 🎚️="on when |{[aria-index=^{tr}:ariaIndex]}@lhs">
+            <template 🎚️="on when ^{tr|[aria-index=$0:ariaIndex]}@lhs">
                 <td>lhs == </td><td>rhs</td>
             </template>
         </tr>
