@@ -132,7 +132,7 @@ These should be active:
         <input name=rhs>
     </label>
     
-    <template be-switched="on when ^{section}@lhs eq ^{section}@rhs.">
+    <template be-switched="on when @lhs eq @rhs w/i ^{section}.">
         <div>LHS === RHS</div>
     </template>
 </section>
