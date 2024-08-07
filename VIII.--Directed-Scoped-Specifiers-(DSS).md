@@ -44,35 +44,17 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 
 ## Directional Symbols
 
-| Symbol            | Meaning                        | Notes                                                                                             |
-|-------------------|--------------------------------|---------------------------------------------------------------------------------------------------|
-| ^{...}            | Single closest match           |                                                                                                   |
-| ^^{...}           | Recursive closest match        | Keeps going up a level until it finds a matching DSS fulfilling element inside [TODO]             |                                                                                                |-->
-| ^{(...)}          | UpSearch                       | Checks previous siblings as well as parent, previous elements of parent, etc.                     |
-| Y{...}            | Single file downward match.    | Doesn't check inside each downward element [TODO]                                                 |
-| Y{(...)}          | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                  |
-| |{}               | Sibling matches                | [TODO]                                                                                                          |                                                                                   |
+| Symbol            | Meaning                        | Notes                                                                                                                                                                        |
+|-------------------|--------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ^{...}            | Single closest match           |                                                                                                                                                                              |
+| ^^{...}           | Recursive closest match        | Keeps going up a level until it finds a matching DSS fulfilling element inside [TODO]                                                                                        |
+| ^{(...)}          | UpSearch                       | Checks previous siblings as well as parent, previous elements of parent, etc.                                                                                                |
+| Y{...}            | Single file downward match.    | Doesn't check inside each downward element [TODO]                                                                                                                            |
+| Y{(...)}          | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                                                                                             |
+| \|{}              | Sibling matches                | [TODO]                                                                                                                                                                       |
+| %[aria-rowindex]  | "Modulo" row index             | Find closest ancestor with aria-rowindex attribute.  Finds other elements within closest table or role=grid, or element with aria-totalrows, etc with the same aria-rowindex |
 
-[TODO]:
 
-```html
-<table>
-    <tbody>
-        <tr aria-rowindex=10><td><input name=lhs></td><td><input name=rhs></td></tr>
-        <tr aria-rowindex=10>
-            <template 🎚️="on when ^{tr|[aria-rowindex=$0:ariaRowIndex]}@lhs">
-                <td>lhs == </td><td>rhs</td>
-            </template>
-        </tr>
-        <tr aria-rowindex=11><td><input name=lhs></td><td><input name=rhs></td></tr>
-        <tr aria-rowindex=11>
-            <template 🎚️="on when ^{tr|[aria-rowindex=$0:ariaRowIndex]}@lhs">
-                <td>lhs == </td><td>rhs</td>
-            </template>
-        </tr>
-    </tbody>
-</table>
-```
 
 ## DSSArray's
 
