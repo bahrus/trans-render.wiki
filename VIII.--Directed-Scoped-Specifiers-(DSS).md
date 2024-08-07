@@ -66,6 +66,7 @@ The key words are:
 |----------|------------------------------------|-----------------------------------------------------------|
 | and      | Allows for an array of specifiers  | The word is actually optional                             |
 | as       | Specify type conversion            | number \| boolean \| \string \| \regex \| \url \| object  |
+| w/i      | Within                             |                                                           |
 
 
 ## By Example
