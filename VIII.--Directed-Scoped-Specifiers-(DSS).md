@@ -42,7 +42,7 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 1.  The value of the elements we are comparing are primitive JS types that are either inferrable, or specified by a property path.
 2.  The values of the elements we are comparing change in conjunction with a (user-initiated) event. 
 
-## Directional Symbols
+## Directional / scoping symbols
 
 | Symbol            | Meaning                        | Notes                                                                                                                                                                               |
 |-------------------|--------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
