@@ -62,7 +62,7 @@ We can combine multiple "atomic" DSS's, as described above, which generally don'
 
 The key words are:
 
-| Key word | Meaning                            | Notes                                                     |
+| Keyword  | Meaning                            | Notes                                                     |
 |----------|------------------------------------|-----------------------------------------------------------|
 | and      | Allows for an array of specifiers  | The word is actually optional                             |
 | as       | Specify type conversion            | number \| boolean \| \string \| \regex \| \url \| object  |
@@ -111,7 +111,7 @@ Likewise, the marker "-object" is saying "find element with attribute -object" a
 </template>
 ```
 
-To specify more nuanced locations, use the "upstream" ^ operator:
+To specify more nuanced locations, use the "upstream" ^ operator and w/i keyword:
 
 ```html
 These should be ignored:
@@ -136,6 +136,33 @@ These should be active:
         <div>LHS === RHS</div>
     </template>
 </section>
+```
+
+We can also specify "modulo" upstream queries, tied to the aria-rowindex attribute:
+
+```html
+<table>
+    <tbody>
+        <tr aria-rowindex=10><td><input name=lhs></td></tr>
+        <tr aria-rowindex=10>
+            <td>
+                <template 🎚️="on when @lhs eq @rhs w/i %[aria-rowindex].">
+                    <div>lhs == rhs</div>
+                </template>
+            </td>
+        </tr>
+        <tr aria-rowindex=10><td><input name=rhs></td></tr>
+        <tr aria-rowindex=11><td><input name=lhs></td></tr>
+        <tr aria-rowindex=11>
+            <td>
+                <template 🎚️="on when @lhs eq @rhs w/i %[aria-rowindex].">
+                    <div>lhs == rhs</div>
+                </template>
+            </td>
+        </tr>
+        <tr aria-rowindex=11><td><input name=rhs></td></tr>
+    </tbody>
+</table>
 ```
 
 
