@@ -473,7 +473,7 @@ We can define myProp2 thusly:
 
 ```JavaScript
 class DestObj{
-    async getMyProp2(): MyPropClass{
+    async newMyProp2(): MyPropClass{
         //do some asynchronous work if nessary;
         const returnObj = new MyPropClass();
         await returnObj.doSomeInitializationIfNecessary();
@@ -481,10 +481,10 @@ class DestObj{
     }
     #myProp2 : MyPropClass | undefined;
     get myProp2(){
-        if(this.#myProp2 !== undefined) return this.#destObj;
+        return this.#myProp2;
     }
-    set myProp2(nv){
-        this.#myProp2 = nv;
+    set myProp2(newVal){
+        this.#myProp2 = newVal;
     }
 }
 
@@ -492,7 +492,7 @@ class DestObj{
 
 The thing to note here is that we must (in the absence of a standard decorator built into the platform for this) rely on a specific naming convention between the name of the prop and the method used to instantiate a new instance if that prop is undefined:
 
-myProp2 => getMyProp2. 
+myProp2 => newMyProp2. 
 
 
 
@@ -501,7 +501,7 @@ So this gets translated to:
 ```JavaScript
 if(destObj.myProp2 === undefined){
     let newInstance;
-    if(typeof destObj['getMyProp2'] === 'function'){
+    if(typeof destObj['newMyProp2'] === 'function'){
         newInstance = await destObj.getMyProp2();
     }else{
         newInstance = {};
