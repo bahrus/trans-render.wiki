@@ -515,6 +515,14 @@ if(destObj.myProp2 === undefined){
 }
 ```
 
+## The class hierarchy food chain
+
+I don't know about you, but when there's struggle between a virus vs a human being, I for one root for the human.  Weird, I know.
+
+assignGingerly follows a similar pattern when merging an object into a property.
+
+If the property value already exists, and if the object being merged in is a superclass of the target property, then rather doing an Object.assign from the superclass into the subclass, the reverse is done.  The existing property value get merged into the new value, and the new value replaces the old value.
+
 [<= Preramble](https://github.com/bahrus/trans-render/wiki/I.--Preramble)  [=> O-Components](https://github.com/bahrus/trans-render/wiki/III.--O-components)
 
 
