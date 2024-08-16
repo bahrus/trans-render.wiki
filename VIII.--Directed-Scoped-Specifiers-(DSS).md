@@ -191,7 +191,16 @@ Many DOM elements have a concept of having an intrinsic parsed value, a correspo
 
 The time tag has a datetime string property for the ISO value, and the textContent that should display to the user.  And if working with the time tag in coordination with a Date object, we would probably want to associate the actual Date Object somewhere.  So we have no fewer than three key things we need to juggle associated with time element if that is what we are targeting.  
 
-So if we are sharing values from the host custom element, say, to these DOM elements
+The DOM ASMR attempts to create a uniform interface to work with across the framework of components and enhancements that build on this package.
+
+So if we are sharing values from the host custom element, say, to these DOM elements we can use the interface:
+
+```JavaScript
+const sharingObj = ASMR.getSO(oTimeElement);
+sharingObj.setValue(oTimeElement, new Date());
+```
+
+and the Sharing Obj worries about all the unique things that should happen with the time element.
 
 
 You are now fully certified to use this library.
