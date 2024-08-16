@@ -457,7 +457,7 @@ if(log){
 }
 ```
 
-## Specifying a class to instantiate from when undefined with JavaScript Beans
+## Specifying a class to instantiate from when undefined via naming convention
 
 Suppose instead of creating an empty object prototype when referencing a property, we want to instead instantiate a class?  I.e. we want to be able to configure what to do when a property is undefined, in the case that we are merging the object into a custom element, or a custom enhancement, or some other JS class instance.  I.e. we can tweak this part of the code above:
 
