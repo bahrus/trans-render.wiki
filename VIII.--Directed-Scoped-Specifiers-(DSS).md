@@ -200,10 +200,16 @@ const sharingObj = ASMR.getSO(oTimeElement);
 sharingObj.setValue(oTimeElement, new Date());
 ```
 
-and the Sharing Obj worries about all the "under the hood" that should happen with the time element.  We are guessing what the developer wants to do, hence the term "mind reading."
+and the Sharing Obj worries about all the "under the hood" thing that should happen with the time element.  We are guessing what the developer wants to do, hence the term "mind reading."
 
 If rather than sharing, we want to go in the opposite direction, and *abosrb* changes from a remote element into our local DOM element, we need to account for default event types we would want to listen for, or property setters to observe, or attribute changes to monitor.  Again, the goal of the ASMR library is to shield the developer from having to articulate explicitly how to do this while they drift off.
 
+```JavaScript
+const activityObj = ASMR.getAO(oTimeElement);
+activityObj.propagator.addEventListener('value', e => {
+    this.dteObj = activityObj.getValue(oTimeElement);
+})
+```
 
 You are now fully certified to use this library.
 
