@@ -200,7 +200,7 @@ const sharingObj = ASMR.getSO(oTimeElement);
 sharingObj.setValue(oTimeElement, new Date());
 ```
 
-and the Sharing Obj worries about all the unique things that should happen with the time element.
+and the Sharing Obj worries about all the "under the hood" that should happen with the time element.
 
 
 You are now fully certified to use this library.
