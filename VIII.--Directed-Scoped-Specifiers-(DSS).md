@@ -187,7 +187,7 @@ We can also specify "modulo" upstream queries, tied to the aria-rowindex attribu
 
 We finish our dissertation with a rather dull topic.  This package contains some utilities that help manage the peculiarities of the DOM.  
 
-Many DOM elements have a concept of having an intrinsic parsed value, a corresponding string "value" and a "text display".  For example, the hyperlink's "value" is the href, and the text display is the text, and we may want to work with the URL object associated with it.  
+Many DOM elements have a concept of having an intrinsic parsed (class instance) value, a corresponding string "value" and a "text display".  For example, the hyperlink's "value" is the href, and the text display is the text, and we may want to work with the URL object associated with it.  
 
 The time tag has a datetime string property for the ISO value, and the textContent that should display to the user.  And if working with the time tag in coordination with a Date object, we would probably want to associate the actual Date Object somewhere.  So we have no fewer than three key things we need to juggle associated with time element if that is what we are targeting.  
 
@@ -200,7 +200,9 @@ const sharingObj = ASMR.getSO(oTimeElement);
 sharingObj.setValue(oTimeElement, new Date());
 ```
 
-and the Sharing Obj worries about all the "under the hood" thing that should happen with the time element.  We are guessing what the developer wants to do, hence the term "mind reading."
+and the Sharing Obj worries about all the "under the hood" things that should happen with the time element -- in this case set the datetime attribute to the ISO string, and the textContent to the locale specific text.  We are guessing what the developer wants to do, hence the term "mind reading."
+
+We need a uniform way to "upgrade" the shared object associated with the time element, based on custom attributes.
 
 If rather than sharing, we want to go in the opposite direction, and *abosrb* changes from a remote element into our local DOM element, we need to account for default event types we would want to listen for, or property setters to observe, or attribute changes to monitor.  Again, the goal of the ASMR library is to shield the developer from having to articulate explicitly how to do this while they drift off.
 
