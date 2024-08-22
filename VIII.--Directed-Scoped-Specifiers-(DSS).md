@@ -213,9 +213,9 @@ We need a uniform way to "upgrade" the shared object associated with the time el
 If rather than sharing, we want to go in the opposite direction, and *absorb* changes from a remote element into our local DOM element, we need to account for default event types we would want to listen for, or property setters to observe, or attribute changes to monitor.  Again, the goal of the ASMR library is to shield the developer from having to articulate explicitly how to do this while they drift off.
 
 ```JavaScript
-const activityObj = ASMR.getAO(oTimeElement);
-activityObj.addEventListener('value', e => {
-    this.dteObj = activityObj.getValue(oTimeElement);
+const absObj = ASMR.getAO(oTimeElement, [options]);
+absObj.addEventListener('value', e => {
+    this.dteObj = absObj.getValue(oTimeElement);
 })
 ```
 
