@@ -198,13 +198,13 @@ The DOM ASMR attempts to create a uniform interface to work with across the fram
 So if we are sharing values from the host custom element, say, to these DOM elements we can use the interface:
 
 ```JavaScript
-const sharingObj = ASMR.getSO(oTimeElement);
+const sharingObj = ASMR.getSO(oTimeElement, [options]);
 sharingObj.setValue(oTimeElement, new Date());
 ```
 
 and the Sharing Obj worries about all the "under the hood" things that should happen with the time element -- in this case set the datetime attribute to the ISO string, and the textContent to the locale specific text.  We are guessing what the developer wants to do, hence the term "mind reading."
 
-However, the getSO method allows for a second "options" parameter to be passed in, which can a range of detailed information where the developer specifies *how* the setValue should go processing the value.  The more specific the options object is, the less "mind reading" that needs to happen.
+However, the getSO method allows for a second "options" parameter to be passed in, which can range in how detailed it can be, where the developer specifies *how* the setValue should go about processing the values passed in via setValue.  The more specific the options object is, the less "mind reading" that needs to happen.
 
 We need a uniform way to "upgrade" the shared object associated with the time element, based on custom attributes.
 
