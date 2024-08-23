@@ -122,7 +122,7 @@ interface RoundaboutReady{
      * https://github.com/whatwg/dom/issues/1296
      *
      */
-    get abortSignal(): AbortSignal;
+    get disconnectedSignal(): AbortSignal;
 
 
     /**
