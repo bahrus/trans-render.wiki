@@ -113,20 +113,26 @@ interface RoundaboutReady{
 
 
     /**
-     * Only useful if there are scenarios where you need to reactively respond to deeply nested prop modifications [TODO]
+     * Only useful if there are scenarios where you need to reactively 
+     * respond to deeply nested prop modifications [TODO]
      */
     set gingerLog(log: Set<string>);
+
+    /**
+     * https://github.com/whatwg/dom/issues/1296
+     *
+     */
+    get abortSignal(): AbortSignal;
 
 
     /**
      * During this time, queues/buses continue to perform "bookkeeping"
      * but doesn't process the queue until sleep property becomes falsy.
      * If truthy, can call await awake() before processing should resume
-     * [TODO]
      */ 
     get sleep(): any;
 
-    async awake()
+    async awake();
 }
 ```
 
