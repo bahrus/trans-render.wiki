@@ -508,7 +508,7 @@ So this gets translated to:
 if(destObj.myProp2 === undefined){
     let newInstance;
     if(typeof destObj['newMyProp2'] === 'function'){
-        newInstance = await destObj.getMyProp2();
+        newInstance = await destObj.newMyProp2();
     }else{
         newInstance = {};
     }
