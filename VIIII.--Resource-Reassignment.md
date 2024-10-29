@@ -2,7 +2,19 @@
 
 This package defines a common language for "resource management", where the resources come from:
 
-1.  globalThis
+1.  globalThis 
 2.  localStorage
 3.  sessionStorage
 4.  indexedDB
+
+```JavaScript
+import {reassign} from 'trans-render/reassignment.js;
+const myObj = {};
+reassign(myObj, {
+    prop1: indexedDB://myDB?.myStore?.myKey,
+    prop2:  localStorage://myKey?.mySubObject,
+    prop3:  sessionStorage://myKey?.mySubObject,
+    prop4:  globalThis://my
+});
+
+```
