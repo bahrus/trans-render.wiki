@@ -10,11 +10,12 @@ This package defines a common language for "resource management", where the reso
 ```JavaScript
 import {align} from 'trans-render/align.js;
 const myObj = {};
-align(myObj, {
-    prop1: indexedDB://myDB?.myStore?.myKey,
-    prop2:  localStorage://myKey?.mySubObject,
-    prop3:  sessionStorage://myKey?.mySubObject,
-    prop4:  globalThis://my
-});
+align(myObj)
+    .with({
+        prop1: indexedDB://myDB?.myStore?.myKey,
+        prop2:  localStorage://myKey?.mySubObject,
+        prop3:  sessionStorage://myKey?.mySubObject,
+        prop4:  globalThis://my
+    });
 
 ```
