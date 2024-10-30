@@ -8,9 +8,9 @@ This package defines a common language for "resource management", where the reso
 4.  indexedDB
 
 ```JavaScript
-import {reassign} from 'trans-render/reassignment.js;
+import {align} from 'trans-render/align.js;
 const myObj = {};
-reassign(myObj, {
+align(myObj, {
     prop1: indexedDB://myDB?.myStore?.myKey,
     prop2:  localStorage://myKey?.mySubObject,
     prop3:  sessionStorage://myKey?.mySubObject,
