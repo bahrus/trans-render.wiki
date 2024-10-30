@@ -22,7 +22,7 @@ The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform 
 ## Synchronization
 
 ```JavaScript
-import {align} from 'trans-render/env/align.js';
+import {align} from 'trans-render/XV/align.js';
 const myObj = {};
 const ab = new AbortController();
 const am = align(myObj)
@@ -35,7 +35,8 @@ const am = align(myObj)
        prop4:  'globalThis://navigator.userAgentData'
     }, {once: true})
 ;
-am.addEventListener('prop1', e => {
+//am is "roundabout ready", so for example: 
+am.propagator.addEventListener('prop1', e => {
     console.log({e});
 });
 
