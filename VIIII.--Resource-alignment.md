@@ -25,7 +25,7 @@ The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform 
 import {align} from 'trans-render/env/align.js';
 const myObj = {};
 const ab = new AbortController();
-align(myObj)
+const am = align(myObj)
     .with({
         prop1:  'indexedDB://myDB?.myStore?.myKey',
         prop2:  'localStorage://myKey?.mySubObject',
@@ -35,6 +35,9 @@ align(myObj)
        prop4:  'globalThis://navigator.userAgentData'
     }, {once: true})
 ;
+am.addEventListener('prop1', e => {
+    console.log({e});
+});
 
 ```
 
