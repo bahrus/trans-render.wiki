@@ -10,12 +10,16 @@ This package defines a common language for "resource management", where the reso
 ```JavaScript
 import {align} from 'trans-render/align.js;
 const myObj = {};
+const ab = new AbortController();
 align(myObj)
     .with({
         prop1: indexedDB://myDB?.myStore?.myKey,
         prop2:  localStorage://myKey?.mySubObject,
         prop3:  sessionStorage://myKey?.mySubObject,
-        prop4:  globalThis://my
-    });
+    }, ab.signal)
+    .with({
+       prop4:  globalThis://navigator.userAgentData
+    }, {once: true})
+;
 
 ```
