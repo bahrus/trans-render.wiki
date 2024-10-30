@@ -17,6 +17,9 @@ import {pull} from 'trans-render/env/pull.js';
 const currentVal = pull('indexedDB://myDB?.myStore?.myKey');
 ```
 
+The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Local Resource Locator
+
+## Synchronization
 
 ```JavaScript
 import {align} from 'trans-render/env/align.js';
@@ -34,3 +37,7 @@ align(myObj)
 ;
 
 ```
+
+Anytime any of these resources change, myObj will be automatically updated.
+
+The universal subscription is down via postMessage / addEventListiner('message'), where the message is precisely the protocol, e.g. '
