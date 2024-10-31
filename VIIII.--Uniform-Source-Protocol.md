@@ -62,3 +62,5 @@ am.propagator.addEventListener('prop1', e => {
 Anytime any of these resources change, myObj will be automatically updated.  If twoWay is true, then the synchronization goes in the opposite direction as well.
 
 The universal subscription is done via postMessage / addEventListener('message'), where the message is precisely the USP, e.g. 'indexedDB://myDB/myStore/myKey'
+
+[<= Directed Scoped Specifiers](VIII.--Directed-Scoped-Specifiers-(DSS))[=> ASMR of the DOM](X.--ASMR-of-te-DOM)  
