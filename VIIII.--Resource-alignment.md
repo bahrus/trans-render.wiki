@@ -1,4 +1,4 @@
-# The XV<sup>th</sup> Standard [WIP]
+# The XV<sup>th</sup> Competing Standard [WIP]
 
 This package defines a common language for "resource management", where the resources come from:
 
@@ -17,7 +17,7 @@ import {pull} from 'trans-render/XV/pull.js';
 const currentVal = pull('indexedDB://myDB?.myStore?.myKey');
 ```
 
-The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Local Resource Locator
+The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Stuff Locator (USL)
 
 ## Synchronicity
 
