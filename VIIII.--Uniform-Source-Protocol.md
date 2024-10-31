@@ -9,8 +9,14 @@ This package defines a common language for "resource management", where the reso
 5.  signals (?)
 6.  imports (?)
 
-## One-time pull of a single resource: [WIP]
+## One-time pull of a single resource: [TODO]
 
+```JavaScript
+import {pull} from 'trans-render/XV/pull.js';
+const currentVal = pull('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
+```
+
+## One-time pull of multiple resources: [TODO]
 
 ```JavaScript
 import {pull} from 'trans-render/XV/pull.js';
@@ -27,16 +33,17 @@ const currentVals = pull({
 ```JavaScript
 import {pull} from 'trans-render/XV/push.js';
 push('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
+const receivingObj = {};
 push({
-    'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject': prop1,
-    'localStorage://myKey/mySubObject': prop2,
-    'sessionStorage://myKey/mySubObject': prop3
-})
+    'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject': 'prop1',
+    'localStorage://myKey/mySubObject': 'prop2',
+    'sessionStorage://myKey/mySubObject': 'prop3'
+}, receivingObj);
 ```
 
 The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Path/Protocol (USP).
 
-## Synchronicity
+## Synchronicity [TODO]
 
 ```JavaScript
 import {synch} from 'trans-render/XV/synch.js';
