@@ -13,7 +13,7 @@ This package defines a common language for "resource management", where the reso
 
 
 ```JavaScript
-import {pull} from 'trans-render/env/pull.js';
+import {pull} from 'trans-render/XV/pull.js';
 const currentVal = pull('indexedDB://myDB?.myStore?.myKey');
 ```
 
