@@ -63,4 +63,4 @@ Anytime any of these resources change, myObj will be automatically updated.  If 
 
 The universal subscription is done via postMessage / addEventListener('message'), where the message is precisely the USP, e.g. 'indexedDB://myDB/myStore/myKey'
 
-[<= Directed Scoped Specifiers](VIII.--Directed-Scoped-Specifiers-(DSS))[=> ASMR of the DOM](X.--ASMR-of-te-DOM)  
+[<= Directed Scoped Specifiers](VIII.--Directed-Scoped-Specifiers-(DSS)) [=> ASMR of the DOM](X.--ASMR-of-the-DOM)  
