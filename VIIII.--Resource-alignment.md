@@ -19,13 +19,13 @@ const currentVal = pull('indexedDB://myDB?.myStore?.myKey');
 
 The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Local Resource Locator
 
-## Synchronization
+## Synchronicity
 
 ```JavaScript
-import {align} from 'trans-render/XV/align.js';
+import {synch} from 'trans-render/XV/synch.js';
 const myObj = {};
 const ab = new AbortController();
-const am = align(myObj)
+const am = synch(myObj)
     .with({
         prop1:  'indexedDB://myDB?.myStore?.myKey',
         prop2:  'localStorage://myKey?.mySubObject',
