@@ -182,3 +182,5 @@ We can also specify "modulo" upstream queries, tied to the aria-rowindex attribu
     </div>  
 </form>
 ```
+
+[<= Custom Element Manifesting](VII.--Custom-Element-Manifesting) [=> Uniform Source Protocol](VIIII.--Uniform-Source-Protocol)
