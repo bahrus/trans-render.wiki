@@ -14,7 +14,7 @@ This package defines a common language for "resource management", where the reso
 
 ```JavaScript
 import {pull} from 'trans-render/XV/pull.js';
-const currentVal = pull('indexedDB://myDB?.myStore?.myKey');
+const currentVal = pull('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
 ```
 
 The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Source Locator (USL)
