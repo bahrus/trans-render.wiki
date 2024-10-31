@@ -2,12 +2,12 @@
 
 This package defines a common language for "resource management", where the resources come from:
 
-1.  globalThis 
+1.  globalThis (?)
 2.  localStorage
 3.  sessionStorage
 4.  indexedDB
-5.  signals
-6.  imports
+5.  signals (?)
+6.  imports (?)
 
 ## One-time pull of a single resource: [WIP]
 
@@ -16,10 +16,10 @@ This package defines a common language for "resource management", where the reso
 import {pull} from 'trans-render/XV/pull.js';
 const currentVal = pull('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
 const currentVals = pull({
-        prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
-        prop2:  'localStorage://myKey/mySubObject',
-        prop3:  'sessionStorage://myKey/mySubObject'
-})
+    prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
+    prop2:  'localStorage://myKey/mySubObject',
+    prop3:  'sessionStorage://myKey/mySubObject'
+});
 ```
 
 ## One-time push
@@ -34,7 +34,7 @@ push({
 })
 ```
 
-The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Source Locator (USL)
+The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Path (USP).
 
 ## Synchronicity
 
@@ -47,7 +47,7 @@ const am = synch(myObj)
         prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
         prop2:  'localStorage://myKey/mySubObject',
         prop3:  'sessionStorage://myKey/mySubObject'
-    }, ab.signal)
+    }, {signal: ab.signal, twoWay: true})
     .with({
        prop4:  'globalThis://navigator.userAgentData'
     }, {once: true})
@@ -59,6 +59,6 @@ am.propagator.addEventListener('prop1', e => {
 
 ```
 
-Anytime any of these resources change, myObj will be automatically updated.
+Anytime any of these resources change, myObj will be automatically updated.  If twoWay is true, then the synchronization goes in the opposite direction as well.
 
-The universal subscription is down via postMessage / addEventListiner('message'), where the message is precisely the protocol, e.g. '
+The universal subscription is done via postMessage / addEventListener('message'), where the message is precisely the USP, e.g. 'indexedDB://myDB/myStore/myKey'
