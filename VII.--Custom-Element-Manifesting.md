@@ -48,4 +48,4 @@ Define one interface for where all the public properties are defined, including 
 
 
 
-[<= Mount based web components](VI.--Mount‐based-web-components)  [=> Directed Scoped Specifiers](VIII.--Directed-Scoped-Specifiers)
+[<= Mount based web components](VI.--Mount‐based-web-components)  [=> Directed Scoped Specifiers](VIII.--Directed-Scoped-Specifiers-(DSS))
