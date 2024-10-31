@@ -17,7 +17,7 @@ import {pull} from 'trans-render/XV/pull.js';
 const currentVal = pull('indexedDB://myDB?.myStore?.myKey');
 ```
 
-The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Stuff Locator (USL)
+The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Source Locator (USL)
 
 ## Synchronicity
 
