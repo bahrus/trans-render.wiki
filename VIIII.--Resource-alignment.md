@@ -17,6 +17,13 @@ import {pull} from 'trans-render/XV/pull.js';
 const currentVal = pull('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
 ```
 
+## One-time push
+
+```JavaScript
+import {pull} from 'trans-render/XV/push.js';
+const push('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
+```
+
 The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Source Locator (USL)
 
 ## Synchronicity
