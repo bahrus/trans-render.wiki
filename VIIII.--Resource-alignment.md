@@ -15,13 +15,23 @@ This package defines a common language for "resource management", where the reso
 ```JavaScript
 import {pull} from 'trans-render/XV/pull.js';
 const currentVal = pull('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
+const currentVals = pull({
+        prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
+        prop2:  'localStorage://myKey/mySubObject',
+        prop3:  'sessionStorage://myKey/mySubObject'
+})
 ```
 
 ## One-time push
 
 ```JavaScript
 import {pull} from 'trans-render/XV/push.js';
-const push('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
+push('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
+push({
+    'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject': prop1,
+    'localStorage://myKey/mySubObject': prop2,
+    'sessionStorage://myKey/mySubObject': prop3
+})
 ```
 
 The expression 'indexedDB://myDB?.myStore?.myKey' is referred to as the Uniform Source Locator (USL)
@@ -34,9 +44,9 @@ const myObj = {};
 const ab = new AbortController();
 const am = synch(myObj)
     .with({
-        prop1:  'indexedDB://myDB?.myStore?.myKey',
-        prop2:  'localStorage://myKey?.mySubObject',
-        prop3:  'sessionStorage://myKey?.mySubObject',
+        prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
+        prop2:  'localStorage://myKey/mySubObject',
+        prop3:  'sessionStorage://myKey/mySubObject'
     }, ab.signal)
     .with({
        prop4:  'globalThis://navigator.userAgentData'
