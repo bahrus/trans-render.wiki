@@ -37,8 +37,10 @@ await set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVa
 ## One-time push of multiple resources:
 
 ```JavaScript
-const receivingObj = {};
-push(receivingObj, {
+const values = {
+    prop1: 'hello',
+};
+persist(values, {
     prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
     prop2:  'localStorage://myKey/mySubObject',
     prop3:  'sessionStorage://myKey/mySubObject'
