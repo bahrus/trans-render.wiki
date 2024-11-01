@@ -27,17 +27,22 @@ const currentVals = map({
 });
 ```
 
-## One-time push
+## One-time push of single resource: [TODO]
 
 ```JavaScript
 import {set} from 'trans-render/XV/set.js';
-set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
+await set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
+```
+
+## One-time push of multiple resources:
+
+```JavaScript
 const receivingObj = {};
-push({
-    'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject': 'prop1',
-    'localStorage://myKey/mySubObject': 'prop2',
-    'sessionStorage://myKey/mySubObject': 'prop3'
-}, receivingObj);
+push(receivingObj, {
+    prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
+    prop2:  'localStorage://myKey/mySubObject',
+    prop3:  'sessionStorage://myKey/mySubObject'
+});
 ```
 
 The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Path/Protocol (USP).
