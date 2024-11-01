@@ -75,7 +75,7 @@ am.propagator.addEventListener('prop1', e => {
 
 ```
 
-Creates getters and setters.  By default, for indexedDB, does not duplicate the storing in the memory of the main thread.  Local storage is cached if it is JSON data (highly likely) on a device wit > 1 g memory.
+Creates getters and setters.  By default, for indexedDB, does not duplicate the storing in the memory of the main thread.  Local storage is cached if it is JSON data (highly likely) on a device with > 1 g memory.
 
 Anytime any of these resources change, myObj will be automatically updated.  If twoWay is true, then the synchronization goes in the opposite direction as well.
 
