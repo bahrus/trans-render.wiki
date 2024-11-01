@@ -12,16 +12,15 @@ This package defines a common language for "resource management", where the reso
 ## One-time pull of a single resource: [TODO]
 
 ```JavaScript
-import {pull} from 'trans-render/XV/pull.js';
-const currentVal = pull('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
+import {get} from 'trans-render/XV/get.js';
+const currentVal = get('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
 ```
 
 ## One-time pull of multiple resources: [TODO]
 
 ```JavaScript
-import {pull} from 'trans-render/XV/pull.js';
-const currentVal = pull('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
-const currentVals = pull({
+import {map} from 'trans-render/XV/map.js';
+const currentVals = map({
     prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
     prop2:  'localStorage://myKey/mySubObject',
     prop3:  'sessionStorage://myKey/mySubObject'
