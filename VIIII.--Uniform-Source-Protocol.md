@@ -9,7 +9,7 @@ This package defines a common language for "resource management", where the reso
 5.  signals (?)
 6.  imports (?)
 
-## One-time pull of a single resource: [TODO]
+## One-time pull of a single resource:
 
 ```JavaScript
 import {get} from 'trans-render/XV/get.js';
@@ -30,8 +30,8 @@ const currentVals = map({
 ## One-time push
 
 ```JavaScript
-import {pull} from 'trans-render/XV/push.js';
-push('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
+import {set} from 'trans-render/XV/set.js';
+set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
 const receivingObj = {};
 push({
     'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject': 'prop1',
