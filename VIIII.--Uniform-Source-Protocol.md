@@ -19,8 +19,8 @@ const currentVal = get('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObjec
 ## One-time pull of multiple resources: [TODO]
 
 ```JavaScript
-import {map} from 'trans-render/XV/map.js';
-const currentVals = map({
+import {grab} from 'trans-render/XV/grab.js';
+const currentVals = grab({
     prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
     prop2:  'localStorage://myKey/mySubObject',
     prop3:  'sessionStorage://myKey/mySubObject'
@@ -40,10 +40,13 @@ await set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVa
 const values = {
     prop1: 'hello',
 };
-persist(values, {
-    prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
-    prop2:  'localStorage://myKey/mySubObject',
-    prop3:  'sessionStorage://myKey/mySubObject'
+stow({
+    values, 
+    mapping: {
+        prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
+        prop2:  'localStorage://myKey/mySubObject',
+        prop3:  'sessionStorage://myKey/mySubObject'
+    }
 });
 ```
 
