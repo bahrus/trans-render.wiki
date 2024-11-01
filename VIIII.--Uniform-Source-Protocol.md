@@ -52,30 +52,26 @@ stow({
 
 The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Protocol (USP).
 
-## Synchronicity [TODO]
+## PropCycling [TODO]
 
 ```JavaScript
 import {synch} from 'trans-render/XV/synch.js';
-const myObj = {};
-const ab = new AbortController();
-const am = synch(myObj)
-    .with({
-        prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
-        prop2:  'localStorage://myKey/mySubObject',
-        prop3:  'sessionStorage://myKey/mySubObject'
-    }, {signal: ab.signal, twoWay: true})
-    .with({
-       prop4:  'globalThis://navigator.userAgentData'
-    }, {once: true})
-;
-//am is "roundabout ready", so for example: 
-am.propagator.addEventListener('prop1', e => {
-    console.log({e});
-});
+class MyClass{}
+propCycle(MyClass, {
+    prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
+    prop2:  'localStorage://myKey/mySubObject',
+    prop3:  'sessionStorage://myKey/mySubObject',
+    prop4: {
+        bind
+    }
+}, {signal: ab.signal, twoWay: true})
+
 
 ```
 
-Creates getters and setters.  By default, for indexedDB, does not duplicate the storing in the memory of the main thread.  Local storage is cached if it is JSON data (highly likely) on a device with > 1 g memory.
+Creates getters and setters.  By default, for indexedDB, does not duplicate the storing in the memory of the main thread.  Local storage is cached if it is JSON data (highly likely) on a device with > 1 g memory.  Integrates with roundabouts.
+
+The problem:  getters can't be asynchronous.
 
 Anytime any of these resources change, myObj will be automatically updated.  If twoWay is true, then the synchronization goes in the opposite direction as well.
 
