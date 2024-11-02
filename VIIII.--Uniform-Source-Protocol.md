@@ -73,7 +73,7 @@ Creates getters and setters.  By default, for indexedDB, does not duplicate the 
 
 The problem:  getters can't be asynchronous.
 
-## Remote, asynchronous props,   [TODO]
+## Watchful, remote, asynchronous properties (wrappers)   [TODO]
 
 Need to be able to work with constructing asynchronous getter methods, that can engage in the logic service bus routing.  This is needed for "prop-like" gateways to indexedDB stores (for example), without needing to duplicate the memory in the actual class.
 
@@ -96,7 +96,6 @@ MyClass extends HTMLElement{
         async value(newValue?: any){
             ...
         }
-        subscribe
     }
 }
 
