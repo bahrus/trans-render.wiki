@@ -426,9 +426,19 @@ For string members of the pass array, if the string resolves to a member of the 
 
 To pass self, use '$0'. Exception:  If working with enhancements, which also use roundabouts, use $0 to pass in the element being enhanced, but $0+ to pass in the enhancement.
 
-## Asynchronous, side-effect-free, parameter-less getter methods (agems) [TODO]
+## Asynchronous, side-effect-free, parameter-less gateways  (agems) [TODO]
 
-Need to be able to work with constructing asynchronous getter methods, that can engage in the logic service bus routing.
+Need to be able to work with constructing asynchronous getter methods, that can engage in the logic service bus routing.  This is needed for "prop-like" gateways to indexedDB stores (for example), without needing to duplicate the memory in the actual class.
+
+```JavaScript
+MyClass extends HTMLElement{
+    myIndexedDBUpdateCount: number;
+    myIndexedDBPropIsTruthy: boolean;
+    getMyIndexedDBValue(){
+        
+    }
+}
+```
 
 ## Merging Traffic via assignGingerly [WIP]
 
