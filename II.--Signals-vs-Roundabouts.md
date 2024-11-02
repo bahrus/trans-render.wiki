@@ -426,26 +426,6 @@ For string members of the pass array, if the string resolves to a member of the 
 
 To pass self, use '$0'. Exception:  If working with enhancements, which also use roundabouts, use $0 to pass in the element being enhanced, but $0+ to pass in the enhancement.
 
-## Asynchronous, side-effect-free, parameter-less gateways  (agems) [TODO]
-
-Need to be able to work with constructing asynchronous getter methods, that can engage in the logic service bus routing.  This is needed for "prop-like" gateways to indexedDB stores (for example), without needing to duplicate the memory in the actual class.
-
-```JavaScript
-MyClass extends HTMLElement{
-    get myIndexedDBProp(){
-        updateCount: number, //or version?
-        isTruthy: boolean,
-        //isTruthyPlus: boolean, //if is an array, length must > 0
-        length: number, // applicable for string, arrays
-        async value(){
-
-        }
-    }
-}
-```
-
-https://tc39.es/proposal-record-tuple/tutorial/ ???
-
 ## Merging Traffic via assignGingerly [WIP]
 
 The function assignGingerly in trans-render/lib/assignGingerly.js allows for safe, nested, recursive property setting, and allows for notifying the object containing the nested property that a change was made, no matter how deep.

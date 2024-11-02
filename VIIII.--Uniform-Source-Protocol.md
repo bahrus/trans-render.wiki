@@ -73,6 +73,30 @@ Creates getters and setters.  By default, for indexedDB, does not duplicate the 
 
 The problem:  getters can't be asynchronous.
 
+## Asynchronous, side-effect-free, parameter-less gateways  [TODO]
+
+Need to be able to work with constructing asynchronous getter methods, that can engage in the logic service bus routing.  This is needed for "prop-like" gateways to indexedDB stores (for example), without needing to duplicate the memory in the actual class.
+
+```JavaScript
+MyClass extends HTMLElement{
+    static usp = 'indexedDB://myDB/myStore/myList[3]';
+
+    get myIndexedDBProp(){
+        usp: 'usp',
+        updateCount: number, //or version?
+        isTruthy: boolean,
+        //isTruthyPlus: boolean, //if is an array, length must > 0
+        length: number, // applicable for string, arrays
+        : 
+        async value(){
+
+        }
+    }
+}
+```
+
+https://tc39.es/proposal-record-tuple/tutorial/ ???
+
 Anytime any of these resources change, myObj will be automatically updated.  If twoWay is true, then the synchronization goes in the opposite direction as well.
 
 The universal subscription is done via postMessage / addEventListener('message'), where the message is precisely the USP, e.g. 'indexedDB://myDB/myStore/myKey'
