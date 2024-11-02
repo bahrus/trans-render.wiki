@@ -85,6 +85,8 @@ MyClass extends HTMLElement{
         usp: 'usp',,
         accessorChain: '?.person?.address?.zip' 
         cache: true,
+        maxStaleness: 1000,
+        beVigilant: false,
         ro: false,
     })
     get zipCode(): string{
