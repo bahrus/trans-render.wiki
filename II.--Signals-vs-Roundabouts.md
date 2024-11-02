@@ -435,7 +435,7 @@ MyClass extends HTMLElement{
     get myIndexedDBProp(){
         updateCount: number, //or version?
         isTruthy: boolean,
-        isTruthyPlus: boolean, //if is an array, length must > 0
+        //isTruthyPlus: boolean, //if is an array, length must > 0
         length: number, // applicable for string, arrays
         async value(){
 
