@@ -73,7 +73,7 @@ Creates getters and setters.  By default, for indexedDB, does not duplicate the 
 
 The problem:  getters can't be asynchronous.
 
-## Asynchronous, side-effect-free, parameter-less gateway props  [TODO]
+## Remote, asynchronous props,   [TODO]
 
 Need to be able to work with constructing asynchronous getter methods, that can engage in the logic service bus routing.  This is needed for "prop-like" gateways to indexedDB stores (for example), without needing to duplicate the memory in the actual class.
 
@@ -84,19 +84,25 @@ MyClass extends HTMLElement{
     @source({
         usp: 'usp',,
         accessorChain: '?.person?.address?.zip' 
-        cache: true
+        cache: true,
+        ro: false,
     })
-    get zipCode(){
+    get zipCode(): string{
         isStale: boolean,
-        lastVal: any, //applicable if cache is true
-        async value(){
-
+        cachedVal: any, //applicable if cache is true,
+        asOf: number, //date.valueOf()
+        async value(newValue?: any){
+            ...
         }
+        subscribe
     }
 }
 
-await myClassInstance.zipCode.value()
+const currentVal = await myClassInstance.zipCode.value();
+await myClassInstance.zipCode.value(newValue);//updates indexedDB
 ```
+
+similar to knockout?
 
 https://tc39.es/proposal-record-tuple/tutorial/ ???
 
