@@ -432,10 +432,12 @@ Need to be able to work with constructing asynchronous getter methods, that can 
 
 ```JavaScript
 MyClass extends HTMLElement{
-    myIndexedDBUpdateCount: number;
-    myIndexedDBPropIsTruthy: boolean;
-    getMyIndexedDBValue(){
-        
+    get myIndexedDBProp(){
+        updateCount: number,
+        isTruty: boolean,
+        async value(){
+            
+        }
     }
 }
 ```
