@@ -89,7 +89,7 @@ MyClass extends HTMLElement{
         beVigilant: false,
         ro: false,
     })
-    get zipCode(): string{
+    get zipCode(): Wrapper {
         isStale: boolean,
         cachedVal: any, //applicable if cache is true,
         asOf: number, //date.valueOf()
