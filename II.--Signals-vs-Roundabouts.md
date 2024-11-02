@@ -436,11 +436,13 @@ MyClass extends HTMLElement{
         updateCount: number,
         isTruty: boolean,
         async value(){
-            
+
         }
     }
 }
 ```
+
+https://tc39.es/proposal-record-tuple/tutorial/ ???
 
 ## Merging Traffic via assignGingerly [WIP]
 
