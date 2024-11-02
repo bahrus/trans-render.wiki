@@ -86,7 +86,7 @@ MyClass extends HTMLElement{
         accessorChain: '?.person?.address?.zip' 
         cache: true
     })
-    get myIndexedDBProp(){
+    get zipCode(){
         isStale: boolean,
         lastVal: any, //applicable if cache is true
         async value(){
@@ -94,6 +94,8 @@ MyClass extends HTMLElement{
         }
     }
 }
+
+await myClassInstance.zipCode.value()
 ```
 
 https://tc39.es/proposal-record-tuple/tutorial/ ???
