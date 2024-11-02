@@ -79,10 +79,12 @@ Need to be able to work with constructing asynchronous getter methods, that can 
 
 ```JavaScript
 MyClass extends HTMLElement{
-    static usp = 'indexedDB://myDB/myStore/myList[3]';
+    usp = 'indexedDB://myDB/myStore/myList[3]';
 
+    @source({
+        usp: 'usp'
+    })
     get myIndexedDBProp(){
-        usp: 'usp',
         updateCount: number, //or version?
         isTruthy: boolean,
         //isTruthyPlus: boolean, //if is an array, length must > 0
