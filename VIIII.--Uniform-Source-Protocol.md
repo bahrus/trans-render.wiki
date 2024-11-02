@@ -73,7 +73,7 @@ Creates getters and setters.  By default, for indexedDB, does not duplicate the 
 
 The problem:  getters can't be asynchronous.
 
-## Asynchronous, side-effect-free, parameter-less gateways  [TODO]
+## Asynchronous, side-effect-free, parameter-less gateway props  [TODO]
 
 Need to be able to work with constructing asynchronous getter methods, that can engage in the logic service bus routing.  This is needed for "prop-like" gateways to indexedDB stores (for example), without needing to duplicate the memory in the actual class.
 
@@ -82,14 +82,13 @@ MyClass extends HTMLElement{
     usp = 'indexedDB://myDB/myStore/myList[3]';
 
     @source({
-        usp: 'usp'
+        usp: 'usp',,
+        accessorChain: '?.person?.address?.zip' 
+        cache: true
     })
     get myIndexedDBProp(){
-        updateCount: number, //or version?
-        isTruthy: boolean,
-        //isTruthyPlus: boolean, //if is an array, length must > 0
-        length: number, // applicable for string, arrays
-        : 
+        isStale: boolean,
+        lastVal: any, //applicable if cache is true
         async value(){
 
         }
