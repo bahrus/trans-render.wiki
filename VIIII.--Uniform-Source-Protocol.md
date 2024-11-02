@@ -19,15 +19,15 @@ const currentVal = get('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObjec
 ## One-time pull of multiple resources: [TODO]
 
 ```JavaScript
-import {grab} from 'trans-render/XV/grab.js';
-const currentVals = grab({
+import {draw} from 'trans-render/XV/draw.js';
+const currentVals = draw({
     prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
     prop2:  'localStorage://myKey/mySubObject',
     prop3:  'sessionStorage://myKey/mySubObject'
 });
 ```
 
-## One-time push of single resource: [TODO]
+## One-time push of single resource: [WIP]
 
 ```JavaScript
 import {set} from 'trans-render/XV/set.js';
@@ -52,30 +52,9 @@ stow({
 
 The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Protocol (USP).
 
-## PropCycling [TODO]
-
-```JavaScript
-import {synch} from 'trans-render/XV/synch.js';
-class MyClass{}
-propCycle(MyClass, {
-    prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
-    prop2:  'localStorage://myKey/mySubObject',
-    prop3:  'sessionStorage://myKey/mySubObject',
-    prop4: {
-        bind
-    }
-}, {signal: ab.signal, twoWay: true})
-
-
-```
-
-Creates getters and setters.  By default, for indexedDB, does not duplicate the storing in the memory of the main thread.  Local storage is cached if it is JSON data (highly likely) on a device with > 1 g memory.  Integrates with roundabouts.
-
-The problem:  getters can't be asynchronous.
-
 ## Watchful, remote, asynchronous properties (wrappers)   [TODO]
 
-Need to be able to work with constructing asynchronous getter methods, that can engage in the logic service bus routing.  This is needed for "prop-like" gateways to indexedDB stores (for example), without needing to duplicate the memory in the actual class.
+Often we want (part of) a class's properties to expose key values from a remote store location.  One obstacle to tis is that we can't define asynchronous getters.  And there's a fair amount of boiler plate in managing this synchronization.  This package provides some utilities to make it easier.
 
 ```JavaScript
 MyClass extends HTMLElement{
