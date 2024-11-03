@@ -52,7 +52,39 @@ stow({
 
 The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Protocol (USP).
 
-## Watchful, remote, asynchronous properties (wrappers)   [TODO]
+
+## IndexedDB -- Object mode vs Tabular mode [TODO]
+
+IndexedDB supports at least two fundamental variations -- storing key/value pairs, similar to a JavaScript Object, vs numerically indexed objects, which is more like a table.
+
+So far, we've seen examples that exclusively draw from the former case:
+
+```JavaScript
+const nameValPointer = 'indexedDB://myDB/myStore/myKey';
+```
+  
+In the later case, we introduce [] into the mix:
+
+```JavaScript
+const rowPointer = 'indexedDB://myDB/myStore[7]';
+```
+
+to request all rows:
+
+```JavaScript
+const allRows = 'indexedDB://myDB/myStore[]';
+```
+
+## Filtering IndexedDB rows based on criteria [TODO]
+
+Use MongoDB syntax (or something more standardized?)
+
+```JavaScript
+const filteredRows = 'indexedDB://myDB/myTODOList{"start_date": {$gt: new Date('2020-07-04')}}[7]';
+```
+
+
+## Watchful, remote, asynchronous properties (wrappers)   [WIP]
 
 Often we want (part of) a class's properties to expose key values from a remote store location.  One obstacle to tis is that we can't define asynchronous getters.  And there's a fair amount of boiler plate in managing this synchronization.  This package provides some utilities to make it easier.
 
