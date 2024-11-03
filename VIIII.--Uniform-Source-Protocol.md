@@ -83,6 +83,7 @@ Use MongoDB syntax (or something more standardized?)
 const filteredRows = 'indexedDB://myDB/myTODOList{"start_date": {$gt: new Date('2020-07-04')}}[7]';
 ```
 
+This would probably be best to implement with the help of a worker that does the filtering off the main thread.
 
 ## Watchful, remote, asynchronous properties (wrappers)   [WIP]
 
