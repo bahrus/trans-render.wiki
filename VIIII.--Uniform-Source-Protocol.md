@@ -69,10 +69,16 @@ In the later case, we introduce [] into the mix:
 const rowPointer = 'indexedDB://myDB/myStore[7]';
 ```
 
-to request all rows:
+To request all rows:
 
 ```JavaScript
 const allRows = 'indexedDB://myDB/myStore[]';
+```
+
+To request range of rows:
+
+```JavaScript
+const someRows = 'indexedDB://myDB/myStore[7..17]';
 ```
 
 ## Filtering IndexedDB rows based on criteria [TODO]
