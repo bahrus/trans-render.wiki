@@ -16,7 +16,7 @@ import {get} from 'trans-render/XV/get.js';
 const currentVal = get('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
 ```
 
-## One-time pull of multiple resources: [TODO]
+## One-time pull of multiple resources: 
 
 ```JavaScript
 import {draw} from 'trans-render/XV/draw.js';
@@ -34,7 +34,7 @@ import {set} from 'trans-render/XV/set.js';
 await set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
 ```
 
-## One-time push of multiple resources:
+## One-time push of multiple resources: [TODO]
 
 ```JavaScript
 const values = {
@@ -56,6 +56,19 @@ The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is re
 ## IndexedDB -- Object mode vs Tabular mode [TODO]
 
 IndexedDB supports at least two fundamental variations -- storing key/value pairs, similar to a JavaScript Object, vs numerically indexed objects, which is more like a table.
+
+The distinguishing characteristic, as far as the underlying API, that sets the agenda for which scenario we are in, is the (overly subtle?) DB option:
+
+```JavaScript
+{ keyPath: 'key'}
+```
+
+vs.
+
+```JavaScript
+{ keyPath: 'id', autoIncrement: true }
+```
+
 
 So far, we've seen examples that exclusively draw from the former case:
 
