@@ -13,14 +13,14 @@ This package defines a common language for "resource management", where the reso
 
 ```JavaScript
 import {get} from 'trans-render/XV/get.js';
-const currentVal = get('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
+const currentVal = await get('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
 ```
 
 ## One-time pull of multiple resources: [TODO]
 
 ```JavaScript
 import {draw} from 'trans-render/XV/draw.js';
-const currentVals = draw({
+const currentVals = await draw({
     prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
     prop2:  'localStorage://myKey/mySubObject',
     prop3:  'sessionStorage://myKey/mySubObject'
@@ -40,7 +40,7 @@ await set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVa
 const values = {
     prop1: 'hello',
 };
-stow({
+await stow({
     values, 
     mapping: {
         prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
@@ -121,9 +121,6 @@ const currentVal = await myClassInstance.zipCode.value();
 await myClassInstance.zipCode.value(newValue);//updates indexedDB
 ```
 
-similar to knockout?
-
-https://tc39.es/proposal-record-tuple/tutorial/ ???
 
 Anytime any of these resources change, myObj will be automatically updated.  If twoWay is true, then the synchronization goes in the opposite direction as well.
 
