@@ -63,7 +63,7 @@ So far, we've seen examples that exclusively draw from the former case:
 const nameValPointer = 'indexedDB://myDB/myStore/myKey';
 ```
   
-In the later case, we introduce [] into the mix:
+In the latter case, we introduce [] into the mix:
 
 ```JavaScript
 const rowPointer = 'indexedDB://myDB/myStore[7]';
