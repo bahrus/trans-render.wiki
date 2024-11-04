@@ -106,7 +106,7 @@ This would probably be best to implement with the help of a worker that does the
 
 ## Watchful, remote, asynchronous properties (wrappers)   [WIP]
 
-Often we want (part of) a class's properties to expose key values from a remote store location.  One obstacle to tis is that we can't define asynchronous getters.  And there's a fair amount of boiler plate in managing this synchronization.  This package provides some utilities to make it easier.
+Often we want (part of) a class's properties to expose key values from a remote store location.  One obstacle to this is that we can't define asynchronous getters.  And there's a fair amount of boiler plate in managing this synchronization.  This package provides some utilities to make it easier.
 
 ```JavaScript
 MyClass extends HTMLElement{
