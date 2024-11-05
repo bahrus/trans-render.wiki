@@ -34,6 +34,8 @@ import {set} from 'trans-render/XV/set.js';
 await set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
 ```
 
+Fires window.postMessage(['indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject'])
+
 ## One-time push of multiple resources: [TODO]
 
 ```JavaScript
@@ -44,8 +46,8 @@ await stow({
     values, 
     mapping: {
         prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
-        prop2:  'localStorage://myKey/mySubObject',
-        prop3:  'sessionStorage://myKey/mySubObject'
+        prop2:  'localStorage://myKey?.mySubObject',
+        prop3:  'sessionStorage://myKey?.mySubObject'
     }
 });
 ```
