@@ -27,7 +27,7 @@ const currentVals = await draw({
 });
 ```
 
-## One-time push of single resource: [WIP]
+## One-time push of single resource:
 
 ```JavaScript
 import {set} from 'trans-render/XV/set.js';
@@ -36,7 +36,7 @@ await set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVa
 
 Fires window.postMessage(['indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject'])
 
-## One-time push of multiple resources: [TODO]
+## One-time push of multiple resources: [Untested]
 
 ```JavaScript
 const values = {
