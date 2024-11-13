@@ -52,6 +52,22 @@ await stow({
 });
 ```
 
+##  Integration with assignGingerly [TODO]
+
+[Previously](II.--Signals-vs-Roundabouts#merging-traffic-via-assigngingerly-wip), we described the *assignGingerly* utility function that can merge one object into another, with more merging abilities than what Object.assign provides.  We can also weave USP's into the target object as part of the assignGingerly function/method:
+
+```JavaScript
+(await import('trans-render/lib/weave.js')).weave({
+    prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
+    prop2:  'localStorage://myKey?.mySubObject',
+    prop3:  'sessionStorage://myKey?.mySubObject'
+}).into('mvJ1LScYN0KZKrjSP5ChWQ');
+
+await (await import('trans-render/lib/weave.js')).assignGingerly(obj, {
+    '...': 'mvJ1LScYN0KZKrjSP5ChWQ'
+})
+```
+
 The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Protocol (USP).
 
 
