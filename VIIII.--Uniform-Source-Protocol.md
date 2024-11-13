@@ -65,7 +65,7 @@ await stow({
 
 await (await import('trans-render/lib/weave.js')).assignGingerly(obj, {
     '...': 'mvJ1LScYN0KZKrjSP5ChWQ'
-})
+});
 ```
 
 The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Protocol (USP).
