@@ -23,7 +23,8 @@ import {draw} from 'trans-render/XV/draw.js';
 const currentVals = await draw({
     prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
     prop2:  'localStorage://myKey?.mySubObject',
-    prop3:  'sessionStorage://myKey?.mySubObject'
+    prop3:  'sessionStorage://myKey?.mySubObject',
+    prop4:  'globalThis://a/b'
 });
 ```
 
