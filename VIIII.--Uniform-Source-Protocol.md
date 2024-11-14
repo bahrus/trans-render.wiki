@@ -68,7 +68,7 @@ await (await import('trans-render/lib/assignGingerly.js')).assignGingerly(obj, {
 });
 ```
 
-The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Protocol (USP).
+The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Source Locator (USL).  The part before ?. is the Uniform Source Path (USP).
 
 In the example above, we made use of a guid ('mvJ1LScYN0KZKrjSP5ChWQ').  This value doesn't have to be a guid.  It can be a number of symbol.  The intention is it should be unique throughout the application, at least in the context of weave / assignGingerly.
 
