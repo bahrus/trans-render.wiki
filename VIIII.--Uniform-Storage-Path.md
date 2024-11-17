@@ -28,6 +28,8 @@ const currentVals = await draw({
 });
 ```
 
+
+
 ## One-time push of single resource:
 
 ```JavaScript
@@ -55,7 +57,7 @@ await stow({
 
 The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Storage Locator (USL).  The part before ?. is the Uniform Storage Path (USP).  The part before the :// is the Uniform Storage Domain (USD).
 
-##  Integration with assignGingerly [Untested]
+##  Integration with assignGingerly 
 
 [Previously](II.--Signals-vs-Roundabouts#merging-traffic-via-assigngingerly-wip), we described the *assignGingerly* utility function that can merge one object into another, with more merging abilities than what Object.assign provides.  We can also weave USP's into the target object as part of the assignGingerly function/method:
 
@@ -73,10 +75,10 @@ await (await import('trans-render/lib/assignGingerly.js')).assignGingerly(obj, {
 
 
 
-In the example above, we made use of a guid ('mvJ1LScYN0KZKrjSP5ChWQ').  This value doesn't have to be a guid.  It can be a number of symbol.  The intention is it should be unique throughout the application, at least in the context of weave / assignGingerly.
+In the example above, we made use of a guid ('mvJ1LScYN0KZKrjSP5ChWQ').  This value doesn't have to be a guid.  It can be a number or a symbol, or a shorter, meaningful string.  The intention is it should be unique throughout the application, at least in the context of weave / assignGingerly.
 
 
-## IndexedDB -- Object mode vs Tabular mode [TODO]
+## IndexedDB -- Object mode vs Tabular mode [WIP]
 
 IndexedDB supports at least two fundamental variations -- storing key/value pairs, similar to a JavaScript Object, vs numerically indexed objects, which is more like a table.
 
