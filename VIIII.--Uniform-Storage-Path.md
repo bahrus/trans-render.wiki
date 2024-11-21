@@ -16,6 +16,8 @@ import {get} from 'trans-render/XV/get.js';
 const currentVal = await get('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
 ```
 
+returns null if not found.
+
 ## One-time pull of multiple resources: 
 
 ```JavaScript
@@ -37,7 +39,26 @@ import {set} from 'trans-render/XV/set.js';
 await set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
 ```
 
-Fires window.postMessage(['indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject'])
+Fires [TODO]:
+
+```JavaScript
+window.postMessage([
+    'indexedDB://myDB/myStore/myKey',
+    'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject'
+])
+```
+
+## Wait for value to appear: [TODO]
+
+```JavaScript
+import {gait} from 'trans-render/XV/gait.js';
+const currentVal = await gait('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject');
+```
+
+This returns the value if it exists, if not, it waits for a post message matching the criteria, and returns the result then.
+
+
+<!--dreg-->
 
 ## One-time push of multiple resources: [Untested]
 
@@ -56,6 +77,8 @@ await stow({
 ```
 
 The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Storage Locator (USL).  The part before ?. is the Uniform Storage Path (USP).  The part before the :// is the Uniform Storage Domain (USD).
+
+## One-time pull of multiple resources
 
 ##  Integration with assignGingerly 
 
