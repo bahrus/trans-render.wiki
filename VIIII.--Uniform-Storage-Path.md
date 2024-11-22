@@ -32,6 +32,14 @@ const currentVals = await draw({
 
 
 
+|  Substring                                                    |   Name                        | Notes                                      |
+|---------------------------------------------------------------|-------------------------------|--------------------------------------------|
+|  indexedDB                                                    |  Protocol                     |                                            |
+|  indexedDB://myDB/myStore                                     |  Uniform Source Root (USR)    |  Everything before the key                 |
+|  indexedDB://myDB/myStore/myKey                               |  Uniform Source Path (USP)    |                                            |
+|  ?.mySubject?.mySubSubObject                                  |  Chained accessor             |                                            |
+|  indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject    |  Uniform Source Locator (USL) |                                            |
+
 ## One-time push of single resource:
 
 ```JavaScript
@@ -76,7 +84,7 @@ await stow({
 });
 ```
 
-The expression 'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject' is referred to as the Uniform Storage Locator (USL).  The part before ?. is the Uniform Storage Path (USP).  The part before the :// is the Uniform Storage Domain (USD).
+
 
 ## One-time pull of multiple resources
 
