@@ -48,7 +48,7 @@ window.postMessage([
 ])
 ```
 
-## Wait for value to appear: [TODO]
+## Wait for value to appear:
 
 ```JavaScript
 import {gait} from 'trans-render/XV/gait.js';
