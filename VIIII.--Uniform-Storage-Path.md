@@ -30,6 +30,7 @@ const currentVals = await draw({
 });
 ```
 
+It will prove useful to give names to parts of the strings, just as it is useful to do with URL's:
 
 
 |  Substring                                                    |   Name                        | Notes                                      |
