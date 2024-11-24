@@ -6,6 +6,7 @@ This package defines a common language for "resource management", where the reso
 2.  localStorage
 3.  sessionStorage
 4.  indexedDB
+5.  cookies
 5.  signals (?)
 6.  imports (?)
 
@@ -26,7 +27,8 @@ const currentVals = await draw({
     prop1:  'indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject',
     prop2:  'localStorage://myKey?.mySubObject',
     prop3:  'sessionStorage://myKey?.mySubObject',
-    prop4:  'globalThis://a/b'
+    prop4:  'globalThis://a/b',
+    prop5:  'cookie://myCookieName' //TODO
 });
 ```
 
