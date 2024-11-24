@@ -28,8 +28,8 @@ const currentVals = await draw({
     prop2:  'localStorage://myKey?.mySubObject',
     prop3:  'sessionStorage://myKey?.mySubObject',
     prop4:  'globalThis://a/b',
-    prop5:  'cookie://myCookieName' //TODO
-    prop6:  'abcookie://myCookieName' // encode with atob, btoa
+    prop5:  'cookie://myCookieName'
+    prop6:  'abcookie://myCookieName' //TODO encode with atob, btoa
 });
 ```
 
