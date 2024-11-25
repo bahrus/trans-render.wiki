@@ -7,8 +7,9 @@ This package defines a common language for "resource management", where the reso
 3.  sessionStorage
 4.  indexedDB
 5.  cookies
-5.  signals (?)
-6.  imports (?)
+6.  location.hash
+7.  signals (?)
+8.  imports (?)
 
 ## One-time pull of a single resource:
 
