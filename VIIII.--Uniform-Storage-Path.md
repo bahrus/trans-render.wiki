@@ -30,6 +30,7 @@ const currentVals = await draw({
     prop4:  'globalThis://a/b',
     prop5:  'cookie://myCookieName'
     prop6:  'abcookie://myCookieName' //TODO encode with atob, btoa
+    prop7:  'locationHash://myKeyName' //TODO
 });
 ```
 
