@@ -31,7 +31,7 @@ const currentVals = await draw({
     prop4:  'globalThis://a/b',
     prop5:  'cookie://myCookieName'
     prop6:  'abcookie://myCookieName' //TODO encode with atob, btoa
-    prop7:  'locationHash://myKeyName' //TODO
+    prop7:  'locationHash://myKeyName' 
 });
 ```
 
@@ -53,7 +53,7 @@ import {set} from 'trans-render/XV/set.js';
 await set('indexedDB://myDB/myStore/myKey?.mySubject?.mySubSubObject', currentVal);
 ```
 
-Fires [TODO]:
+Fires:
 
 ```JavaScript
 window.postMessage([
