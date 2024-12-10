@@ -100,7 +100,7 @@ w3c shows some HTML (and end user) love, [allow us](https://github.com/WICG/webc
     <summary>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<h2>Just follow your nose.</h2></summary>
 
   
-This package embraces the duality paradox between Functional and OOP by following a pattern we shall refer to as FROOP:  Functional reactive object-oriented preening.  It does so via a library called *roundabout,* and alternative approach to signals.
+This package embraces the duality paradox between Functional and OOP by following a pattern we shall refer to as FROOP:  Functional reactive object-oriented preening.  It does so via a library called *roundabout,* an alternative approach to signals.
 
 Properties are entirely defined and configured via JSON-serializable configurations.  The properties are there on the custom element prototype, but they are created dynamically by the core *O* library, based on the configurations provided by the developer.
 
