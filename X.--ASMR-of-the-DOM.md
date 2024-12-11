@@ -30,7 +30,7 @@ If rather than sharing, we want to go in the opposite direction, and *absorb* ch
 
 ```JavaScript
 const absObj = ASMR.getAO(oTimeElement, [options]);
-absObj.addEventListener('value', e => {
+absObj.addEventListener('.', e => {
     this.dteObj = absObj.getValue(oTimeElement);
 })
 ```

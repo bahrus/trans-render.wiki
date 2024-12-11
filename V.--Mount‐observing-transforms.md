@@ -913,7 +913,7 @@ Transform<Props, Methods>(div, model, {
         {o: 'msg1', s: 'value'},
         {o: 'rO',   s: 'readOnly'},
         {o: 'num',  s: 'tabIndex'},
-        {o: 'num',  s: '.dataset.num'},
+        {o: 'num',  s: '?.dataset?.num'},
         {o: 'prop', sa: 'itemprop'},
         {
             s: {
@@ -980,7 +980,7 @@ This package supports such enhancements in two related ways, and both can be emp
 
 ```TypeScript
 Transform<Model>(div, model, {
-    input: {s: '+beSearching.for', o: 'searchText'},
+    input: {s: '+beSearching?.forText', o: 'searchText'},
 });
 ```
 
@@ -1035,11 +1035,11 @@ Anyway, even if doing so quietly isn't always better or is too much of a pain to
 We can leverage the EMC (enhancement mount configuration) that [be-hive](https://github.com/bahrus/b-hive) relies upon for a "guess-free" experience.
 
 ```TypeScript
-import {emc} from 'be-searching/behivior.js';
+import {emc} from 'be-searching/emc.js';
 Transform<Model>(div, model, {
     '# myInputElement': 
         {
-            s: `${emc.enhPropKey}.for`, 
+            s: `${emc.enhPropKey}?.forText`, 
             o: 'searchText',
             e: emc
         },
@@ -1253,7 +1253,7 @@ Transform<Props, Methods>(div, model, {
         m:{
             on: 'click',
             inc: 'count',
-            byAmt: '.dataset.d'
+            byAmt: '?.dataset?.d'
         }
     },
     '% count': 0
@@ -1269,8 +1269,8 @@ This modifies the count value of the host, incrementing by -1 if clicking the le
 
 ```html
 <div>
-    <button data-val=pizza>Value 1</button>
-    <button data-val=salad>Value 2</button>
+    <button value=pizza>Value 1</button>
+    <button value=salad>Value 2</button>
     <span itemprop=selectedItem></span>
 </div>
 ```
@@ -1284,7 +1284,7 @@ Transform<Props, Methods>(div, model, {
         m:{
             on: 'click',
             s: 'selectedItem',
-            toValFrom: '.dataset.val'
+            toValFrom: 'value'
         }
     },
     '| selectedItem': 0
