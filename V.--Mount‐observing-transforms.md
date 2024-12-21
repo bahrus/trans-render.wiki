@@ -1573,6 +1573,18 @@ setTimeout(() => {
 
 Note that all the attributes of the template and tr elements are optional. (The purpose of the blow-dry attribute was discussed earlier.)
 
+Be default, the search for the template to clone is done within the element which contains the looping HTML.  But we can specify a specific css query to apply to find the template.
+
+```JS
+f:{
+    xform:{
+        '| myProp': 0
+    },
+    clone: '#myTemplate', //for example
+    wi: 'node' | 'rootNode' | 'upShadowSearch' //choose one of these
+}
+```
+
 
 ## Part 10 - Updating the model
 
