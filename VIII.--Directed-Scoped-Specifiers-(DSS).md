@@ -25,7 +25,7 @@ At the core of DSS are some some special symbols used in order to keep the state
 | $0                    |adorned element                                                         |                                                                                                   |
 | ::eventName           |name of event to listen for                                             |                                                                                                   |
 | ?.                    |optional chaining operator                                              |                                                                                                   |
-| ::?propName           |propagator name to listen for (roundaboutReady interfaces)              | [TODOO]                                                                                           |
+| ::?propName           |propagator name to listen for (roundaboutReady interfaces)              | [TODO]                                                                                           |
 
 
 ## What do we mean by "Hostish"?
