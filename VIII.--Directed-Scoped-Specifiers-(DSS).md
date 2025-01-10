@@ -12,20 +12,21 @@
 At the core of DSS are some some special symbols used in order to keep the statements small.
 
 
-| Symbol                | Meaning                                                                | Notes                                                                                             |
-|-----------------------|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| /propName             |"Hostish"                                                               | Attaches listeners to "propagator" EventTarget.                                                   |
-| @propName             |Name attribute                                                          | Listens for input events by default.                                                              |
-| \|propName            |Itemprop attribute                                                      | If contenteditible, listens for input events by default.  Otherwise, uses be-value-added.         |
-| #propName             |Id attribute                                                            | Listens for input events by default.                                                              |
-| %propName             |first match based on part attribute                                     | Listens for input events by default.                                                              |
-| %%propName            |all matches based on part attribute                                     | [TODO]                                                                                            |
-| -prop-name            |Marker indicates prop                                                   | Attaches listeners to "propagator" EventTarget.                                                   | 
-| ~elementName          |match based on element name                                             | Listens for input events by default.                                                              |
-| $0                    |adorned element                                                         |                                                                                                   |
-| ::eventName           |name of event to listen for                                             |                                                                                                   |
-| ?.                    |optional chaining operator                                              |                                                                                                   |
-| ::?propName           |propagator name to listen for (roundaboutReady interfaces)              | [TODO]                                                                                           |
+| Symbol                            | Meaning                                                                | Notes                                                                                             |
+|-----------------------            |------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| /propName                         |"Hostish"                                                               | Attaches listeners to "propagator" EventTarget.                                                   |
+| @propName                         |Name attribute                                                          | Listens for input events by default.                                                              |
+| \|propName                        |Itemprop attribute                                                      | If contenteditible, listens for input events by default.  Otherwise, uses be-value-added.         |
+| #propName                         |Id attribute                                                            | Listens for input events by default.                                                              |
+| %propName                         |first match based on part attribute                                     | Listens for input events by default.                                                              |
+| %%propName                        |all matches based on part attribute                                     | [TODO]                                                                                            |
+| -prop-name                        |Marker indicates prop                                                   | Attaches listeners to "propagator" EventTarget.                                                   | 
+| ~elementName                      |match based on element name                                             | Listens for input events by default.                                                              |
+| $0                                |adorned element                                                         |                                                                                                   |
+| ::eventName                       |name of event to listen for                                             |                                                                                                   |
+| ?.                                |optional chaining operator                                              |                                                                                                   |
+| ::|propName                       |propagator name to listen for (roundaboutReady interfaces)              | [TODO]                                                                                            |
+| ::eventName|propName1|propName2   |name of event to listen for and array of roundabout prop names          | [TODO]                                                                                            |
 
 
 ## What do we mean by "Hostish"?
