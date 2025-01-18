@@ -142,6 +142,16 @@ So yes, we are still "clinging" to the notion that EventTargets are useful, desp
 
 So to make concern seem, perhaps, overly alarmist, we add one more "soft" requirement to make the view model be roundabout ready -- the interface should provide a disconnectedSignal abort signal, as recommended by [this proposal](https://github.com/whatwg/dom/issues/1296). 
 
+# RoundAbout Options
+
+In addition to the class definition or object that needs managing in a roundabout way need to implement the RoundaboutReady interface, when we invoke the RoundAbout manager, we can pass in a configuration objection, containing multiple declarative settings.
+
+The sections below discuss these settings
+
+## ViewTransition methods
+
+We can list which methods should be called within a document.startViewTransition callback, for better animation support.
+
 ## Compacts
 
 "Compacts" refers to one-way "agreements" between two members of the view model.
@@ -208,9 +218,7 @@ On the opposite extreme of compacts are actions, where we can fine tune exactly 
 
 We can specify lists of properties that are required to be truthy before invoking the action, or properties none of which should be truthy, etc.
 
-### Support for Transition Views [TODO]
 
-One configurable setting that actions support is "startViewTransition" which provides support for view transition animation.
 
 
 ## Wiring up EventTarget properties to other methods based on an event.
