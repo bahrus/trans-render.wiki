@@ -210,7 +210,7 @@ We can specify lists of properties that are required to be truthy before invokin
 
 ### Support for Transition Views [TODO]
 
-One configurable setting that actions support is "startViewTransition"
+One configurable setting that actions support is "startViewTransition" which provides support for view transition animation.
 
 
 ## Wiring up EventTarget properties to other methods based on an event.
