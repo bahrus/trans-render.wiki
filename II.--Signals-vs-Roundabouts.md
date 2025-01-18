@@ -148,7 +148,7 @@ In addition to the class definition or object that needs managing in a roundabou
 
 The sections below discuss these settings
 
-## ViewTransition methods
+## ViewTransition methods [TODO]
 
 We can list which methods should be called within a document.startViewTransition callback, for better animation support.
 
