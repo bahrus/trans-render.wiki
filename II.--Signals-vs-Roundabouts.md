@@ -202,6 +202,16 @@ export class MoodStone extends O implements IMoodStoneActions {
 > [!NOTE]
 > Compacts that invoke a method, like the first example, can't be mixed with actions that are tied to the same method, as it creates too much ambiguity, and would thus defeat the purpose of providing better developer ergonomics.
 
+## Fully configurable actions
+
+On the opposite extreme of compacts are actions, where we can fine tune exactly when and how to invoke an action.  They can pretty much do what all the other configurable settings described in this page can do, but we need to be explicit, so it is a bit more time consuming to set up.
+
+We can specify lists of properties that are required to be truthy before invoking the action, or properties none of which should be truthy, etc.
+
+### Support for Transition Views [TODO]
+
+One configurable setting that actions support is "startViewTransition"
+
 
 ## Wiring up EventTarget properties to other methods based on an event.
 
