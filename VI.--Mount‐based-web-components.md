@@ -90,6 +90,8 @@ customElements.define(DTRCounter.config.name!, DTRCounter);
 
 Now before you run away, justifiably repelled by the notion of editing JSON, I hear you.  You and I are cut from the same cloth.
 
-A light-touch "compiler" (or "transpiler"?) is provided by the [may-it-be](https://github.com/bahrus/may-it-be) package.  So we can edit *.mts files, and benefit from all the typing goodness TypeScript provides, or *.mjs files, and the may-it-be transpiler can output to a file for distribution, that formats the source file into the tightly constrained format that JSON requires.  (The may-it-be transpiler also supports another output option -- HTML with declarative ShadowDOM, discussed later.)  
+A light-touch "compiler" (or "transpiler"?) is provided by the [may-it-be](https://github.com/bahrus/may-it-be) package.  So we can edit *.mts files, and benefit from all the typing goodness TypeScript provides, or *.mjs files, and the may-it-be transpiler can output to a file for distribution, that formats the source file into the tightly constrained format that JSON requires.  (The may-it-be transpiler also supports another output option -- HTML with declarative ShadowDOM, discussed later.) 
+
+
 
 [<= Mount-observing transforms](V.--Mount‐observing-transforms)  [=> Custom Element Manifesting](VII.--Custom-Element-Manifesting)

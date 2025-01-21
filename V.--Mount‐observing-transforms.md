@@ -536,6 +536,10 @@ Note the (discouraged) extra property: "sa" which means "set attribute" rather t
 
 [TODO]:  Support "append attribute" for things like class, part, output's for.
 
+## Applying view transitions
+
+When we set a bunch of properties of the DOM within a transformation, we may want to specify that part of the transformation should be done within a view transition callback.  The transform function supports an option parameter, where we can specify:  useViewTransition.
+
 ## Accommodating minimalist custom inline binding with observer and setter markers
 
 At the top of this document, we suggested that with highly semantic HTML, there is often enough information contained in the semantic HTML that the need for additional inline binding instructions becomes superfluous when employing trans-rendering.  But sometimes that ideal may fall short, even if it will become less and less likely going forward.
