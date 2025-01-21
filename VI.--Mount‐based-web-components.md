@@ -94,6 +94,6 @@ A light-touch "compiler" (or "transpiler"?) is provided by the [may-it-be](https
 
 ## View Transition support
 
-The configuration object above has a property, "xform" that specifies that transform to perform on te (Shadow) children.  This transform does **not** apply any view transition wrapper.  To specify that a transform should be done within a view transition, use "xxform."  A web component can use both types together.
+The configuration object above has a property, "xform" that specifies the transform to perform on the (Shadowed) children.  This transform does **not** apply with a view transition.  To specify that a transform should be done within a view transition, use "xxform."  A web component can use both types together.
 
 [<= Mount-observing transforms](V.--Mount‐observing-transforms)  [=> Custom Element Manifesting](VII.--Custom-Element-Manifesting)
