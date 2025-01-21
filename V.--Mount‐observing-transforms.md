@@ -1671,8 +1671,9 @@ The default "model" is the web component "host", but we can also specify a (rela
 
 Other attributes supported by *trans-render*:
 
-| Attribute Name      | Description                                |
-|---------------------|--------------------------------------------|
-| use-view-transition | Perform transform within a view transition |
+| Attribute Name      | Description                                                                      |
+|---------------------|----------------------------------------------------------------------------------|
+| use-view-transition | Perform transform within a view transition                                       |
+| skip-init           | If server rendered initial view, use this to avoid re-rendering unnecessarily    |
 
 [<= Signals vs Roundabouts](IV.--Debugging)  [=> Debugging](VI.--Mount‐based-web-components)
