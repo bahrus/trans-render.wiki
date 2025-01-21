@@ -92,6 +92,8 @@ Now before you run away, justifiably repelled by the notion of editing JSON, I h
 
 A light-touch "compiler" (or "transpiler"?) is provided by the [may-it-be](https://github.com/bahrus/may-it-be) package.  So we can edit *.mts files, and benefit from all the typing goodness TypeScript provides, or *.mjs files, and the may-it-be transpiler can output to a file for distribution, that formats the source file into the tightly constrained format that JSON requires.  (The may-it-be transpiler also supports another output option -- HTML with declarative ShadowDOM, discussed later.) 
 
+## View Transition support
 
+The configuration object above has a property, "xform" that specifies that transform to perform on te (Shadow) children.  This transform does **not** apply any view transition wrapper.  To specify that a transform should be done within a view transition, use "xxform."  A web component can use both types together.
 
 [<= Mount-observing transforms](V.--Mount‐observing-transforms)  [=> Custom Element Manifesting](VII.--Custom-Element-Manifesting)
