@@ -392,6 +392,12 @@ export interface PropInfo{
 }
 ```
 
+## Lazy loading and reactivating support
+
+By default, O-based components integrate with MountObserver's support for lazy loading / activating.
+
+For scenarios where this doesn't make sense, set the OConfig config setting "isSleepless" to true. 
+
 [TODO] Document more with examples
 
 ## Element Internals Accessibility value-add [TODO]
