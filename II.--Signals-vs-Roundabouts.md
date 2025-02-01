@@ -133,6 +133,13 @@ interface RoundaboutReady{
     get sleep(): any;
 
     async awake();
+
+    //make the value sleep 1 step closer to be falsy
+    nudge();
+
+    //make the value of sleep 1 step further away from being falsy
+    rock();
+
 }
 ```
 
