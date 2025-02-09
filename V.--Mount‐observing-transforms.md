@@ -1072,6 +1072,8 @@ Then the transform would infer the engagement for all tags of the form:
 
 Could be used for defining "virtual, JSX-like" tags in the template markup, for things like loops, conditionals, etc.
 
+
+
 ## Example 7 - Conditional Logic
 
 ### Prelude
@@ -1405,6 +1407,10 @@ Transform<Props, Methods>(div, model, {
 ```
 
 Each such "unit of work" modification only gets executed once, no matter how many matches (span in this case) there are.
+
+Setting a property to a reference of an element
+
+If toValFrom  is set to ".", the matching element will be set to the specified property (s), thus resulting in a singular reference.  Note that most matches (unlike the id, theoretically) can match to multiple elements, so they will overwrite each other.  Which is to say, this feature would be best served by sticking with id matches where possible.  Otherwise, the developer will probably want to  make sure that the template doesn't multiple elements spanning the LHS expression.
 
 ## Example 8g Entrusting a server rendered value to the host
 
