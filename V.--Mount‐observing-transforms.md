@@ -1412,6 +1412,8 @@ Setting a property to a reference of an element
 
 If toValFrom  is set to ".", the matching element will be set to the specified property (s), thus resulting in a singular reference.  Note that most matches (unlike the id, theoretically) can match to multiple elements, so they will overwrite each other.  Which is to say, this feature would be best served by sticking with id matches where possible.  Otherwise, the developer will probably want to  make sure that the template doesn't multiple elements spanning the LHS expression.
 
+
+
 ## Example 8g Entrusting a server rendered value to the host
 
 A common pattern seems likely to emerge with server-rendered web components:  
@@ -1560,6 +1562,7 @@ const div = document.querySelector('div')!;
 Transform<Props, Methods>(div, model, {
     '$ list': {
         f:{
+            wi: 'node'
             xform:{
                 '| myProp': 0
             }
@@ -1579,7 +1582,7 @@ setTimeout(() => {
 
 ```
 
-"f" stands for "foreach".
+"f" stands for "foreach".  "wi" stands for within, and provides a clue as far as where to obtain the template used to repeat the content. [TODO]: document this in more detail.
 
 Note that all the attributes of the template and tr elements are optional. (The purpose of the blow-dry attribute was discussed earlier.)
 
