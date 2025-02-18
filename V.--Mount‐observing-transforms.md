@@ -542,7 +542,7 @@ When we set a bunch of properties of the DOM within a transformation, we may wan
 
 ## Accommodating minimalist custom inline binding with observer and setter markers
 
-At the top of this document, we suggested that with highly semantic HTML, there is often enough information contained in the semantic HTML that the need for additional inline binding instructions becomes superfluous when employing trans-rendering.  But sometimes that ideal may fall short, even if it will become less and less likely going forward.  There are scenarios where piggy-backing on existing, recognized attributes falls short, so that relying on them would actually detract from the senatic HTML.
+At the top of this document, we suggested that with highly semantic HTML, there is often enough information contained in the semantic HTML that the need for additional inline binding instructions becomes superfluous when employing trans-rendering.  But sometimes that ideal may fall short, even if it will become less and less likely going forward.  There are scenarios where piggy-backing on existing, recognized attributes doesn't really make sense, so that relying on them exclusively would actually *detract* from the semantic HTML.
 
 In what follows, we suggest/provide for some semantic hints that we think can fill in such gaps most effectively, so that we can efficiently target elements we want to affect, without accidentally affecting others.
 
