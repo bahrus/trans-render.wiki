@@ -27,7 +27,8 @@ At the core of DSS are some some special symbols used in order to keep the state
 | ?.                                |optional chaining operator                                              |                                                                                                   |
 | ::|propName                       |propagator name to listen for (roundaboutReady interfaces)              | [Untested]                                                                                        |
 | ::eventName|propName1|propName2   |name of event to listen for and array of roundabout prop names          | [Untested]                                                                                        |
-
+| $dashed-name                      |Within the shadow root -- Either a custom element with name dashed-name with an itemscope attribute, or any element  with itemscope=dashed-name, within the itemscope hierarchy, including itemref linkages  | [TODO]                   |
+<!--| @idx                              |if(idx)-->
 
 ## What do we mean by "Hostish"?
 

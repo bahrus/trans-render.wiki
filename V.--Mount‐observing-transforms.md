@@ -1521,12 +1521,15 @@ Transform<Props & Methods>(div, model, {
 
 ```html
 <div>
-    <table itemscope itemprop=list>
-        <template blow-dry>
-            <tr itemscope itemprop=itemListElement itemtype=https://schema.org/ListItem>
-                <td itemprop=myProp></td>
-            </tr>
-        </template>
+    <table>
+        <tbody itemscope itemprop=list>
+            <template blow-dry>
+                <tr itemscope itemprop=itemListElement itemtype=https://schema.org/ListItem>
+                    <td itemprop=myProp></td>
+                </tr>
+            </template>
+        </tbody>
+
     </table>
 </div>
 ```
@@ -1562,7 +1565,9 @@ const div = document.querySelector('div')!;
 Transform<Props, Methods>(div, model, {
     '$ list': {
         f:{
-            wi: 'node'
+            wi: 'node',
+            ariaIndexSel: '📎',//TODO
+            itemscope: true, //TODO
             xform:{
                 '| myProp': 0
             }
