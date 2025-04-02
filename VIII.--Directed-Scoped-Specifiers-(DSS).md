@@ -56,7 +56,7 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 | Y{(...)}          | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                                                                                                    |
 | \|{}              | Sibling matches                | [TODO]                                                                                                                                                                              |
 | %[aria-rowindex]  | "Modulo" row index             | Find closest ancestor with aria-rowindex attribute.  Finds other elements within closest table or role=grid, or element with aria-totalrows, etc with the same aria-rowindex        |
-| ${dashed-name}                      |Upshadow search for either a custom element with name dashed-name with an itemscope attribute, or any element  with itemscope=dashed-name, within the itemscope hierarchy, including itemref linkages  | [TODO]                   |
+| ${dashed-name}                      |(Upshadow?) search for either a custom element with name dashed-name with an itemscope attribute, or any element  with itemscope=dashed-name, within the itemscope hierarchy, including itemref linkages  | [TODO]                   |
 
 
 ## DSSArray's
