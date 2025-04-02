@@ -27,7 +27,7 @@ At the core of DSS are some some special symbols used in order to keep the state
 | ?.                                |optional chaining operator                                              |                                                                                                   |
 | ::|propName                       |propagator name to listen for (roundaboutReady interfaces)              | [Untested]                                                                                        |
 | ::eventName|propName1|propName2   |name of event to listen for and array of roundabout prop names          | [Untested]                                                                                        |
-| $dashed-name                      |Within the shadow root -- Either a custom element with name dashed-name with an itemscope attribute, or any element  with itemscope=dashed-name, within the itemscope hierarchy, including itemref linkages  | [TODO]                   |
+
 <!--| @idx                              |if(idx)-->
 
 ## What do we mean by "Hostish"?
@@ -56,7 +56,7 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 | Y{(...)}          | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                                                                                                    |
 | \|{}              | Sibling matches                | [TODO]                                                                                                                                                                              |
 | %[aria-rowindex]  | "Modulo" row index             | Find closest ancestor with aria-rowindex attribute.  Finds other elements within closest table or role=grid, or element with aria-totalrows, etc with the same aria-rowindex        |
-
+| ${dashed-name}                      |Upshadow search for either a custom element with name dashed-name with an itemscope attribute, or any element  with itemscope=dashed-name, within the itemscope hierarchy, including itemref linkages  | [TODO]                   |
 
 
 ## DSSArray's
@@ -185,5 +185,12 @@ We can also specify "modulo" upstream queries, tied to the aria-rowindex attribu
     </div>  
 </form>
 ```
+
+## The exception to the rule
+
+The examples we've seen so far have generally followed a somewhat fluid pattern:
+
+1.  Identify a scope to search within, either implicitly or explicitly
+2.  Within that scope, optionally search for an element matching an attribute, or element name.
 
 [<= Custom Element Manifesting](VII.--Custom-Element-Manifesting) [=> Uniform Source Protocol](VIIII.--Uniform-Storage-Path)
