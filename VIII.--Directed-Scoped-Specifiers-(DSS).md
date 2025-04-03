@@ -47,17 +47,19 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 
 ## Directional / scoping symbols
 
-| Symbol            | Meaning                        | Notes                                                                                                                                                                               |
-|-------------------|--------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ^{...}            | Single closest match           |                                                                                                                                                                                     |
-| ^^{...}           | Recursive closest match        | Keeps going up a level until it finds a matching DSS fulfilling element inside [TODO]                                                                                               |
-| ^{(...)}          | UpSearch                       | Checks previous siblings as well as parent, previous elements of parent, etc.                                                                                                       |
-| Y{...}            | Single file downward match.    | Doesn't check inside each downward element [TODO]                                                                                                                                   |
-| Y{(...)}          | Thorough downward match.       | Checks stuff inside each downward element [TODO]                                                                                                                                    |
-| \|{}              | Sibling matches                | [TODO]                                                                                                                                                                              |
-| %[aria-rowindex]  | "Modulo" row index             | Find closest ancestor with aria-rowindex attribute.  Finds other elements within closest table or role=grid, or element with aria-totalrows, etc with the same aria-rowindex        |
-| ${dashed-name}                      |(Upshadow?) search for either a custom element with name dashed-name with an itemscope attribute, or any element  with itemscope=dashed-name, within the itemscope hierarchy, including itemref linkages  | [TODO]                   |
-
+| Symbol                        | Meaning                                           | Notes                                                                                                                                                                               |
+|-------------------------------|---------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ^{...}                        | Single closest match                              | The stuff inside the braces is a pure css selector.                                                                                                                                 |
+| ^^{...}                       | Recursive closest match                           | Keeps going up a level until it finds a matching DSS fulfilling element inside based on pure css selector [TODO]                                                                    |
+| ^{(...)}                      | UpSearch                                          | Checks previous siblings as well as parent, previous elements of parent, etc. Stuff inside parenthesis is a pure css selector.                                                      |
+| Y{...}                        | Single file downward match.                       | Doesn't check inside each downward element [TODO]                                                                                                                                   |
+| Y{(...)}                      | Thorough downward match.                          | Checks stuff inside each downward element [TODO]                                                                                                                                    |
+| \|{}                          | Sibling matches                                   | [TODO]                                                                                                                                                                              |
+| %[aria-rowindex]              | "Modulo" row index                                | Find closest ancestor with aria-rowindex attribute.  Finds other elements within closest table or role=grid, or element with aria-totalrows, etc with the same aria-rowindex        |
+| ${}                           | Itemscope ancestor (including support for itemref)| [TODO]                                                                                                                                                                              |
+| ${dashed-name}                | Itemscope ancestor for either a custom element with name dashed-name with an itemscope attribute, or any element  with itemscope=dashed-name, within the itemscope hierarchy, including itemref linkages  | [TODO]                      |
+| ${|itemPropName}              | Itemscoped ancestor with specified itemprop name  | [TODO]                                                                                                                                                                              |
+| ${dashed-name|itemPropName}   | Combine previous two above                        | [TODO]                                                                                                                                                                              |
 
 ## DSSArray's
 
