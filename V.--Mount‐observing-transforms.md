@@ -23,6 +23,7 @@ To achieve the css-like ability to respond to new elements being dynamically add
 6.  Apply repetitive, default settings across the board to all instances of certain (custom) elements.
 7.  Merge data from different sources onto one target DOM fragment.
 8.  Be able to turn a pure HTML stream into a web component without the need for a separate template being downloaded/imported.
+9.  Apply DRY binding instructions to multiple, conditionally displayed variations of a UII Fragment. 
 
 XSLT can take pure XML with no formatting instructions as its input.  Generally speaking, the XML that XSLT acts on isn't a bunch of semantically  meaningless div tags, but rather a nice semantic document, whose intrinsic structure is enough to go on, in order to formulate a "transform" that doesn't feel like a hack.
 
