@@ -228,11 +228,11 @@ The first argument of the Transform argument can take a variety of DOM structure
 export type TransformerTarget = Element | DocumentFragment | Element[] | ShadowRoot | Document;
 ```
 
-This reflects that various scenarios where we can use the Transform function, including:
+This reflects the various scenarios where we can use the Transform function, including:
 
 1.  After cloning a template (DocumentFragement)
 2.  Progressively enhancing a server-rendered DOM element
-3.  Hydrating an server side rendered shadow root
+3.  Hydrating a server-side-rendered shadow root
 
 This raises an ambiguity regarding whether the css matching rules should apply to the root node passed in, in those scenarios where an existing DOM element is passed in.  Because *querySelectorAll*, unlike *closest*, doesn't apply the search to the element it is passed in, to be consistent with that, and avoid ambiguity, a special "selector" is supported to unambiguously target the root node:
 
@@ -328,6 +328,14 @@ Transform<Model>(form, model, {
 ```
 
 Another small timesaver:  As mentioned before, d: 0 is assumed if not specified above.  Also, if only one property needs to be observed, we can forgo the use of the array.
+
+The shortest shortcut equivalent of the above example is shown below:
+
+```TypeScript
+Transform<Model>(form, model, {
+    '* [name="greeting"]': 'greeting',
+});
+```
 
 Other symbols for other attributes are specified below:
 
