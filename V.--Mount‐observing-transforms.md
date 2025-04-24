@@ -220,6 +220,47 @@ Transform<IModel>(div, model, {
 });
 ```
 
+## Example 1b - Targeting the root node
+
+The first argument of the Transform argument can take a variety of DOM structures:
+
+```TypeScript
+export type TransformerTarget = Element | DocumentFragment | Element[] | ShadowRoot | Document;
+```
+
+This reflects that various scenarios where we can use the Transform function, including:
+
+1.  After cloning a template (DocumentFragement)
+2.  Progressively enhancing a server-rendered DOM element
+3.  Hydrating an server side rendered shadow root
+
+This raises an ambiguity regarding whether the css matching rules should apply to the root node passed in, in those scenarios where an existing DOM element is passed in.  Because *querySelectorAll*, unlike *closest*, doesn't apply the search to the element it is passed in, to be consistent with that, and avoid ambiguity, a special "selector" is supported to unambiguously target the root node:
+
+```html
+<div>
+    <span></span>
+</div>
+```
+
+```TypeScript
+const div = document.querySelector('div')!;
+const model = {
+    greeting: 'hello'
+} as Model & RoundaboutReady;
+
+Transform<Model>(div, model, {
+    ":root": 'greeting',
+});
+```
+
+Because the default property of the transformed element uses "textContent" for safety reasons, the span inside gets blown away, resulting in:
+
+```html
+<div>hello</div>
+```
+
+
+
 ## Part 2 - Binding using special, standard attributes
 
 We often find ourselves defining in our HTML *input* tags (or other form-associated elements):
