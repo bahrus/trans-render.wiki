@@ -188,7 +188,7 @@ export class MoodStone extends O implements IMoodStoneActions {
         ...
         compacts:{
             //rhs indicates delay if any
-            when_age_changes_invoke_throwBirthdayParty: 0
+            when_age_changes_call_throwBirthdayParty: 0
             //rhs indicates delay if any
             negate_isHappy_to_isNotHappy: 0,
             // if data is falsy, set dataLength to the rhs value
