@@ -54,8 +54,8 @@ const [vm, propagator] = await roundabout(
         vm: {element, isEven, parity, effect},
         propagator,
         compacts: {
-            when_count_changes_invoke_isEven: 0,
-            when_isEven_changes_invoke_parity: 0
+            when_count_changes_call_isEven: 0,
+            when_isEven_changes_call_parity: 0
         },
         actions:{
             effect: {
@@ -188,7 +188,7 @@ export class MoodStone extends O implements IMoodStoneActions {
         ...
         compacts:{
             //rhs indicates delay if any
-            when_age_changes_invoke_throwBirthdayParty: 0
+            when_age_changes_call_throwBirthdayParty: 0
             //rhs indicates delay if any
             negate_isHappy_to_isNotHappy: 0,
             // if data is falsy, set dataLength to the rhs value
