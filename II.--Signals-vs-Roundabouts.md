@@ -54,8 +54,8 @@ const [vm, propagator] = await roundabout(
         vm: {element, isEven, parity, effect},
         propagator,
         compacts: {
-            when_count_changes_invoke_isEven: 0,
-            when_isEven_changes_invoke_parity: 0
+            when_count_changes_call_isEven: 0,
+            when_isEven_changes_call_parity: 0
         },
         actions:{
             effect: {
