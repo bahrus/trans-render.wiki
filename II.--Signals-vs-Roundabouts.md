@@ -223,8 +223,6 @@ On the opposite extreme of compacts are actions, where we can fine tune exactly 
 We can specify lists of properties that are required to be truthy before invoking the action, or properties none of which should be truthy, etc.
 
 
-
-
 ## Wiring up EventTarget properties to other methods based on an event.
 
 One example of the kind of complexity that roundabouts can handle cleanly is creating subscriptions between one property that is an instance of an EventTarget (or a weak reference to said instance), and a method of the class we want to call when that eventTarget instance changes, again merging in what the action method returns into the view model.  Once again, the [signals](https://github.com/proposal-signals) proposal warns us about the complexity and danger of using pub/sub (such as EventTargets).  This library sees it as a challenge that using declarative syntax can rise to, because it will be sure to do what is needed to [avoid the real disaster](https://jakearchibald.com/2024/garbage-collection-and-closures/) that that proposal warns us about.

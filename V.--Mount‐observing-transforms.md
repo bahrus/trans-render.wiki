@@ -1504,7 +1504,7 @@ So what this does is the model's greeting value is initialized to "hello" based 
 
 ## Part 9 - Nested Objects => Nested Transforms
 
-Up until now, the only way we can bind an HTML element to nested sub properties has been via a derived method, either inline in the transform expression, or via a method of the host model. And even that solution isn't very effective -- modifications made directly to the sub property, done without replacing the full top level property, won't be picked up by the binding. 
+Up until now, the only way we can bind an HTML element to nested sub properties has been via a derived expression or method, either inline in the transform expression, or via a method of the host model. And even that solution isn't very effective -- modifications made directly to the sub property, done without replacing the full top level property, won't be picked up by the binding. 
 
 For true nested binding, we leverage the microdata itemscope attribute, combined with the itemprop attribute on the same element
 
@@ -1653,6 +1653,31 @@ f:{
 }
 ```
 
+## Example 9b, take two? [TODOORNOTTODO]
+
+```html
+<div>
+    <table itemscope=my-list>
+        <tbody>
+            <template blow-dry -f>
+                <tr itemscope= itemprop=itemListElement itemtype=https://schema.org/ListItem>
+                    <td itemprop=myProp></td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</div>
+```
+
+```TypeScript
+interface ListItem{
+    myProp: string,
+}
+
+interface Props{
+    list: Array<ListItem>
+}
+```
 
 ## Part 10 - Updating the model
 
