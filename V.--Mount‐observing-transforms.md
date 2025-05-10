@@ -1718,11 +1718,7 @@ Transform<Props, Methods>(div, model, {
                         }
                     },
                     xform:{
-                        tr: {
-                            definish:
-                        }
                         '-o totalMedalCount': 0,
-                        
                     }
                 },
                 countryMedalCount: {
