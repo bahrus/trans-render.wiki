@@ -1657,13 +1657,11 @@ f:{
 
 ```html
 <div>
-    <table itemscope=my-list>
+    <table itemscope=national-medal-list itemprop=list>
         <tbody>
-            <template blow-dry -f>
-                <tr itemscope= itemprop=itemListElement itemtype=https://schema.org/ListItem>
-                    <td itemprop=myProp></td>
-                </tr>
-            </template>
+            <tr itemscope=country-medal-count>
+                <td itemprop=myProp></td>
+            </tr>
         </tbody>
     </table>
 </div>
@@ -1677,6 +1675,69 @@ interface ListItem{
 interface Props{
     list: Array<ListItem>
 }
+```
+
+```JS
+const div = document.querySelector('div')!;
+
+Transform<Props, Methods>(div, model, {
+    '$ list': {
+        definish: {
+            nationalMedalList: {
+                propInfo: {
+                    ishList: {
+                        def: [
+                            {rank: 1, noc: 'United States', gold: 40, silver: 44, bronze: 42, total: 126},
+                            {rank: 2, noc: 'China', gold: 40, silver: 27, bronze: 24, total: 91},
+                            {rank: 3, noc: 'Japan', gold: 20, silver: 27, bronze: 13, total: 45},
+                        ]
+                    },
+                    totalMedalCount: {
+                        def: 0,
+                    },
+                },
+                compacts:{
+                    when_ishList_changes_dispatch: 'ishListChanged'
+                },
+                actions:{
+                    calcTotal: {
+                        do: ({ishList}) => ({
+                            totalMedalCount: ishList.reduce((acc, item) => acc + item.total, 0)
+                        }),
+                        ifAllOf: ['ishList']
+                    }
+                },
+                xform:{
+                    '-o totalMedalCount': 0
+                }
+            },
+            countryMedalCount: {
+                propInfo:{
+                    rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
+                },
+                xform: {
+                    ':root': [
+                        {o: 'idx', s: 'ariaRowIndex'},
+                    ],
+                    '| rank': 0, '| noc': 0, '| gold': 0, '| silver': 0, '| bronze': 0, '| total': 0,
+                },
+                inScopeXForms: {
+                    '.totals': {
+                        '| total': 0
+                    }
+                }                
+            }
+        }
+        f:{
+            wi: 'node',
+            ariaIndexSel: '📎',//TODO
+            itemscope: true, //TODO
+            xform:{
+                '| myProp': 0
+            }
+        }
+    }
+});
 ```
 
 ## Part 10 - Updating the model
