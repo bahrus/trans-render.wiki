@@ -1682,6 +1682,16 @@ interface Props{
 ```
 
 ```JS
+type Model = Props & Methods;
+
+const model: Model = {
+    list: [
+        {rank: 1, noc: 'United States', gold: 40, silver: 44, bronze: 42, total: 126},
+        {rank: 2, noc: 'China', gold: 40, silver: 27, bronze: 24, total: 91},
+        {rank: 3, noc: 'Japan', gold: 20, silver: 27, bronze: 13, total: 45},
+    ]
+};
+
 const div = document.querySelector('div')!;
 
 Transform<Props, Methods>(div, model, {
@@ -1691,13 +1701,7 @@ Transform<Props, Methods>(div, model, {
             def: {
                 nationalMedalList: {
                     propInfo: {
-                        ishList: {
-                            def: [
-                                {rank: 1, noc: 'United States', gold: 40, silver: 44, bronze: 42, total: 126},
-                                {rank: 2, noc: 'China', gold: 40, silver: 27, bronze: 24, total: 91},
-                                {rank: 3, noc: 'Japan', gold: 20, silver: 27, bronze: 13, total: 45},
-                            ]
-                        },
+                        ishList: {},
                         totalMedalCount: {
                             def: 0,
                         },
