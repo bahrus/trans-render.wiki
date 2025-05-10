@@ -1658,13 +1658,24 @@ f:{
 ```html
 <div>
     <table itemprop=list>
+        <caption>Medal List Summer 2024</caption>
         <thead>
             <tr>
+                <th>Rank</th>
+                <th>NOC</th>
+                <th>Gold</th>
+                <th>Silver</th>
+                <th>Total</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td itemprop=myProp></td>
+                <td itemprop=rank></td>
+                <td itemprop=noc></td>
+                <td itemprop=gold></td>
+                <td itemprop=silver></td>
+                <td itemprop=bronze></td>
+                <td><span itemprop=total></span> of <span -o=totalMedalCount></span></td>
             </tr>
         </tbody>
     </table>
