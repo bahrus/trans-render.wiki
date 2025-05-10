@@ -1683,12 +1683,18 @@ f:{
 ```
 
 ```TypeScript
-interface ListItem{
-    myProp: string,
+interface MedalCountRank{
+    rank: number,
+    noc: string,
+    gold: number,
+    silver: number,
+    bronze: number
+    total: number
+
 }
 
 interface Props{
-    list: Array<ListItem>
+    list: Array<MedalCountRank>
 }
 ```
 
