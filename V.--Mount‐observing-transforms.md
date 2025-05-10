@@ -1663,7 +1663,7 @@ f:{
             </tr>
         </thead>
         <tbody>
-            <tr itemscope=country-medal-count>
+            <tr>
                 <td itemprop=myProp></td>
             </tr>
         </tbody>
