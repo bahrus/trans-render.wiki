@@ -196,19 +196,69 @@ with the shortcut:
 
 ## Example 1a - Simplest element to prop mapping
 
+```html
+<div>
+    <span></span>
+    <data></data>
+    <time></time>
+</div>
+```
+
 ```TypeScript
+
+interface Model{
+    greeting: string;
+    count: number;
+    now: Date;
+}
+
+const model = {
+    greeting: 'hello',
+    count: 123456,
+    now: new Date(),
+} as Model & RoundaboutReady;
+
+const div = document.querySelector('div')!;
+
 Transform<Model>(div, model, {
     span: 'greeting',
+    data: 'count',
+    time: 'now',
 });
 ```
 
-But it is important to know what the shortcut is for, just as in calculus it is important to know that y' is shorthand for dy/dx.
 
-Throughout the rest of the document, we will refer to the css selector key (in this case "span") as the "LHS", and the stuff to the right of the colon as the "RHS" ('greeting') in this case.
+...results in the following HTML:
 
-The syntax above (Example 1a) should give anyone who works with css a warm and fuzzy feeling:  "span" is, after all, a valid css selector.  Unfortunately, prepare yourself. That warm and fuzzy feeling will quickly fade as we look closely at shortcuts that we will discuss below, designed to optimize on the 80% of anticipated use cases, use cases we will encounter repeatedly.  Whereas css doesn't require (or allow for that matter) quotes around the selector, JSON does, as does JS as soon as non alphanumeric characters get introduced.  An earlier attempt to avoid the quotes issue by encouraging camel-case to kebab conversions, while useful, no longer appears, after experimenting with that syntax for a few years, to be the most helpful syntactic sugar we can provide as far as reducing repetitive/verbose configuration.  
+```html
+<div>
+    <span>hello</span>
+    <data value="123456">123,456</data>
+    <time datetime="2025-05-11T20:38:15.536Z">5/11/2025, 4:38:15 PM</time>
+</div>
+```
 
-Instead, we encourage the use of some key, standard attributes, where the value of the attribute matches the (camelCased) name of the property it binds to.
+There's quite a bit to unpack with this simple example.
+
+Let's first focus on the trans-rendering binding syntax:
+
+```TypeScript
+{
+    span: 'greeting',
+    data: 'count',
+    time: 'now',
+}
+```
+
+The syntax above should give anyone who works with css a warm and fuzzy feeling:  "span", "date" and "time" are, after all, valid css selectors.
+
+Throughout the rest of the document, we will refer to the "css-like selector" key (in this case "span", "date", "time") as the "LHS", and the stuff to the right of the colon as the "RHS" ('greeting', 'count', 'now' in this case).
+
+But it is important to know what the shortcut above is for, just as in calculus it is important to know that y' is shorthand for dy/dx.
+
+Warning: prepare yourself. That warm and fuzzy feeling from css-like syntax will quickly fade as we look closely at shortcuts that we will discuss below, designed to optimize on the 80% of anticipated use cases, use cases we will encounter repeatedly.  Whereas css doesn't require (or allow for that matter) quotes around the selector, JSON does, as does JS as soon as non alphanumeric characters get introduced.  An earlier attempt to avoid the quotes issue by encouraging camel-case to kebab conversions, while useful, no longer appears, after experimenting with that syntax for a few years, to be the most helpful syntactic sugar we can provide as far as reducing repetitive/verbose configuration.
+
+Instead, we encourage the use of some key, standard attributes in the HTML markup, where the value of the attribute matches the (camelCased) name of the property it binds to.
 
 We will very shortly be expounding on exactly what these conventions are.  But before diving into that discussion, I want to nip one concern in the bud.  If your reaction to what follows is thinking "but that will prevent me from using free form css to match my elements," fear not.
 
@@ -219,6 +269,39 @@ Transform<IModel>(div, model, {
     '* div > p + p ~ span[class$="name"]': 'greeting',
 });
 ```
+
+## Mind reading.
+
+Next, let's think about some peculiarities in the HTML output.
+
+Are HTML began as:
+
+```html
+<div>
+    <span></span>
+    <data></data>
+    <time></time>
+</div>
+```
+
+and ends up as:
+
+```html
+<div>
+    <span>hello</span>
+    <data value="123456">123,456</data>
+    <time datetime="2025-05-11T20:38:15.536Z">5/11/2025, 4:38:15 PM</time>
+</div>
+```
+
+In order to generate this output, a certain amount of "mind reading" was employed, to prevent the developer to spell out common boilerplate instructions repeatedly:
+
+1.  To avoid XSS concerns, "textContent" is used for most HTML elements (with a few exceptions like the anchor element).
+2.  For displaying numeric values and boolean properties, as there is currently no tag devoted to displaying read only numeric data, it is best to use the data tag.  The unformatted value is passed into the value property/attribute, and toLocaleString() is applied to the actual value.
+3.  For date properties use the time tag for read only display.  The datetime property/attribute is set to toISOString(), and the textContent again set to the toLocalString().
+
+These examples of doing things that the developer doesn't specify is referred to in this package as "DOM ASMR" where "ASMR" stands for "absorbing / sharing mind reading".  In the case of the example above, we are "sharing" from the model to the DOM, and we are not touching the "absorbing" aspect.  The DOM ASMR API is discussed in more detail [elsewhere](X.--ASMR-of-the-DOM).
+
 
 ## Example 1b - Targeting the root node
 
@@ -1530,6 +1613,51 @@ const model: Props & Methods = {
 Transform<Props & Methods>(div, model, {
     '$ address': {
         '| zipCode': 0
+    } as XForm<AddressProps, AddressMethods>,
+});
+
+setTimeout(() => {
+    model.address.zipCode = '54321';
+}, 2000);
+```
+
+This results in the span being kept in sync with model.address.zipCode.
+
+## Example 9a take 2 [TODOORNOTTODO]
+
+For more complex scenarios, we can attach a local custom element to the matching element, that can manage the light children, including sub transforms, event handlers, etc -- i.e. a "host" within a host:
+
+```html
+<div>
+    <div itemprop=address>
+        <span itemprop=zipCode></span>
+    </div>
+</div>
+```
+
+```Typescript
+const div = document.querySelector('div')!;
+const model: Props & Methods = {
+    name: 'Bob',
+    address: {
+        zipCode: '12345'
+    }
+};
+
+Transform<Props & Methods>(div, model, {
+    '| address': {
+        $: {
+            name: 'address-prop' // default if not specified
+            config: {
+                propInfo: {
+                    zipCode: {}
+                },
+                xform: {
+                    '| zipCode': 0
+                }
+            },
+
+        }
     } as XForm<AddressProps, AddressMethods>,
 });
 
