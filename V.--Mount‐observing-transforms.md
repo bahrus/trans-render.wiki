@@ -1715,46 +1715,45 @@ Transform<Props, Methods>(div, model, {
     '| list': {
         l: {
             itemCss: 'tbody>tr',
-            def: {
-                nationalMedalList: {
-                    propInfo: {
-                        ishList: {},
-                        totalMedalCount: {
-                            def: 0,
-                        },
+            each: ['country-medal-count', {
+                propInfo:{
+                    rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
+                },
+                xform: {
+                    ':root': [
+                        {o: 'idx', s: 'ariaRowIndex'},
+                    ],
+                    '| rank': 0, '| noc': 0, '| gold': 0, '| silver': 0, '| bronze': 0, '| total': 0,
+                },
+                inScopeXForms: {
+                    '.totals': {
+                        '| total': 0
+                    }
+                }                
+            }],
+            in: ['national-medal-list', {
+                propInfo: {
+                    ishList: {},
+                    totalMedalCount: {
+                        def: 0,
                     },
-                    compacts:{
-                        when_ishList_changes_dispatch: 'ishListChanged'
-                    },
-                    actions:{
-                        calcTotal: {
-                            do: ({ishList}) => ({
-                                totalMedalCount: ishList.reduce((acc, item) => acc + item.total, 0)
-                            }),
-                            ifAllOf: ['ishList']
-                        }
-                    },
-                    xform:{
-                        '-o totalMedalCount': 0,
+                },
+                compacts:{
+                    when_ishList_changes_dispatch: 'ishListChanged'
+                },
+                actions:{
+                    calcTotal: {
+                        do: ({ishList}) => ({
+                            totalMedalCount: ishList.reduce((acc, item) => acc + item.total, 0)
+                        }),
+                        ifAllOf: ['ishList']
                     }
                 },
-                countryMedalCount: {
-                    propInfo:{
-                        rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
-                    },
-                    xform: {
-                        ':root': [
-                            {o: 'idx', s: 'ariaRowIndex'},
-                        ],
-                        '| rank': 0, '| noc': 0, '| gold': 0, '| silver': 0, '| bronze': 0, '| total': 0,
-                    },
-                    inScopeXForms: {
-                        '.totals': {
-                            '| total': 0
-                        }
-                    }                
+                xform:{
+                    '-o totalMedalCount': 0,
                 }
-            }
+            }],
+            
 
             
         }
