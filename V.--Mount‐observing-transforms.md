@@ -1715,7 +1715,7 @@ Transform<Props, Methods>(div, model, {
     '| list': {
         l: {
             itemCss: 'tbody>tr',
-            each: ['country-medal-count', {
+            forEach: ['country-medal-count', {
                 propInfo:{
                     rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
                 },
@@ -1731,7 +1731,7 @@ Transform<Props, Methods>(div, model, {
                     }
                 }                
             }],
-            in: ['national-medal-list', {
+            of: ['national-medal-list', {
                 propInfo: {
                     ishList: {},
                     totalMedalCount: {
