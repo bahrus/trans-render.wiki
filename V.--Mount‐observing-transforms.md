@@ -1714,8 +1714,7 @@ const div = document.querySelector('div')!;
 Transform<Props, Methods>(div, model, {
     '| list': {
         l: {
-            itemCss: 'tbody>tr',
-            forEach: ['country-medal-count', {
+            f: ['country-medal-count', {
                 propInfo:{
                     rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
                 },
@@ -1731,7 +1730,7 @@ Transform<Props, Methods>(div, model, {
                     }
                 }                
             }],
-            of: ['national-medal-list', {
+            o: ['national-medal-list', {
                 propInfo: {
                     ishList: {},
                     totalMedalCount: {
@@ -1753,9 +1752,7 @@ Transform<Props, Methods>(div, model, {
                     '-o totalMedalCount': 0,
                 }
             }],
-            
-
-            
+            r:  'tbody>tr' /*defaults to "template"*/,
         }
 
     }
