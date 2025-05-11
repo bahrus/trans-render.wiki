@@ -1759,6 +1759,8 @@ Transform<Props, Methods>(div, model, {
 });
 ```
 
+"l" stands for list, "f" for "for", "o" for "of" or "observe", "r" for repeat
+
 ## Part 10 - Updating the model
 
 We've seen examples where we update individual properties/fields of the model, using standard JS field assignments.  But what if we make a back-end call, and retrieve another model, where most of the data is different?
