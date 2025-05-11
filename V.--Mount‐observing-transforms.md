@@ -342,8 +342,6 @@ Because the default property of the transformed element uses "textContent" for s
 <div>hello</div>
 ```
 
-
-
 ## Part 2 - Binding using special, standard attributes
 
 We often find ourselves defining in our HTML *input* tags (or other form-associated elements):
@@ -484,7 +482,7 @@ Say our HTML fragment looks as follows:
 </div>
 ```
 
-... and the shape of our model looks as follows:
+... and the shape of our model is:
 
 ```TypeScript
 interface Model{
@@ -493,7 +491,7 @@ interface Model{
 }
 ```
 
-We follow an approach that is as old as the sun in the programming world, similar to C#'s [String.Format](https://www.programiz.com/csharp-programming/library/string/format) function:
+We adopt an approach that is as old as the sun in the programming world, similar to C#'s [String.Format](https://www.programiz.com/csharp-programming/library/string/format) function:
 
 ```C#
 string strFormat = String.Format("{0} eats {1}", name, food);
@@ -753,7 +751,9 @@ Transform<Model>(form, model, {
 });
 ```
 
-## Example 4e Centralizing the hacking [TODO]
+
+
+## Example 4tbd Centralizing the hacking [TODO]
 
 Many web sites are far, far away from providing any kind of semantic HTML, let's be honest.
 
@@ -773,7 +773,7 @@ Transform<Model>(div, model, {
 
 Here we are using the lower case L, which stands for "label", and it will, in this example, set itemprop, id, name, and add part and class "greeting" to that DOM element.  The first part of the string, before the space, is a list of special symbols we've been referencing repeatedly above, all of which are optional.  If none are provided, it would simply add attribute "greeting".
 
-## Example 4f Supporting DRY [TODO]
+## Example 4tbd Supporting DRY [TODO]
 
 Suppose we want to only define an attribute once, and allow the power of css to distribute that attribute elsewhere.
 
@@ -836,7 +836,7 @@ Transform<Model>(form, model, {
 });
 ```
 
-## Example 4g - sub property to custom element mapping [TODO]
+## Example 4tbd - sub property to custom element mapping [TODO]
 
 How many times in typescript or c# or a host of other languages have you seen a class with sub properties that looks like:
 
