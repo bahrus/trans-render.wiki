@@ -751,7 +751,7 @@ Transform<Model>(form, model, {
 });
 ```
 
-## Example 4tbd Auto generating HTML for a nested object [TODOORNOTTODO]
+## Example 4e Auto generating HTML for a nested object [TODOORNOTTODO]
 
 We have seen "s" used for setting a property, "sa" for setting an attribute, "ss" for setting a style.
 
@@ -1675,50 +1675,7 @@ setTimeout(() => {
 
 This results in the span being kept in sync with model.address.zipCode.
 
-## Example 9a take 2 [TODOORNOTTODO]
-
-For more complex scenarios, we can attach a local custom element to the matching element, that can manage the light children, including sub transforms, event handlers, etc -- i.e. a "host" within a host:
-
-```html
-<div>
-    <div itemprop=address>
-        <span itemprop=zipCode></span>
-    </div>
-</div>
-```
-
-```Typescript
-const div = document.querySelector('div')!;
-const model: Props & Methods = {
-    name: 'Bob',
-    address: {
-        zipCode: '12345'
-    }
-};
-
-Transform<Props & Methods>(div, model, {
-    '| address': {
-        $: {
-            name: 'address-prop' // default if not specified
-            config: {
-                propInfo: {
-                    zipCode: {}
-                },
-                xform: {
-                    '| zipCode': 0
-                }
-            },
-
-        }
-    } as XForm<AddressProps, AddressMethods>,
-});
-
-setTimeout(() => {
-    model.address.zipCode = '54321';
-}, 2000);
-```
-
-This results in the span being kept in sync with model.address.zipCode.
+This is quite similar to example 4e.  The difference is that there is no "host" intermediary introduced in this example, hence might be considered a more lightweight scoping.
 
 ## Part 9 3/4 Parameterized matches [TODO]
 
