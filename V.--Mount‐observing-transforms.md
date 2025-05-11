@@ -1657,7 +1657,7 @@ f:{
 
 ```html
 <div>
-    <table itemprop=list>
+    <table itemprop=nationalMedalList>
         <caption>Medal List Summer 2024</caption>
         <thead>
             <tr>
@@ -1669,7 +1669,7 @@ f:{
             </tr>
         </thead>
         <tbody>
-            <tr>
+            <tr itemscope>
                 <td itemprop=rank></td>
                 <td itemprop=noc></td>
                 <td itemprop=gold></td>
@@ -1702,7 +1702,7 @@ interface Props{
 type Model = Props & Methods;
 
 const model: Model = {
-    list: [
+    nationalMedalList: [
         {rank: 1, noc: 'United States', gold: 40, silver: 44, bronze: 42, total: 126},
         {rank: 2, noc: 'China', gold: 40, silver: 27, bronze: 24, total: 91},
         {rank: 3, noc: 'Japan', gold: 20, silver: 27, bronze: 13, total: 45},
@@ -1712,25 +1712,16 @@ const model: Model = {
 const div = document.querySelector('div')!;
 
 Transform<Props, Methods>(div, model, {
-    '| list': {
-        l: {
-            f: ['country-medal-count', {
-                propInfo:{
-                    rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
-                },
-                xform: {
-                    ':root': [
-                        {o: 'idx', s: 'ariaRowIndex'},
-                    ],
-                    '| rank': 0, '| noc': 0, '| gold': 0, '| silver': 0, '| bronze': 0, '| total': 0,
-                },
-                inScopeXForms: {
-                    '.totals': {
-                        '| total': 0
-                    }
-                }                
-            }],
-            o: ['national-medal-list', {
+    '| nationalMedalList': {
+        o: 'nationalMedalList', //by default
+        d: { //derive
+            filter: ...,
+            map: ...,
+            sort: ...,
+        },
+        $: {
+            name:  'national-medal-list' // if not specified, do kebab case of prop name, append -list if needed
+            config: {
                 propInfo: {
                     ishList: {},
                     totalMedalCount: {
@@ -1751,8 +1742,63 @@ Transform<Props, Methods>(div, model, {
                 xform:{
                     '-o totalMedalCount': 0,
                 }
+            },
+            autoConfig: true //alternatively, can specify what to inherit from
+        }
+        map: {
+            //listScope: 0  if specified
+            //listScope: 'national-medal-list', if not specified, externally defined
+            listScope: ['national-medal-list', ],
+            itemScope: ['country-medal-count', {
+                propInfo:{
+                    rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
+                },
+                xform: {
+                    ':root': [
+                        {o: 'idx', s: 'ariaRowIndex'},
+                    ],
+                    '| rank': 0, '| noc': 0, '| gold': 0, '| silver': 0, '| bronze': 0, '| total': 0,
+                },
+                inScopeXForms: {
+                    '.totals': {
+                        '| total': 0
+                    }
+                }                
             }],
-            r:  'tbody>tr' /*defaults to "template"*/,
+            after: 'tbody>tr' /*defaults to "template"*/,
+            append: 'tbody'
+            itemTemplate: '' // optional string or property of host
+        
+        },
+
+
+        itemTemplate: 
+        arrange: {
+            as: 'national-medal-list',
+            where: ...,
+            map: ...,
+            each: ,
+            where: {
+                'country-medial-count': {
+                    propInfo:{
+                        rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
+                    },
+                    xform: {
+                        ':root': [
+                            {o: 'idx', s: 'ariaRowIndex'},
+                        ],
+                        '| rank': 0, '| noc': 0, '| gold': 0, '| silver': 0, '| bronze': 0, '| total': 0,
+                    },
+                    inScopeXForms: {
+                        '.totals': {
+                            '| total': 0
+                        }
+                    }                
+                }
+            }
+            f: ,
+            o: ['national-medal-list', ],
+            r:  
         }
 
     }
