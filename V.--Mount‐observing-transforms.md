@@ -751,7 +751,59 @@ Transform<Model>(form, model, {
 });
 ```
 
+## Example 4tbd Auto generating HTML for a nested object [TODOORNOTTODO]
 
+We have seen "s" used for setting a property, "sa" for setting an attribute, "ss" for setting a style.
+
+Now we introduce $ for "set scope":
+
+```html
+<div>
+    <div itemprop=address>
+        <span itemprop=zipCode></span>
+    </div>
+</div>
+```
+
+```Typescript
+const div = document.querySelector('div')!;
+const model: Props & Methods = {
+    name: 'Bob',
+    address: {
+        zipCode: '12345'
+    }
+};
+
+Transform<Props & Methods>(div, model, {
+    '| address': {
+        $: {
+            name: 'address-prop' // default if not specified
+            config: { 
+                propInfo: {
+                    zipCode: {}
+                },
+                xform: {
+                    '| zipCode': 0
+                },
+            } as IshConfig<AddressProps, AddressMethods>,
+
+        }
+    } 
+});
+
+setTimeout(() => {
+    model.address.zipCode = '54321';
+}, 2000);
+```
+
+This 
+
+1.  Adds attribute "itemscope=address-prop" to the div element.
+2.  Creates a custom element with name 'address-prop' that inherits from base class "Scope" that is part of this package.  This is entirely --the definition of said custom element could be referenced externally, allowing for more sophisticated custom elements.
+3.  Gets attached to the "ish" property of the div element (part of [this proposal](https://github.com/WICG/webcomponents/issues/1000)).
+4.  The custom element can now "manage" the light children of the div element
+
+This results in the span being kept in sync with model.address.zipCode.
 
 ## Example 4tbd Centralizing the hacking [TODO]
 
