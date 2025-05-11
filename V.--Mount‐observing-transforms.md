@@ -23,7 +23,7 @@ To achieve the css-like ability to respond to new elements being dynamically add
 6.  Apply repetitive, default settings across the board to all instances of certain (custom) elements.
 7.  Merge data from different sources onto one target DOM fragment.
 8.  Be able to turn a pure HTML stream into a web component without the need for a separate template being downloaded/imported.
-9.  Apply DRY binding instructions to multiple, conditionally displayed variations of a UII Fragment. 
+9.  Apply DRY binding instructions to multiple, conditionally displayed variations of a UI Fragment. 
 
 XSLT can take pure XML with no formatting instructions as its input.  Generally speaking, the XML that XSLT acts on isn't a bunch of semantically  meaningless div tags, but rather a nice semantic document, whose intrinsic structure is enough to go on, in order to formulate a "transform" that doesn't feel like a hack.
 
@@ -274,7 +274,7 @@ Transform<IModel>(div, model, {
 
 Next, let's think about some peculiarities in the HTML output.
 
-Are HTML began as:
+Our HTML began as:
 
 ```html
 <div>
@@ -294,11 +294,11 @@ and ends up as:
 </div>
 ```
 
-In order to generate this output, a certain amount of "mind reading" was employed, to prevent the developer to spell out common boilerplate instructions repeatedly:
+In order to generate this output, a certain amount of "mind reading" is employed, to prevent the developer from having to spell out common boilerplate instructions repeatedly:
 
-1.  To avoid XSS concerns, "textContent" is used for most HTML elements (with a few exceptions like the anchor element).
-2.  For displaying numeric values and boolean properties, as there is currently no tag devoted to displaying read only numeric data, it is best to use the data tag.  The unformatted value is passed into the value property/attribute, and toLocaleString() is applied to the actual value.
-3.  For date properties use the time tag for read only display.  The datetime property/attribute is set to toISOString(), and the textContent again set to the toLocalString().
+1.  To avoid XSS concerns, "textContent" is used for most HTML elements (with a few exceptions like the anchor element) as opposed to innerHTML.
+2.  For displaying numeric and boolean properties, as there is currently no tag devoted to displaying read only numeric data, and status information, it is best to use the data tag.  The unformatted value is passed into the value property/attribute, and toLocaleString() is applied to the actual value.
+3.  For date properties, use the time tag for read only display.  The datetime property/attribute is set to toISOString(), and the textContent again set to the toLocalString().
 
 These examples of doing things that the developer doesn't specify is referred to in this package as "DOM ASMR" where "ASMR" stands for "absorbing / sharing mind reading".  In the case of the example above, we are "sharing" from the model to the DOM, and we are not touching the "absorbing" aspect.  The DOM ASMR API is discussed in more detail [elsewhere](X.--ASMR-of-the-DOM).
 
