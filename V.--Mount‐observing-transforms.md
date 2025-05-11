@@ -1721,6 +1721,7 @@ Transform<Props, Methods>(div, model, {
         },
         $: {
             name:  'national-medal-list' // if not specified, do kebab case of prop name, append -list if needed
+            //ishList: true, //set to true based on context
             config: {
                 propInfo: {
                     ishList: {},
