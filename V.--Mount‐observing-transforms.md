@@ -766,13 +766,14 @@ Now we introduce $ for "set scope":
 ```
 
 ```Typescript
-const div = document.querySelector('div')!;
 const model: Props & Methods = {
     name: 'Bob',
     address: {
         zipCode: '12345'
     }
 };
+
+const div = document.querySelector('div')!;
 
 Transform<Props & Methods>(div, model, {
     '| address': {
