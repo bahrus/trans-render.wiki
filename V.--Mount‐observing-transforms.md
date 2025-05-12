@@ -1883,11 +1883,11 @@ Transform<Props, Methods>(div, model, {
             },
             autoConfig: true //alternatively, can specify what to inherit from
         }
-        map: {
-            //listScope: 0  if specified
-            //listScope: 'national-medal-list', if not specified, externally defined
-            listScope: ['national-medal-list', ],
-            itemScope: ['country-medal-count', {
+    },
+    '* tbody>tr:first-child': {
+        $$: {
+            name: 'country-medal-count',
+            config: {
                 propInfo:{
                     rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
                 },
@@ -1902,43 +1902,8 @@ Transform<Props, Methods>(div, model, {
                         '| total': 0
                     }
                 }                
-            }],
-            after: 'tbody>tr' /*defaults to "template"*/,
-            append: 'tbody'
-            itemTemplate: '' // optional string or property of host
-        
-        },
-
-
-        itemTemplate: 
-        arrange: {
-            as: 'national-medal-list',
-            where: ...,
-            map: ...,
-            each: ,
-            where: {
-                'country-medial-count': {
-                    propInfo:{
-                        rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
-                    },
-                    xform: {
-                        ':root': [
-                            {o: 'idx', s: 'ariaRowIndex'},
-                        ],
-                        '| rank': 0, '| noc': 0, '| gold': 0, '| silver': 0, '| bronze': 0, '| total': 0,
-                    },
-                    inScopeXForms: {
-                        '.totals': {
-                            '| total': 0
-                        }
-                    }                
-                }
             }
-            f: ,
-            o: ['national-medal-list', ],
-            r:  
         }
-
     }
 });
 ```
