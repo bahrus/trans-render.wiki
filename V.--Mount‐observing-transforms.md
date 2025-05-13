@@ -751,7 +751,7 @@ Transform<Model>(form, model, {
 });
 ```
 
-## Example 4e Auto generating HTML for a nested object [TODOORNOTTODO]
+## Example 4e Auto generating HTML for a nested object
 
 We have seen "s" used for setting a property, "sa" for setting an attribute, "ss" for setting a style.
 
