@@ -793,18 +793,28 @@ Transform<Props & Methods>(div, model, {
 });
 
 setTimeout(() => {
-    model.address.zipCode = '54321';
+    model.address = {
+        zipCode: '54321',
+    }
 }, 2000);
 ```
 
 This 
 
 1.  Adds attribute "itemscope=address-prop" to the div element.
-2.  Creates a custom element with name 'address-prop' that inherits from base class "Scope" that is part of this package.  This is entirely --the definition of said custom element could be referenced externally, allowing for more sophisticated custom elements.
+2.  Registers a roundabout-ready class, that inherits from base class "Scope" that is part of this package.  This is entirely optional --the registeration of alternative classes that don't extend Scope can be done externally, so no lock-in.
 3.  Gets attached to the "ish" property of the div element (part of [this proposal](https://github.com/WICG/webcomponents/issues/1000)).
 4.  The custom element can now "manage" the light children of the div element
 
 This results in the span being kept in sync with model.address.zipCode.
+
+And by the way, this also works:
+
+```JavaScript
+setTimeout(() => {
+    model.address.zipCode = '54321';
+}, 2000);
+```
 
 ## Example 4tbd Centralizing the hacking [TODO]
 
