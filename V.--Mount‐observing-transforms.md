@@ -1805,7 +1805,7 @@ f:{
 
 ```html
 <div>
-    <table itemprop=nationalMedalList>
+    <table itemprop=list>
         <caption>Medal List Summer 2024</caption>
         <thead>
             <tr>
@@ -1842,7 +1842,9 @@ interface MedalCountRank{
 }
 
 interface Props{
-    list: Array<MedalCountRank>
+    list: Array<MedalCountRank>,
+    totalMedalCount?: number,
+    itemCount?: number,
 }
 ```
 
@@ -1860,62 +1862,65 @@ const model: Model = {
 const div = document.querySelector('div')!;
 
 Transform<Props, Methods>(div, model, {
-    '| nationalMedalList': {
-        o: 'nationalMedalList', //by default
-        d: { //derive
+    '| list': {
+        d: { //derive -- TODO
             filter: ...,
             map: ...,
             sort: ...,
         },
         $: {
-            name:  'national-medal-list' // if not specified, do kebab case of prop name, append -list if needed
-            //ishList: true, //set to true based on context
+            name:  'WorldRankingList' // if not specified, do kebab case of prop name, append -list if needed [TODO]
             config: {
+                ishListCountProp: 'itemCount',
                 propInfo: {
-                    ishList: {},
                     totalMedalCount: {
                         def: 0,
                     },
+                    itemCount: {}
                 },
                 compacts:{
                     when_ishList_changes_dispatch: 'ishListChanged'
                 },
                 actions:{
                     calcTotal: {
-                        do: ({ishList}) => ({
-                            totalMedalCount: ishList.reduce((acc, item) => acc + item.total, 0)
+                        do: (self) => ({
+                            totalMedalCount: Array.from(self).reduce((acc, item) => acc + item.total, 0)
                         }),
-                        ifAllOf: ['ishList']
+                        ifAllOf: ['itemCount']
                     }
                 },
                 xform:{
                     '-o totalMedalCount': 0,
+                    '* tbody>tr:first-child': {
+                        $$: {
+                            config: {
+                                propInfo:{
+                                    rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
+                                },
+                                xform: {
+                                    ':root': [
+                                        {o: 'idx', s: 'ariaRowIndex'},
+                                    ],
+                                    '| rank': 0, '| noc': 0, '| gold': 0, '| silver': 0, '| bronze': 0, '| total': 0,
+                                },
+                                inScopeXForms: {
+                                    '.totals': {
+                                        '| total': 0
+                                    }
+                                }                
+                            },
+                            options: {
+                                itemProp: 'CountryMedalCount',
+
+                            }
+                        }
+                    },
                 }
             },
-            autoConfig: true //alternatively, can specify what to inherit from
+            autoConfig: true //alternatively, can specify what to inherit from [TODO]
         }
     },
-    '* tbody>tr:first-child': {
-        $$: {
-            name: 'country-medal-count',
-            config: {
-                propInfo:{
-                    rank: {}, noc: {}, gold: {}, silver: {}, bronze: {}, total: {}, idx: {},
-                },
-                xform: {
-                    ':root': [
-                        {o: 'idx', s: 'ariaRowIndex'},
-                    ],
-                    '| rank': 0, '| noc': 0, '| gold': 0, '| silver': 0, '| bronze': 0, '| total': 0,
-                },
-                inScopeXForms: {
-                    '.totals': {
-                        '| total': 0
-                    }
-                }                
-            }
-        }
-    }
+    
 });
 ```
 
