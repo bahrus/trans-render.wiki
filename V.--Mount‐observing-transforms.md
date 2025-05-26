@@ -1922,6 +1922,10 @@ Transform<Props, Methods>(div, model, {
     },
     
 });
+
+setTimeout(() => {
+    model.list[0].gold = 12345678; //works!!!
+}, 2000);
 ```
 
 "l" stands for list, "f" for "for", "o" for "of" or "observe", "r" for repeat
