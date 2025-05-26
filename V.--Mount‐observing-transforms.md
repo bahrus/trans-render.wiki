@@ -1801,7 +1801,7 @@ f:{
 }
 ```
 
-## Example 9b, take two? [WIP]
+## Example 9b, take two?
 
 ```html
 <div>
