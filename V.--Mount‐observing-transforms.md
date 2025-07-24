@@ -1049,7 +1049,7 @@ Transform<Props, Actions>(form, model, {
 });
 ```
 
-### Example 5e -- Shortcut [TODO]
+### Example 5e -- Shortcut
 
 ```html
 <menu-item>
