@@ -1065,7 +1065,7 @@ const model: Props & Actions = {
 }
 
 Transform<Props, Actions>(form, model, {
-    '@name openSesame': {a: 0},
+    '@ openSesame': {a: 0},
 });
 ```
 
