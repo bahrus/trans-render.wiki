@@ -802,7 +802,7 @@ setTimeout(() => {
 This 
 
 1.  Adds attribute "itemscope=address-prop" to the div element.
-2.  Registers a roundabout-ready class, that inherits from base class "Scope" that is part of this package.  This is entirely optional --the registeration of alternative classes that don't extend Scope can be done externally, so no lock-in.
+2.  Registers a roundabout-ready class, that inherits from base class "Scope" that is part of this package.  This is entirely optional --the registration of alternative classes that don't extend Scope can be done externally, so no lock-in.
 3.  Gets attached to the "ish" property of the div element (part of [this proposal](https://github.com/WICG/webcomponents/issues/1000)).
 4.  The custom element can now "manage" the light children of the div element
 
@@ -1049,6 +1049,25 @@ Transform<Props, Actions>(form, model, {
 });
 ```
 
+### Example 5e -- Shortcut [TODO]
+
+```html
+<menu-item>
+    <button name=openSesame>Open Sesame</button>
+</menu-item>
+```
+
+```TypeScript
+const model: Props & Actions = {
+    openSesame(){
+        ...
+    }
+}
+
+Transform<Props, Actions>(form, model, {
+    '@name openSesame': {a: 0},
+});
+```
 
 ## Part 6 - Enhancing or Hydrating or Engaging with matching elements
 
