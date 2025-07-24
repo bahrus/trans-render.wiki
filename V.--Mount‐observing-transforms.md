@@ -1059,7 +1059,7 @@ Transform<Props, Actions>(form, model, {
 
 ```TypeScript
 const model: Props & Actions = {
-    openSesame(){
+    openSesame(e: Event, {model}){
         ...
     }
 }
