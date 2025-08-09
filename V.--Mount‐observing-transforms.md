@@ -637,7 +637,8 @@ const model: Model = {
     msg1: '123',
     rO: true,
     num: 7,
-    propName: 'test'
+    propName: 'test',
+    color: 'green
 };
 
 Transform<Model>(div, model, {
@@ -666,6 +667,56 @@ Note the (discouraged) extra property: "sa" which means "set attribute" rather t
 "ss" is used for setting a style property.
 
 [TODO]:  Support "append attribute" for things like class, part, output's for.
+
+##  Example 4tbd
+
+Often, we want to set multiple data-* attributes based off of a list of properties of the model (for styling purposes for starters).  This can be done thusly:
+
+```html
+<div>
+    ...
+</div>
+```
+
+```TypeScript
+interface Model {
+    isExuberant: boolean,
+    isLookingForwardToTheWeekend: boolean,
+    isHappyToBeSingle: boolean,
+    typeOfDay:  'rainy' | 'sunny' | 'cloudy',
+    daysInYear: 365 | 366,
+
+}
+
+const div = document.querySelector('div')!;
+const model: Model = {
+    isExuberant: false,
+    isLookingForwardToTheWeekend: true,
+    isHappyToBeSingle: true,
+    typeOfDay: 'cloudy',
+    daysInYear: 366
+}
+
+Transform<Model>(div, model, {
+    ':root': [
+        {data: ['isExuberant', 'isLookingForwardToTheWeekend', 'isHappyToBeSingle', 'typeOfDay', 'daysInYear']}
+    ]
+});
+```
+
+results in:
+
+```html
+<div 
+    data-is-exuberant=false 
+    data-is-looking-forward-to-the-weekend=true
+    data-is-happy-to-be-single=true
+    data-type-of-day=cloudy
+    days-in-year=366 
+>
+    ...
+</div>
+```
 
 ## Applying view transitions
 
