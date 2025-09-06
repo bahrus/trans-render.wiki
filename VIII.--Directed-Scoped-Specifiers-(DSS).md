@@ -7,31 +7,42 @@
 3.  It is compatible with HTML that could be emitted from template instantiation built into the browser, that adopts [this proposal](https://github.com/WICG/webcomponents/issues/1013).
 
 
+## String Pattern
 
-## Special Symbols
+For the TypeScript aficionados, the structure of a DSS string is as follows:
 
+```TypeScript
+export type ID = `#${string}`;
+export type Host = `:host()`;
+export type Hostish = ``;
+export type Target = ID | Host | Hostish;
 
+export type MindReadProp = ``;
+export type PropPath = `?.${string}`;
+export type ConstVal = `\`${string}\``;
 
-At the core of DSS are some some special symbols used in order to keep the statements small.
+export type asOptions = 
+    | 'number'
+    | 'boolean'
+    | 'string' 
+    | 'object'
+    | 'regexp' 
+    | 'urlpattern'
+    | 'boolean|number'
+;
+export type MindReadType = ``;
+export type TypeQualifier = `as ${asOptions}`;
 
+export type ValExpression = `${PropPath | ConstVal | MindReadProp}${TypeQualifier | MindReadType}`;
 
-| Symbol                            | Meaning                                                                | Notes                                                                                             |
-|-----------------------            |------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| /propName                         |"Hostish"                                                               | Attaches listeners to "propagator" EventTarget.                                                   |
-| @propName                         |Name attribute                                                          | Listens for input events by default.                                                              |
-| \|propName                        |Itemprop attribute                                                      | If contenteditible, listens for input events by default.  Otherwise, uses be-value-added.         |
-| #propName                         |Id attribute                                                            | Listens for input events by default.                                                              |
-| %propName                         |first match based on part attribute                                     | Listens for input events by default.                                                              |
-| %%propName                        |all matches based on part attribute                                     | [TODO]                                                                                            |
-| -prop-name                        |Marker indicates prop                                                   | Attaches listeners to "propagator" EventTarget.                                                   | 
-| ~elementName                      |match based on element name                                             | Listens for input events by default.                                                              |
-| $0                                |adorned element                                                         |                                                                                                   |
-| ::eventName                       |name of event to listen for                                             |                                                                                                   |
-| ?.                                |optional chaining operator                                              |                                                                                                   |
-| ::|propName                       |propagator name to listen for (roundaboutReady interfaces)              | [Untested]                                                                                        |
-| ::eventName|propName1|propName2   |name of event to listen for and array of roundabout prop names          | [Untested]                                                                                        |
+export type MindReadEvent = ``;
 
-<!--| @idx                              |if(idx)-->
+export type EventName = `::${string}`;
+
+export type DSS = `${Target}${ValExpression}${EvtName}`;
+```
+
+By "MindRead" we mean that based on context, defaults for will be chosen.  For example, if the element we depend on is of the input element, the "mind read" event name will be "input" and the type will be "string" and the prop will be "value".
 
 ## What do we mean by "Hostish"?
 
