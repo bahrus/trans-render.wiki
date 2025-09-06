@@ -31,7 +31,7 @@ export type asOptions =
     | 'boolean|number'
 ;
 export type MindReadType = ``;
-export type TypeQualifier = `as ${asOptions}`;
+export type TypeQualifier = `-as-${asOptions}`;
 
 export type ValExpression = `${PropPath | ConstVal | MindReadProp}${TypeQualifier | MindReadType}`;
 
@@ -39,7 +39,7 @@ export type MindReadEvent = ``;
 
 export type EventName = `::${string}`;
 
-export type DSS = `${Target}${ValExpression}${EvtName}`;
+export type DSS = `${Target}${ValExpression}${EventName}`;
 ```
 
 By "MindRead" we mean that based on context, defaults for will be chosen.  For example, if the element we depend on is of the input element, the "mind read" event name will be "input" and the type will be "string" and the prop will be "value".
@@ -49,9 +49,8 @@ By "MindRead" we mean that based on context, defaults for will be chosen.  For e
 "Host" is a generic term used to represent the custom element that "contains" the element in question.  But that element in question may be inside a ShadowDOM element, or it might not be.  We may even want to be able to easily switch back and forth between using ShadowDOM and not using ShadowDOM, without having to re-architect everything.  But if there is no Shadow Root, how do we identify which element to look for?  Here's the approach we take:
 
 1.  First, do a "closest" for an element with attribute "itemscope".
-    1.  If found element's tag name has a dash in it, that's basically what we are looking for.  Wait for the element to upgrade and return that.
-    2.  Alternatively, assuming still that a closest itemscope attributed element is found, if the itemscope attribute specifies a value, it is assumed that it will be a valid custom element name.  It awaits customElements.whenDefined([name specified by itemscope attribute]).  Once that happens, it ensures that a property is attached to the adorned element with name "ish" (short for **i**tem**s**cope **h**ost), that is an instance of the custom element. If no such instance is found, it instantiates such an instance via document.createElement, and it attaches the instance to the adorned element via oAdornedElement.ish = oCustomElement in a gingerly fashion.  It calls and awaits method attachedCallback.  The custom element may choose to add itself to the DOM somewhere, but the algorithm described here doesn't do that.
-
+    1.  If the itemscope attribute specifies a value, it is assumed that it will be a valid custom element name.  It awaits customElements.whenDefined([name specified by itemscope attribute]).  Once that happens, it ensures that a property is attached to the adorned element with name "ish" (short for **i**tem**s**cope **h**ost), that is an instance of the custom element. If no such instance is found, it instantiates such an instance via document.createElement, and it attaches the instance to the adorned element via oAdornedElement.ish = oCustomElement in a gingerly fashion.  It calls and awaits method attachedCallback.  The custom element may choose to add itself to the DOM somewhere, but the algorithm described here doesn't do that.
+    2.  Alternatively, assuming still that a closest itemscope attributed element is found,If found element's tag name has a dash in it, that's basically what we are looking for.  Wait for the element to upgrade and return that.
 2.  If no closest itemscope match is found, use getRootNode().host.
 
 We are often (but not always in the case of 2. below) making some assumptions about the elements we are comparing -- 
@@ -59,33 +58,10 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 1.  The value of the elements we are comparing are primitive JS types that are either inferrable, or specified by a property path.
 2.  The values of the elements we are comparing change in conjunction with a (user-initiated) event. 
 
-## Directional / scoping symbols
-
-| Symbol                        | Meaning                                           | Notes                                                                                                                                                                               |
-|-------------------------------|---------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ^{...}                        | Single closest match                              | The stuff inside the braces is a pure css selector.                                                                                                                                 |
-| ^^{...}                       | Recursive closest match                           | Keeps going up a level until it finds a matching DSS fulfilling element inside based on pure css selector [TODO]                                                                    |
-| ^{(...)}                      | UpSearch                                          | Checks previous siblings as well as parent, previous elements of parent, etc. Stuff inside parenthesis is a pure css selector.                                                      |
-| Y{...}                        | Single file downward match.                       | Doesn't check inside each downward element [TODO]                                                                                                                                   |
-| Y{(...)}                      | Thorough downward match.                          | Checks stuff inside each downward element [TODO]                                                                                                                                    |
-| \|{}                          | Sibling matches                                   | [TODO]                                                                                                                                                                              |
-| %[aria-rowindex]              | "Modulo" row index                                | Find closest ancestor with aria-rowindex attribute.  Finds other elements within closest table or role=grid, or element with aria-totalrows, etc with the same aria-rowindex        |
-| $[]                           | Itemscope ancestor (including support for itemref)|                                                                                                                                                                                     |
-| $[dashed-name]                | Itemscope ancestor for either a custom element with name dashed-name with an itemscope attribute, or any element  with itemscope=dashed-name, within the itemscope hierarchy, including itemref linkages  | [TODO]                      |
-| $[|itemPropName]              | Itemscoped ancestor with specified itemprop name  |                                                                                                                                                                                     |
-| $[dashed-name|itemPropName]   | Combine previous two above                        |                                                                                                                                                                                     |
 
 ## DSSArray's
 
-We can combine multiple "atomic" DSS's, as described above, which generally don't contain any spaces, into a "molecule" of DSS expressions via some key words that do have spaces around them.  We call such expressions "DSSArray's".
-
-The key words are:
-
-| Keyword  | Meaning                            | Notes                                                     |
-|----------|------------------------------------|-----------------------------------------------------------|
-| and      | Allows for an array of specifiers  | The word is actually optional                             |
-| as       | Specify type conversion            | number \| boolean \| \string \| \regex \| \url \| object  |
-| w/i      | Within                             |                                                           |
+We can combine multiple "atomic" DSS's, as described above, which don't contain any spaces into a "molecule" of DSS expressions via the optional " and " separator.  The " and " separator is optional, meaning a single space will also result in an array of DSS's.
 
 
 ## By Example
@@ -97,24 +73,20 @@ DSS is used throughout many of the components / enhancements built upon this pac
 The *fetch-for* [web-component](https://github.com/bahrus/fetch-for) uses DSS extensively:
 
 ```html
-<input name=op value=integrate>
-<input name=expr value=x^2>
+<input data-id="{{# op}}"value=integrate>
+<input data-id="{{# expr}}" value=x^2>
 <fetch-for
-    for="@op and @expr"
+    for="#{{op}} and #{{expr}}"
     onInput="
         event.href=`https://newton.now.sh/api/v2/${event.forData.op.value}/${event.forData.expr.value}`
     "
-    target=-object
+    target=#{{json-viewer}}?.object
     onerror=console.error(href)
 >
 </fetch-for>
 ...
-<json-viewer -object></json-viewer>
+<json-viewer -id #></json-viewer>
 ```
-
-@op and @expr is saying "find elements within the nearest "form" element, or rootNode with name attributes "op" and "expr".  Leave whatever default events and approaches of extracting the value from these elements up to the individual library to determine, that is outside the scope of DSS".
-
-Likewise, the marker "-object" is saying "find element with attribute -object" and pass whatever this library wants to pass to it (say myStuff), via the local property oJsonViewer.object = myStuff".
 
 ## Conditional display with *be-switched*
 
@@ -130,59 +102,7 @@ Likewise, the marker "-object" is saying "find element with attribute -object" a
 </template>
 ```
 
-To specify more nuanced locations, use the "upstream" ^ operator and w/i keyword:
 
-```html
-These should be ignored:
-<div>
-    <label for=lhs>LHS:</label>
-    <input id=lhs name=lhs>
-    <label for=rhs>RHS:</label>
-    <input id=rhs name=rhs>
-</div>
-These should be active:
-<section>
-    <label>
-        LHS:
-        <input name=lhs>
-    </label>
-    
-    <label>RHS:
-        <input name=rhs>
-    </label>
-    
-    <template be-switched="on when @lhs eq @rhs w/i ^{section}.">
-        <div>LHS === RHS</div>
-    </template>
-</section>
-```
-
-We can also specify "modulo" upstream queries, tied to the aria-rowindex attribute:
-
-```html
-<table>
-    <tbody>
-        <tr aria-rowindex=10><td><input name=lhs></td></tr>
-        <tr aria-rowindex=10>
-            <td>
-                <template 🎚️="on when @lhs eq @rhs w/i %[aria-rowindex].">
-                    <div>lhs == rhs</div>
-                </template>
-            </td>
-        </tr>
-        <tr aria-rowindex=10><td><input name=rhs></td></tr>
-        <tr aria-rowindex=11><td><input name=lhs></td></tr>
-        <tr aria-rowindex=11>
-            <td>
-                <template 🎚️="on when @lhs eq @rhs w/i %[aria-rowindex].">
-                    <div>lhs == rhs</div>
-                </template>
-            </td>
-        </tr>
-        <tr aria-rowindex=11><td><input name=rhs></td></tr>
-    </tbody>
-</table>
-```
 
 
 ## Specifying events
@@ -202,11 +122,4 @@ We can also specify "modulo" upstream queries, tied to the aria-rowindex attribu
 </form>
 ```
 
-## The exception to the rule
-
-The examples we've seen so far have generally followed a somewhat fluid pattern:
-
-1.  Identify a scope to search within, either implicitly or explicitly
-2.  Within that scope, optionally search for an element matching an attribute, or element name.
-
-[<= Custom Element Manifesting](VII.--Custom-Element-Manifesting) [=> Uniform Source Protocol](VIIII.--Uniform-Storage-Path)
+[<= Custom Element Manifesting](VII.--Custom-Element-Manifesting) [=> Uniform Storage Path](VIIII.--Uniform-Storage-Path)
