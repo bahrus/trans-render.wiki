@@ -1,14 +1,16 @@
-# Directed Scoped Specifiers (DSS) and DSSArray's
+# Dependency Scoped Specifiers (DSS) and DSSArray's
 
-"Directed Scoped Specifiers" (DSS) is a string pattern specification that is inspired by CSS selectors, but whose goal is far more targeted:  It provides a syntax to:
+"Dependency Scoped Specifiers" (DSS) is a string pattern specification that is inspired by CSS selectors, but whose goal is far more targeted:  It provides a syntax to:
 
 1.  Make it easy to describe a relationship to another DOM element "in its vicinity", including the (custom element) host containing the element without relying on [manually defining unique ids](https://github.com/whatwg/html/issues/11585).
 2.  Included in that information can be highly useful information including the name of the property to bind to, and the event name to listen for.
 3.  It is compatible with HTML that could be emitted from template instantiation built into the browser, that adopts [this proposal](https://github.com/WICG/webcomponents/issues/1013).
-4.  It nudges the developer to name things in a way that will be semantically meaningful.
+
 
 
 ## Special Symbols
+
+
 
 At the core of DSS are some some special symbols used in order to keep the statements small.
 
