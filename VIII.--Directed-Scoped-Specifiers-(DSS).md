@@ -112,7 +112,7 @@ The *fetch-for* [web-component](https://github.com/bahrus/fetch-for) uses DSS ex
 </template>
 ```
 
-
+This is also an example where a lot of "mind reading" is going on.
 
 
 ## Specifying events
