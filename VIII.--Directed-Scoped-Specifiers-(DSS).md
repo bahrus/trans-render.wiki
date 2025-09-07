@@ -67,7 +67,7 @@ We can combine multiple "atomic" DSS's, as described above, which don't contain 
 
 ## Overcoming ID-phobia
 
-DSS builds on top of a powerful auto generated id engine, a kind of polyfill based on this [proposal](https://github.com/whatwg/html/issues/11585).  Two significant differences to that proposal, based on the limitations of what polyfills can provide:
+DSS builds on top of a powerful auto generated id engine, a kind of polyfill based on this [proposal](https://github.com/whatwg/html/issues/11585).  Some significant differences to that proposal, based on the limitations of what polyfills can provide:
 
 1.  The indicator that we should auto generate id's is not applied at the parent level, but rather it is better to adorn the last streamed element with the indicator
 2.  The indicator is "-id" rather than "generatedids" attribute as in the proposal.
