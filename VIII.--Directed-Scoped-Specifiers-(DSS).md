@@ -37,12 +37,14 @@ export type ValExpression = `${PropPath | ConstVal | MindReadProp}${TypeQualifie
 
 export type MindReadEvent = ``;
 
-export type EventName = `::${string}`;
+export type EventSpecifier = `::${string}`;
 
-export type DSS = `${Target}${ValExpression}${EventName}`;
+export type EventPart = MindReadEvent | EventSpecifier;
+
+export type DSS = `${Target}${ValExpression}${EventPart}`;
 ```
 
-By "MindRead" we mean that based on context, defaults for will be chosen.  For example, if the element we depend on is of the input element, the "mind read" event name will be "input" and the type will be "string" and the prop will be "value".
+By "MindRead" we mean that based on context, defaults will be chosen if not specified.  For example, if the element we depend on is an input element, the "mind read" event name will be "input" and the mind read type will be "string" and the mind read prop will be "value".
 
 ## What do we mean by "Hostish"?
 
@@ -63,6 +65,13 @@ We are often (but not always in the case of 2. below) making some assumptions ab
 
 We can combine multiple "atomic" DSS's, as described above, which don't contain any spaces into a "molecule" of DSS expressions via the optional " and " separator.  The " and " separator is optional, meaning a single space will also result in an array of DSS's.
 
+## Overcoming ID-phobia
+
+DSS builds on top of a powerful auto generated id "template-like" syntax based on this [proposal](https://github.com/whatwg/html/issues/11585).  Two significant differences to that proposal, based on the limitations of what polyfills can provide:
+
+1.  The indicator that we should auto generate id's is not applied at the parent level, but rather it is better to adorn the last streamed element with the indicator
+2.  The indicator is "_id" rather than "generatedids" as in the proposal.
+3.  The proposal advocates allowing scoped generation at all levels of the DOM.  Due to the 2. deviation, for the polyfill, scoping is done via the fieldset tag as well as the itemscope attribute, and if none of those contain the element with the -id attribute, scoping is done from the root node (i.e. ShadowRoot/document).
 
 ## By Example
 
