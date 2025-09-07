@@ -67,11 +67,12 @@ We can combine multiple "atomic" DSS's, as described above, which don't contain 
 
 ## Overcoming ID-phobia
 
-DSS builds on top of a powerful auto generated id "template-like" syntax based on this [proposal](https://github.com/whatwg/html/issues/11585).  Two significant differences to that proposal, based on the limitations of what polyfills can provide:
+DSS builds on top of a powerful auto generated id engine, a kind of polyfill based on this [proposal](https://github.com/whatwg/html/issues/11585).  Two significant differences to that proposal, based on the limitations of what polyfills can provide:
 
 1.  The indicator that we should auto generate id's is not applied at the parent level, but rather it is better to adorn the last streamed element with the indicator
-2.  The indicator is "_id" rather than "generatedids" as in the proposal.
+2.  The indicator is "-id" rather than "generatedids" attribute as in the proposal.
 3.  The proposal advocates allowing scoped generation at all levels of the DOM.  Due to the 2. deviation, for the polyfill, scoping is done via the fieldset tag as well as the itemscope attribute, and if none of those contain the element with the -id attribute, scoping is done from the root node (i.e. ShadowRoot/document).
+4.  Rather than using id={{myName}} we need to use data-id={{myName}}
 
 ## By Example
 
@@ -82,7 +83,7 @@ DSS is used throughout many of the components / enhancements built upon this pac
 The *fetch-for* [web-component](https://github.com/bahrus/fetch-for) uses DSS extensively:
 
 ```html
-<input data-id="{{# op}}"value=integrate>
+<input data-id="{{# op}}" value=integrate>
 <input data-id="{{# expr}}" value=x^2>
 <fetch-for
     for="#{{op}} and #{{expr}}"
