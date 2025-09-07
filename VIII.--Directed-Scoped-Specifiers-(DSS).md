@@ -83,9 +83,9 @@ DSS is used throughout many of the components / enhancements built upon this pac
 The *fetch-for* [web-component](https://github.com/bahrus/fetch-for) uses DSS extensively:
 
 ```html
-<input data-id="{{# op}}" value=integrate>
-<input data-id="{{# expr}}" value=x^2>
-<fetch-for
+<input data-id="{{op}}" value=integrate>
+<input data-id="{{expr}}" value=x^2>
+<fetch-for defer-hydration
     for="#{{op}} and #{{expr}}"
     onInput="
         event.href=`https://newton.now.sh/api/v2/${event.forData.op.value}/${event.forData.expr.value}`
