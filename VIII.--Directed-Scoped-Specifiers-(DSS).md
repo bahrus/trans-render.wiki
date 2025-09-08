@@ -70,9 +70,10 @@ We can combine multiple "atomic" DSS's, as described above, which don't contain 
 DSS builds on top of a powerful auto generated id engine, a kind of polyfill based on this [proposal](https://github.com/whatwg/html/issues/11585).  Some significant differences to that proposal, based on the limitations of what polyfills can provide:
 
 1.  The indicator that we should auto generate id's is not applied at the parent level, but rather it is better to adorn the last streamed element with the indicator
-2.  The indicator is "-id" rather than "generatedids" attribute as in the proposal.
-3.  The proposal advocates allowing scoped generation at all levels of the DOM.  Due to the 2. deviation, for the polyfill, scoping is done via the fieldset tag as well as the itemscope attribute, and if none of those contain the element with the -id attribute, scoping is done from the root node (i.e. ShadowRoot/document).
-4.  Rather than using id={{myName}} we need to use data-id={{myName}}
+2.  The indicator is "-id" rather than  he "generatedids" attribute as in the current proposal.
+3.  The proposal advocates allowing scoped generation at all levels of the DOM.  Due to the 2. deviation, the polyfill's scoping is more limited. scoping is done via the fieldset tag, which allows for good disabled support, as well as the itemscope attribute, which allows for good donut hole scoping (at least semantically).  If neither of of these two scoping elements is found containing the element with the -id attribute, scoping is done from the root node (i.e. ShadowRoot/document).
+4.  Rather than using id={{myName}} we need to use data-id={{myName}}, so as not to set connections that are broken while waiting for resources to download.
+5.  To set id's within an element enhancement attribute, the enhancement must use defer-[base], where base is the base attribute of the enhancement, so as to prevent the enhancement from activating too early, and also as a way of simplifying the logic for attributes to search.
 
 ## By Example
 
