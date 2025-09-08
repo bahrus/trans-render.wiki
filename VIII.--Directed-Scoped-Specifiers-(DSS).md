@@ -77,7 +77,7 @@ DSS builds on top of a powerful auto generated id engine, a kind of polyfill bas
 
 ## By Example
 
-DSS is used throughout many of the components / enhancements built upon this package.  The best way to explain this *lingua franca* is by example
+DSS is used throughout many of the components / enhancements built upon this package.  The best way to explain this *lingua franca* is by example.
 
 ## *fetch-for*
 
