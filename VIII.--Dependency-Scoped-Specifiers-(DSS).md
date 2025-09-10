@@ -51,8 +51,8 @@ By "MindRead" we mean that based on context, defaults will be chosen if not spec
 "Host" is a generic term used to represent the custom element that "contains" the element in question.  But that element in question may be inside a ShadowDOM element, or it might not be.  We may even want to be able to easily switch back and forth between using ShadowDOM and not using ShadowDOM, without having to re-architect everything.  But if there is no Shadow Root, how do we identify which element to look for?  Here's the approach we take:
 
 1.  First, do a "closest" for an element with attribute "itemscope".
-    1.  If the itemscope attribute specifies a value, it is assumed that it will be a valid custom element name.  It awaits customElements.whenDefined([name specified by itemscope attribute]).  Once that happens, it ensures that a property is attached to the adorned element with name "ish" (short for **i**tem**s**cope **h**ost), that is an instance of the custom element. If no such instance is found, it instantiates such an instance via document.createElement, and it attaches the instance to the adorned element via oAdornedElement.ish = oCustomElement in a gingerly fashion.  It calls and awaits method attachedCallback.  The custom element may choose to add itself to the DOM somewhere, but the algorithm described here doesn't do that.
-    2.  Alternatively, assuming still that a closest itemscope attributed element is found,If found element's tag name has a dash in it, that's basically what we are looking for.  Wait for the element to upgrade and return that.
+    1.  If the itemscope attribute specifies a value, it is assumed that it is the name of a registered class or function prototype for this purpose.  It ensures that a property is attached to the adorned element with name "ish" (short for **i**tem**s**cope **h**ost), that is an instance of the registered class or function prototype. If no such instance is found, it instantiates such an instance.  
+    2.  Alternatively, assuming still that a closest itemscope attributed element is found, ff found element's tag name has a dash in it, that's basically what we are looking for.  Wait for the element to upgrade and return that.
 2.  If no closest itemscope match is found, use getRootNode().host.
 
 We are often (but not always in the case of 2. below) making some assumptions about the elements we are comparing -- 
@@ -69,9 +69,9 @@ We can combine multiple "atomic" DSS's, as described above, which don't contain 
 
 DSS builds on top of a powerful auto generated id engine, a kind of polyfill based on this [proposal](https://github.com/whatwg/html/issues/11585).  Some significant differences to that proposal, based on the limitations of what polyfills can provide:
 
-1.  The indicator that we should auto generate id's is not applied at the parent level, but rather it is better to adorn the last streamed element with the indicator
-2.  The indicator is "-id" rather than  he "generatedids" attribute as in the current proposal.
-3.  The proposal advocates allowing scoped generation at all levels of the DOM.  Due to the 2. deviation, the polyfill's scoping is more limited. scoping is done via the fieldset tag, which allows for good disabled support, as well as the itemscope attribute, which allows for good donut hole scoping (at least semantically).  If neither of of these two scoping elements is found containing the element with the -id attribute, scoping is done from the root node (i.e. ShadowRoot/document).
+1.  The indicator that we should auto generate id's is not applied at the parent level, but rather it is better to adorn the last streamed element with the indicator.
+2.  The indicator is "-id" rather than the "generatedids" attribute as in the current proposal.
+3.  The proposal advocates allowing scoped generation at all levels of the DOM.  Due to the 2. deviation, the polyfill's scoping is more limited. Scoping is done via the fieldset tag, which allows for good disabled support, as well as the itemscope attribute, which allows for good donut hole scoping (at least semantically).  If neither of these two scoping elements is found containing the element with the -id attribute, scoping is done from the root node (i.e. ShadowRoot/document).
 4.  Rather than using id={{myName}} we need to use data-id={{myName}}, so as not to set connections that are broken while waiting for resources to download.
 5.  To set id's within an element enhancement attribute, the enhancement must use defer-[base], where base is the base attribute of the enhancement, so as to prevent the enhancement from activating too early, and also as a way of simplifying the logic for attributes to search.
 
