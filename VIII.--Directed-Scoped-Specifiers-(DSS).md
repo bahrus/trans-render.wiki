@@ -75,6 +75,8 @@ DSS builds on top of a powerful auto generated id engine, a kind of polyfill bas
 4.  Rather than using id={{myName}} we need to use data-id={{myName}}, so as not to set connections that are broken while waiting for resources to download.
 5.  To set id's within an element enhancement attribute, the enhancement must use defer-[base], where base is the base attribute of the enhancement, so as to prevent the enhancement from activating too early, and also as a way of simplifying the logic for attributes to search.
 
+The [auto generated polyfill explainer](https://github.com/bahrus/mount-observer/blob/baseline/refid/README.md) provides detailed examples of the rules the polyfill follows
+
 ## By Example
 
 DSS is used throughout many of the components / enhancements built upon this package.  The best way to explain this *lingua franca* is by example.
