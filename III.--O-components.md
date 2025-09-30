@@ -187,7 +187,7 @@ I suppose another argument might be if the developer doesn't want third party cl
 
 There is a weak argument that "cluttering" the class with all these methods makes intellisense harder -- picking and choosing the right method to invoke becomes more challenging with so many choices.  But this can be mitigated by breaking groups of methods into various interfaces.
 
-## Attributes on demand
+## Attributing
 
 If an element emits an attribute, and nothing is there to listen for it, did the attribute actually get emitted?  More importantly, was it worth the extra processing power needed to add it to the DOM, if no one cares?
 
@@ -204,9 +204,32 @@ Some things that attribute reflection "can do" that custom state can't:
 
 So based on all this, the O-based web components take the following approach to reflection:
 
-Attribute reflection is supported when both the developer and the consumer opt-in.  
+## Traditional attribute reflection -- always on
 
-1.  The developer opts in via the config section. For example:
+1.  If the functionality of a component relies on an attribute being reflected, then the developer can force the property to reflect to its attribute.  For example, form associated custom elements should probably reflect the name property.  To do this:
+
+```JavaScript
+static config = {
+    ...
+    propInfo: {
+        ...
+        name: {
+            type: 'String',
+            attrName: 'name',
+            parse: true,
+            reflect: true,
+        },
+        ...
+    }
+    ...
+};
+```
+
+## Attributes on demand
+
+To only reflect attributes when needs warrant it, we need a way for both the developer and the consumer to opt-in.  So...
+
+1.  The developer still needs to lay the ground work in the config section, but doesn't set reflect: true as above. For example:
 
 ```JavaScript
 
@@ -236,7 +259,7 @@ Note that "propDefaults" config setting, which allows for a quick way of adding 
 </details>
 
 
-2.  What makes this library different, is that the *consumer must also opt-in*, in order to reduce unnecessary churn in the DOM:
+2.  What makes this library different, is that in order to reduce unnecessary churn in the DOM, the *consumer must also opt-in* for these attributes to reflect:
 
 
 ```html
